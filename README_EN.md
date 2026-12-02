@@ -4,7 +4,7 @@ English | [简体中文](README.md)
 
 Chinese UI localization, restoration, and Windows proxy launcher / shortcut management for Antigravity Desktop. Runtime scripts use the Python standard library; no pip packages are required.
 
-The project provides a **Windows desktop assistant (test build) and Python command-line tools**. The native GUI supports installation checks, localization/restoration, 999 ordinary dictionary entries, and proxy shortcut preview/setup/removal. Translation coverage depends on the Antigravity version and layout. See [project status](doc/PROJECT_STATUS.md) for verified results and limitations.
+The project provides a **Windows desktop assistant (test build) and Python command-line tools**. The native GUI supports installation checks, localization/restoration, 1333 ordinary dictionary entries, and proxy shortcut preview/setup/removal. Translation coverage depends on the Antigravity version and layout. See [project status](doc/PROJECT_STATUS.md) for verified results and limitations.
 
 ## Windows desktop assistant
 

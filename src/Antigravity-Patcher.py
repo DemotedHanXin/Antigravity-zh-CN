@@ -26,6 +26,11 @@ DOM_TRANSLATOR_INJECTION = r"""
     "Model": "模型", "Memory": "记忆", "Tools": "工具", "Agents": "智能体",
     "Overview": "概览", "Logs": "日志", "Clear": "清除", "Save": "保存",
     "Customize Sections": "自定义分区", "Documents": "文档", "Links": "链接",
+    "Swarm": "智能体集群", "No swarm in this conversation": "此对话中暂无智能体集群",
+    "Open this pane from a conversation to see its swarm. Swarms started there appear here automatically; start one with /swarm.": "从对话中打开此面板，即可查看该对话的智能体集群。在对话中启动的集群会自动显示在此处；使用 /swarm 即可启动集群。",
+    "Open this pane from a conversation to see its swarm.": "从对话中打开此面板，即可查看该对话的智能体集群。",
+    "Swarms started there appear here automatically; start one with /swarm.": "在对话中启动的集群会自动显示在此处；使用 /swarm 即可启动集群。",
+    "Watching for a swarm": "正在等待智能体集群",
     "Cancel": "取消", "Submit": "提交", "Run": "运行", "Stop": "停止",
     "Edit": "编辑", "Delete": "删除", "Add": "添加", "Remove": "移除", "Download": "下载",
     "Monthly Limit": "每月限额", "Weekly Limit": "每周限额", "Five Hour Limit": "五小时限额",
@@ -34,6 +39,25 @@ DOM_TRANSLATOR_INJECTION = r"""
     "Sidebar": "侧边栏", "Display Options": "显示选项", "Message input": "消息输入框", "Record voice memo": "录制语音备忘",
     "Typeahead menu": "预输入菜单", "Group By": "分组方式", "Last Updated": "最后更新", "Last Prompt": "最新提示词", "Last prompt": "最新提示词",
     "Sort Projects": "项目排序", "Custom Order": "自定义顺序", "Repo": "仓库",
+    "Drive": "云端硬盘", "Set up": "设置", "Sort By": "排序方式",
+    "Pinned Conversations": "已置顶对话", "Unpin": "取消置顶",
+    "Match Case": "区分大小写", "Match Case (Aa)": "区分大小写 (Aa)",
+    "Match Whole Word": "全字匹配", "Match Whole Word (ab)": "全字匹配 (ab)",
+    "Use Regular Expression": "使用正则表达式", "Use Regular Expression (.*)": "使用正则表达式 (.*)",
+    "No Results": "无结果", "Previous Match": "上一个匹配项", "Next Match": "下一个匹配项",
+    "Close": "关闭",
+    "Swarms started in this conversation appear here automatically, with their board, members and @mention graph. Start one with /swarm.": "在此对话中启动的智能体集群会自动显示在此处，包括协作看板、成员和 @提及关系图。使用 /swarm 即可启动集群。",
+    "New Side Question": "新建旁支提问", "Side Questions": "旁支提问",
+    "Side Question": "旁支提问", "Side Question Selection": "针对所选内容发起旁支提问",
+    "Comment on Selection": "评论所选内容",
+    "Cancel Generation": "取消生成",
+    "Terminal: Add to Chat": "终端：添加到对话", "Terminal: Select All": "终端：全选",
+    "Remove from Split": "从分屏中移除", "Scroll to Bottom": "滚动到底部",
+    "Browse": "浏览", "Browse rules": "浏览规则", "Search conversations": "搜索对话",
+    "Install or enable the Google Drive plugin in Customizations to search files with @drive: or paste Drive links": "在“自定义项”中安装或启用 Google 云端硬盘插件，即可使用 @drive: 搜索文件，或粘贴云端硬盘链接",
+    "Permission Details": "权限详情",
+    "Ask a side question without interrupting the main conversation": "在不中断主对话的情况下发起旁支提问",
+    "Pull Requests": "拉取请求", "Robotics": "机器人技术",
     "Display": "显示", "Auto Pin": "自动置顶", "Archived Only": "仅显示已归档",
     "Alphabetical (A-Z)": "字母顺序 (A-Z)", "Alphabetical (Z-A)": "字母倒序 (Z-A)", "Date Added": "添加日期", "Creation Date": "创建日期", "Created Date": "创建日期", "Subtitles": "副标题", "No Subtitle": "无副标题",
     "Filter": "筛选", "Scheduled": "已计划", "Environment": "环境", "None": "无", "Fast": "快速",
@@ -49,6 +73,14 @@ DOM_TRANSLATOR_INJECTION = r"""
     "Workspace": "工作区", "workspace": "工作区", "Minimize": "最小化", "Maximize": "最大化", "Back": "返回",
     "Folders": "文件夹", "folders": "文件夹", "including": "包括",
     "Rename": "重命名", "Mark Unread": "标记为未读", "Mark Read": "标记为已读", "Duplicate": "制作副本",
+    "Mark This Conversation as Unread": "将此对话标记为未读",
+    "Rename This Conversation": "重命名此对话",
+    "Copy Conversation Markdown": "复制对话的 Markdown 内容",
+    "Find in Conversation": "在对话中查找",
+    "Undo to this point": "撤销至此处",
+    "Search conversations...": "搜索对话...", "Search conversations…": "搜索对话...",
+    "Projects (Archived)": "项目（已归档）",
+    "Delete Permanently": "永久删除", "Restore Conversation": "取消对话归档",
     "Mark All as Read": "全部标为已读",
     "Export": "导出", "Import": "导入", "Pin": "置顶", "Archive": "归档",
     "Conversation Archived": "对话已归档", "Conversation Unarchived": "对话已取消归档",
@@ -145,6 +177,16 @@ DOM_TRANSLATOR_INJECTION = r"""
     "Stored and mounted in your cloud environment": "在云端环境中存储并挂载",
     "Uploaded project files and in-chat attachments are stored on Google servers and mounted into your cloud sandbox so your agent can read and work with them.": "上传的项目文件和对话中的附件会存储在 Google 服务器上，并挂载到您的云端沙盒中，供智能体读取和处理。",
     "Connected Google Drive and GitHub resources": "已连接的 Google 云端硬盘和 GitHub 资源",
+    "GitHub resources": "GitHub 资源", "Add GitHub resources": "添加 GitHub 资源",
+    "添加 GitHub resources": "添加 GitHub 资源", "添加GitHub resources": "添加 GitHub 资源",
+    "Connect your account to browse GitHub.": "连接您的账号以浏览 GitHub。",
+    "Add Google Drive resources": "添加 Google 云端硬盘资源",
+    "添加 Google 云端硬盘 resources": "添加 Google 云端硬盘资源",
+    "Connect your account to browse Google Drive.": "连接您的账号以浏览 Google 云端硬盘。",
+    "Connect your account to browse Google 云端硬盘.": "连接您的账号以浏览 Google 云端硬盘。",
+    "Loading resources...": "正在加载资源...", "Loading resources…": "正在加载资源...",
+    "Not connected": "未连接",
+    "Create a project on this computer or remotely.": "在本机或远程创建项目。",
     "Files, folders, and repositories you connect are accessible to your agent in this project, including during background or scheduled runs.": "智能体可以访问您为此项目连接的文件、文件夹和仓库，包括在后台运行或按计划运行时。",
     "Manage and delete your data anytime": "随时管理和删除您的数据",
     "Remove individual uploaded files or connected resources in Project Settings, or delete a project or conversation to remove its stored files.": "在项目设置中移除单个上传文件或已连接资源，或通过删除项目或对话来移除其存储的文件。",
@@ -210,8 +252,35 @@ DOM_TRANSLATOR_INJECTION = r"""
     "Permissions": "权限",
     "Configure what the agent can do in local and remote conversations.": "配置智能体在本地和远程对话中可以执行的操作。",
     "This Computer": "本机", "Remote": "远程",
+    "This computer": "本机",
+    "Runs in a cloud environment": "在云端环境中运行",
+    "Connect to SSH Host": "连接到 SSH 主机",
+    "Open SSH Host": "打开 SSH 主机",
+    "Couldn't connect to the SSH host. Check its name, your network and ssh config (e.g. a ProxyCommand), and that ssh to it works in a terminal without a prompt.": "无法连接到 SSH 主机。请检查主机名、网络和 SSH 配置（例如 ProxyCommand），并确认能够在终端中无需交互提示直接通过 SSH 连接该主机。",
+    "Allowed by you": "您已允许的操作",
+    "Nothing is always allowed. You'll be asked before this plugin makes changes.": "尚未设置始终允许的操作。插件进行更改前会询问您。",
+    "File reads": "文件读取", "File writes": "文件写入",
+    "Search settings": "搜索设置",
+    "Upgrade to AI Ultra": "升级至 AI Ultra",
+    "Higher limits on AI Ultra": "AI Ultra 提供更高的使用限额",
+    "From settings": "来自设置",
+    "Create a project on a machine you reach over SSH. It opens in that host's own window.": "在通过 SSH 连接的计算机上创建项目。项目将在该主机的独立窗口中打开。",
+    "Then create the project in its window.": "然后在该主机的窗口中创建项目。",
+    "Enter [user@]host[:port], or pick a host from your SSH config. Then create the project in its window.": "输入 [user@]host[:port]，或从 SSH 配置中选择主机。然后在该主机的窗口中创建项目。",
+    "输入 [user@]host[:port]，或从 SSH 配置中选择主机。 Then create the project in its window.": "输入 [user@]host[:port]，或从 SSH 配置中选择主机。然后在该主机的窗口中创建项目。",
+    "No hosts found in ~/.ssh/config yet. Type one above.": "~/.ssh/config 中尚未找到主机，请在上方输入。",
+    "Connect to SSH Host...": "连接到 SSH 主机...", "Connect to SSH Host…": "连接到 SSH 主机...",
+    "Enter [user@]host[:port], or pick a host from your SSH config.": "输入 [user@]host[:port]，或从 SSH 配置中选择主机。",
+    "SSH config:": "SSH 配置：", "(default)": "（默认）",
+    "SSH config: ~/.ssh/config (default)": "SSH 配置：~/.ssh/config（默认）",
+    "~/.ssh/config (default)": "~/.ssh/config（默认）",
+    "Choose File...": "选择文件...", "Choose File…": "选择文件...",
+    "No hosts in ~/.ssh/config yet. Type one above.": "~/.ssh/config 中暂无主机，请在上方输入。",
+    "SSH Host": "SSH 主机", "Search Hosts...": "搜索主机...", "Search Hosts…": "搜索主机...",
+    "No hosts in ~/.ssh/config yet": "~/.ssh/config 中暂无主机",
+    "Your This Computer setting": "您的“本机”设置",
     "Controls permissions for remote conversations.": "控制远程对话的权限。",
-    "Auto (Preview)": "自动（预览）", "Turbo": "极速模式",
+    "Auto": "帮我审批", "Auto (Preview)": "自动（预览）", "Turbo": "极速模式",
     "Every command requires approval.": "每条命令都需要批准。",
     "Ask before sensitive operations.": "在执行敏感操作前询问。",
     "Automatically decide if commands run.": "自动决定是否执行命令。",
@@ -223,11 +292,97 @@ DOM_TRANSLATOR_INJECTION = r"""
     "Queue until after the current run.": "加入队列，待当前运行结束后发送。",
     "Queue until after the current turn.": "加入队列，待当前轮次结束后发送。",
     "Interrupt the agent and send immediately.": "中断智能体并立即发送。",
+    "Controls how much time and quota the model spends reasoning before responding. Higher effort improves accuracy on hard problems, at the cost of slower responses and higher quota use.": "控制模型在回复前用于推理的时间和配额。提高思考强度可提升复杂问题的回答准确性，同时会增加响应时间和配额消耗。",
+    "Finalizing...": "正在收尾...",
+    "Expand": "展开",
+    "File access rules": "文件访问规则",
+    "Terminal commands": "终端命令",
+    "MCP tools": "MCP 工具",
+    "Plugin permissions": "插件权限",
+    "Changes plugins can make without asking.": "插件无需询问即可进行的更改。",
+    "Device name": "设备名称",
+    "Scan the code to open this device in Remote Control, or copy link.": "扫描二维码，在远程控制中打开此设备，或复制链接。",
+    "copy link": "复制链接",
+    "Copy sign-in link": "复制登录链接",
+    "Copied!": "已复制！",
+    "Trouble signing in? Enter authorization code": "登录遇到问题？输入授权码",
+    "Sign in in your browser, then paste the authorization code shown on the callback page.": "在浏览器中登录，然后粘贴回调页面上显示的授权码。",
+    "Authorization code": "授权码",
+    "Paste authorization code": "粘贴授权码",
+    "Submit code": "提交授权码",
+    "Invalid authorization code. Please copy the code again and retry.": "授权码无效。请重新复制授权码后重试。",
+    "Enable notifications for agent": "启用智能体通知",
+    "Enable sounds for agent": "启用智能体提示音",
+    "Permission preset": "权限预设",
+    "Press Enter to send, Shift+Enter for a new line.": "按 Enter 发送，按 Shift+Enter 换行。",
+    "Press Ctrl+Enter to send, Enter for a new line.": "按 Ctrl+Enter 发送，按 Enter 换行。",
+    "Orchestrator Settings": "Orchestrator 设置",
+    "Choose the models Orchestrator uses. A larger, smarter orchestrator model with a faster, cheaper executor gives high quality for fewer tokens.": "选择 Orchestrator 使用的模型。将规模更大、更智能的编排模型与速度更快、成本更低的执行模型搭配，可用更少的词元获得高质量结果。",
+    "Orchestrator Model": "Orchestrator 模型",
+    "Plans the work, makes design decisions, and reviews the result. Pick a top-tier model. You can also pick one per conversation from the Orchestrator row in the model menu.": "规划工作、做出设计决策并审查结果。请选择顶级模型。您也可以在模型菜单的 Orchestrator 行中为每个对话单独选择模型。",
+    "Executor Model": "执行模型",
+    "Carries out the plan: searches, edits, builds, and tests. Pick a faster, cheaper model.": "执行计划，包括搜索、编辑、构建和测试。请选择速度更快、成本更低的模型。",
+    "Open links in": "链接打开方式",
+    "Download location": "下载位置",
+    "Browsing history": "浏览历史记录",
+    "Browser actuation rules": "浏览器操作规则",
+    "Delete project": "删除项目",
+    "Pin This Conversation": "置顶此对话",
+    "Enable telemetry": "启用遥测",
+    "Marketing emails": "营销邮件",
+    "Delete all Remote Agents data": "删除所有远程智能体数据",
+    "Thinking effort": "思考强度",
+    "Extra High": "超高",
+    "Gemini 4 Neon Extra High": "Gemini 4 Neon 超高",
+    "Orchestrator Gemini 4 Neon High": "Orchestrator Gemini 4 Neon 高",
+    "Offloads routine steps to a faster executor. Same quality, fewer tokens used.": "将常规步骤交由更快的执行模型处理。保持相同质量，同时减少词元用量。",
+    "Generate visually unified image-based PPT/PPTX decks from articles, reports, papers, notes, or outlines.": "根据文章、报告、论文、笔记或大纲生成视觉风格统一、以图像为基础的 PPT/PPTX 演示文稿。",
+    "Manage local Antigravity conversations programmatically over HTTP+JSON: create a new conversation (with an optional initial prompt), list conversations, read conversation metadata and run state, rename, archive, pin, star, tag, or group conversations, and delete conversations. Use when the user asks to list, rename, pin, star, archive, delete, or start conversations, including the current one, or when a script, plugin, or automation needs to manage conversations outside of subagent tool calls.": "通过 HTTP+JSON 以编程方式管理本地 Antigravity 对话，包括创建新对话（可选初始提示）、列出对话、读取对话元数据和运行状态，以及重命名、归档、置顶、标星、添加标签、分组或删除对话。当用户要求列出、重命名、置顶、标星、归档、删除或启动对话（包括当前对话），或脚本、插件、自动化需要在子智能体工具调用之外管理对话时使用。",
+    "Choose GPT-Image2 / gpt-image-2 visual styles and industrial prompt templates from the awesome-gpt-image-2 style library. Use when an agent needs to create, rewrite, classify, or improve image-generation prompts with repository-backed templates, categories, style tags, scene tags, pitfalls, and example cases.": "从 awesome-gpt-image-2 风格库中选择 GPT-Image2 / gpt-image-2 视觉风格与行业提示词模板。当智能体需要借助仓库提供的模板、分类、风格标签、场景标签、注意事项和示例，创建、重写、分类或改进图像生成提示词时使用。",
+    "AI-driven presentation workflow for generating editable PPTX decks and slides, reconstructing page visuals, creating reusable Brand/Style/Layout/Deck workspaces, filling native PPTX templates, and enhancing finished PPTX files. Use when the user asks to create, generate, reconstruct, regenerate, beautify, redesign, template, fill, or enhance a presentation, PPT, PPTX, slide deck, or courseware — including adding narration or animation to one — requests a presentation-authored narrated/self-running video, or mentions ppt-master.": "AI 驱动的演示文稿工作流，用于生成可编辑的 PPTX 演示文稿和幻灯片、重建页面视觉效果、创建可复用的品牌／风格／布局／演示文稿工作区、填充原生 PPTX 模板，以及改进已有 PPTX 文件。当用户要求创建、生成、重建、重新生成、美化、重新设计、模板化、填充或增强演示文稿、PPT、PPTX、幻灯片或课件（包括添加旁白或动画），请求制作以演示文稿为基础的带旁白或自动播放视频，或提及 ppt-master 时使用。",
+    "ONLY for the coordinator of an active /swarm session. What the coordinator writes so the Swarm UI's Overview can show the swarm's goal, its groups of work and a screenshot timeline; load it before you brief and add the first workers. Outside /swarm, do not load this.": "仅供正在运行的 /swarm 会话协调者使用。用于指导协调者撰写内容，使智能体集群界面的“概览”能够展示集群目标、工作分组和截图时间线。请在编写任务说明并添加首批成员之前加载。在 /swarm 之外不要加载。",
+    "Turn a complete beginner's app idea into a buildable plan, then keep them oriented while they build. Use it whenever someone who has never coded wants to build or \"vibe code\" an app, has an idea but no idea where to start, or wants it turned into a plan, MVP scope, tech stack, user flows, or blueprint. It has three on-ramps: the full journey, a validate-only pass (\"is my idea worth building\", \"reality-check this idea\"), and a plan-only path for someone arriving with validation done (\"I already validated my idea\", \"I have the research, just plan my MVP\", \"skip the research\"). ALSO use it when a non-coder needs build-time basics: what Git and GitHub are, making an account, \"commit and push,\" local vs. staging vs. production, putting an app online (deploy/ship), or keeping API keys safe. AND use it in Checkup Mode when someone who built with AI says it became a mess, the AI keeps breaking things or going in circles, they're scared to touch their code, or they ask \"is my code organized\" or \"can you clean it up.\" Built for people who don't know what an API, database, or GitHub is, so reach for it when they never say \"plan\" or \"architecture.\" Not for an experienced dev debugging, refactoring, or setting up CI/CD.": "将编程新手的应用想法转化为可实施的计划，并在开发过程中持续提供方向指引。当从未写过代码的人想开发应用或通过自然语言编程（vibe code）制作应用、有想法却不知道从何开始，或希望将想法整理为计划、MVP 范围、技术栈、用户流程或蓝图时使用。提供三种入口，包括完整流程、仅验证想法，以及面向已完成验证用户的仅规划流程。当非程序员需要了解 Git 和 GitHub、创建账号、提交和推送、本地／预发布／生产环境、应用上线或 API 密钥安全等开发基础知识时，也应使用。若用户借助 AI 开发后表示项目变乱、AI 反复破坏代码或绕圈、害怕修改代码，或询问代码是否组织合理、能否帮助整理，则使用检查模式。本技能面向不了解 API、数据库或 GitHub 的用户，即使他们没有提及“规划”或“架构”，也可使用。不适用于有经验的开发者调试、重构或配置 CI/CD。",
+    "Recording": "正在录音",
+    "Security preset": "安全预设",
+    "Outside of folders file access policy": "工作文件夹外的文件访问策略",
+    "Configures how the agent tries to access files outside of its working folders.": "配置智能体尝试访问工作文件夹之外文件时的处理方式。",
+    "Terminal command auto execution": "终端命令自动执行",
+    "Controls whether terminal commands require your approval before running.": "控制终端命令在运行前是否需要您的审批。",
+    "Proceed In Sandbox": "在沙盒中执行",
+    "Require Review": "需要审批",
+    "Enable sandbox mode": "启用沙盒模式",
+    "Restricts agent tools to a secure, isolated local sandbox.": "将智能体工具限制在安全、隔离的本地沙盒中运行。",
+    "Network access rules": "网络访问规则",
+    "Commands outside sandbox": "沙盒外执行的命令",
+    "Input Box": "输入框",
+    "Queued messages": "排队消息",
+    "Choose which key sends a message in the chat composer.": "选择在对话输入框中发送消息的按键。",
+    "Prevent sleep": "阻止睡眠",
+    "Keep in menu bar": "保留在系统托盘",
+    "Notification settings": "通知设置",
+    "Automatic check for updates": "自动检查更新",
+    "Conversation steps": "对话步骤",
+    "Font": "字体",
+    "Font size": "字体大小",
+    "Conversation width": "对话宽度",
+    "Screen reader mode": "屏幕阅读器模式",
+    "Start Voice Recording": "开始语音录制",
+    "Your plan: Google AI Pro": "当前计划：Google AI Pro",
+    "Your plan:": "当前计划：",
+    "Enable AI credit overages": "启用 AI 积分超额使用",
+    "Available AI credits:": "可用 AI 积分：",
     "Security Preset": "安全预设", 
     "Choose a predefined security preset for the agent. This controls terminal auto-execution policy, and file access policy.": "为智能体选择一个预定义的安全预设。这将控制终端自动执行策略和文件访问策略。",
     "Controls the actions the agent can take.": "控制智能体可以执行的操作。",
     "Controls the actions the agent can take": "控制智能体可以执行的操作",
     "Global Permissions": "全局权限", "Global permissions": "全局权限",
+    "Configure global allowed and denied resource permissions.": "配置全局资源的访问权限，包括允许和拒绝规则。",
+    "Permission Preset": "权限预设", "Permission Settings": "权限设置",
+    "This project was created for the Swarm automation.": "此项目为智能体集群自动化任务而创建。",
+    "Also includes Global Permissions when working in this project.": "在此项目中工作时，全局权限仍然适用。",
+    "还包括 全局权限 when working in this project.": "在此项目中工作时，全局权限仍然适用。",
+    "This project was created for the Swarm automation. Also includes Global Permissions when working in this project.": "此项目为智能体集群自动化任务而创建。在此项目中工作时，全局权限仍然适用。",
+    "This project was created for the Swarm automation. 还包括 全局权限 when working in this project.": "此项目为智能体集群自动化任务而创建。在此项目中工作时，全局权限仍然适用。",
     "Tool Permissions": "工具权限", "Tool permissions": "工具权限",
     "Modify permissions for file, terminal, and MCP tools.": "修改文件、终端和 MCP 工具的权限。",
     "Modify permissions for file and terminal tools.": "修改文件和终端工具的权限。",
@@ -329,20 +484,53 @@ DOM_TRANSLATOR_INJECTION = r"""
     "See Activity": "查看活动", "Get More AI Credits": "获取更多 AI 积分",
     "Available AI Credits:": "可用 AI 积分：",
     "Gemini Models": "Gemini 模型", "Claude and GPT models": "Claude 和 GPT 模型",
+    "Error Loading Models": "加载模型时出错", "No models available": "暂无可用模型",
     "Usage": "用量", "Weekly limit": "每周限额", "5h limit": "5 小时限额",
     "Gemini 4 Argon Weekly Limit": "Gemini 4 Argon 每周限额",
     "Limited time": "限时", "Low": "低", "High": "高", "View Usage": "查看用量",
     "Notice": "提示", "notice": "提示", "Leaving Soon": "即将下线", "Leaving soon": "即将下线",
+    "Introducing Gemini 4 Hydrogen": "全新推出 Gemini 4 Hydrogen",
+    "Introducing Gemini 4 Neon": "全新推出 Gemini 4 Neon",
+    "Gemini 4 Carbon now available!": "Gemini 4 Carbon 现已上线！",
+    "Both Carbon and Argon are now included as part of the entire Gemini entitlement, so you can use them for much longer.": "Carbon 和 Argon 现已纳入 Gemini 的整体使用额度，让您可以更长时间地使用这两个模型。",
+    "Our best balance of intelligence, cost, and latency. Get building today with Neon.": "智能、成本与延迟的最佳平衡之选。即刻使用 Neon 开始构建。",
+    "Unavailable": "不可用", "GPT-OSS 120B (Medium)": "GPT-OSS 120B (中)",
+    "GPT-OSS will be removed from Antigravity on November 30, 2026.": "GPT-OSS 将于 2026 年 11 月 30 日从 Antigravity 中移除。",
+    "Argon that may offload routine steps to Hydrogen. Same Argon-level quality, fewer tokens used.": "Argon 可将常规步骤交由 Hydrogen 执行。保持 Argon 级别的质量，同时减少 Token 消耗。",
+    "Neon that may offload routine steps to Hydrogen. Same Neon-level quality, fewer tokens used.": "Neon 可将常规步骤交由 Hydrogen 执行。保持 Neon 级别的质量，同时减少 Token 消耗。",
+    "For speed and efficiency in execution tasks": "适用于注重速度与效率的执行任务",
+    "For most deep reasoning and complex problems": "适用于大多数深度推理与复杂问题",
+    "For your hardest, long-horizon tasks": "适用于您最艰巨、需要长期推进的任务",
+    "Carbon that may offload routine steps to Hydrogen. Same Carbon-level quality, fewer tokens used.": "Carbon 可将常规步骤交由 Hydrogen 处理，以更少的词元用量保持 Carbon 级别的质量。",
+    "Use Hydrogen for better quality with lower quota usage. Leaving on Nov 30.": "使用 Hydrogen 可获得更高质量，并减少配额用量。将于 11 月 30 日下线。",
+    "Extra": "超高", "Gemini 4 Hydrogen Extra": "Gemini 4 Hydrogen 超高",
+    "The original Gemini 4 model for advanced workflows": "最初的 Gemini 4 模型，适用于高级工作流",
+    "The original Gemini 4 model for advanced workflows. Leaving on Nov 30.": "最初的 Gemini 4 模型，适用于高级工作流。将于 11 月 30 日下线。",
+    "Edit Conversation Title": "编辑对话标题",
+    "Our daily driver for rapid coding and dependable agentic execution!": "日常主力模型，支持快速编程与可靠的智能体任务执行！",
+    "Gemini 4 Carbon is currently available to Ultra plan subscribers.": "Gemini 4 Carbon 目前面向 Ultra 套餐订阅用户开放。",
     "GPT-OSS will be removed from Antigravity on November 18, 2026.": "GPT-OSS 将于 2026 年 11 月 18 日从 Antigravity 中移除。",
     "Start using Gemini 3.8 Flash, our best Flash model.": "开始使用 Gemini 3.8 Flash，我们最强大的 Flash 模型。",
     "Sonnet 5.5 is now available on paid Pro and Ultra plans. Third-party model access will no longer be available on your current plan starting on November 2, 2026.": "Sonnet 5.5 现已在付费的 Pro 和 Ultra 方案中提供。从 2026 年 11 月 2 日起，您当前的方案将不再支持访问第三方模型。",
 
     // Customizations & Plugins
+    // Only the visible, truncated GitHub description has been verified.
+    "Access and clone GitHub repositories in remot...": "在远程环境中访问和克隆 GitHub 仓库...",
+    "Access and clone GitHub repositories in remot…": "在远程环境中访问和克隆 GitHub 仓库...",
+    "Loading plugin...": "正在加载插件...", "Loading plugin…": "正在加载插件...",
+    "Unlock the power of agent swarms.": "释放智能体集群的协作能力。",
+    "Find last quarter's budget and share it with Alex": "查找上季度的预算，并与 Alex 共享",
+    "Move this week's design exports into the Launch folder": "将本周导出的设计文件移至 Launch 文件夹",
+    "Download the Q3 report as a PDF": "将第三季度报告下载为 PDF",
+    "Find and organize your Google Drive. Search across your files, tidy up folders, share them with the right people, and download or export them as PDF, CSV, or Markdown.": "查找并整理您的 Google 云端硬盘内容。搜索文件、整理文件夹、与合适的人员共享，并下载文件或将其导出为 PDF、CSV 或 Markdown。",
+    "Stop Editing": "停止编辑", "Download files": "下载文件",
+    "Allow/deny agent browser file downloads from specific sites.": "允许或拒绝智能体通过浏览器从指定网站下载文件。",
     "Connectors": "连接器", "Browse Connectors": "浏览连接器", "Manage": "管理",
     "No connectors available in this project": "此项目中暂无可用连接器",
     "Configure default behaviors, skills, and MCP servers.": "配置默认行为、技能和 MCP 服务器。",
     "Manage project folders and settings.": "管理项目文件夹和设置。",
     "Add Folder": "添加文件夹", "Delete Project": "删除项目",
+    "Select Folder(s)": "选择文件夹",
     // React may render the project name, count, and description as separate text nodes.
     "Permanently delete": "永久删除",
     "active conversation": "个进行中的对话", "active conversations": "个进行中的对话",
@@ -433,6 +621,11 @@ DOM_TRANSLATOR_INJECTION = r"""
 
     // Shortcuts Panel
     "Configure keyboard shortcuts.": "配置键盘快捷键。",
+    "Submit Prompt (Alternate to Enter)": "提交提示词（Enter 之外的快捷键）",
+    "Enter always submits. This adds a second shortcut.": "Enter 键始终用于提交。此项可添加另一个提交快捷键。",
+    "Enter always submits.": "Enter 键始终用于提交。", "This adds a second shortcut.": "此项可添加另一个提交快捷键。",
+    "Jump to Previous Prompt": "跳转到上一条提示词", "Jump to Next Prompt": "跳转到下一条提示词",
+    "Pin / Unpin Conversation": "置顶／取消置顶对话",
     "Edit Shortcut": "编辑快捷键",
     "Remove Shortcut": "移除快捷键", "Add Shortcut": "添加快捷键",
     "Press keys...": "请按下快捷键...", "Press keys…": "请按下快捷键...",
@@ -513,6 +706,10 @@ DOM_TRANSLATOR_INJECTION = r"""
     "Include app logs": "包含应用日志", "Send Feedback": "发送反馈",
 
     // Browser Tab
+    "Configure built-in browser, link opening, and browser subagent preferences.": "配置内置浏览器、链接打开方式和浏览器子智能体的偏好设置。",
+    "Configure allowed and denied URLs for the browser subagent. It runs in the built-in browser, so no separate browser install is needed.": "配置浏览器子智能体允许和拒绝访问的 URL。该智能体在内置浏览器中运行，无需另行安装浏览器。",
+    "Configure allowed and denied URLs for the browser subagent.": "配置浏览器子智能体允许和拒绝访问的 URL。",
+    "It runs in the built-in browser, so no separate browser install is needed.": "该智能体在内置浏览器中运行，无需另行安装浏览器。",
     "Extensions": "插件", "No extensions available": "暂无可用插件",
     "Search or enter a URL": "搜索或输入网址",
     "Built-in Browser": "内置浏览器",
@@ -535,12 +732,16 @@ DOM_TRANSLATOR_INJECTION = r"""
     "Configure allowed and denied URLs for browser actuation.": "配置允许和拒绝进行浏览器操作的 URL。",
 
     // Voice Mode
+    "Voice transcript": "语音转录",
+    "Copy transcript": "复制转录文本",
+    "Summarizing call...": "正在总结通话...", "Summarizing call…": "正在总结通话...",
     "Voice mode": "语音模式", "Microphone": "麦克风",
     "Start Voice mode": "开启语音模式",
     "Voice chat": "语音对话", "Connecting...": "正在连接...", "Connecting…": "正在连接…",
     "End": "结束", "Listening. Ask anything.": "正在聆听，请尽管提问。",
     "Listening.": "正在聆听，", "Ask anything.": "请尽管提问。",
     "Mute mic": "将麦克风静音", "Mute Antigravity": "将 Antigravity 静音",
+    "Unmute mic": "取消麦克风静音", "Unmute Antigravity": "取消 Antigravity 静音",
     "Voice speed": "语速", "Voice speed,": "语速，",
     "Mute Voice Mic": "将语音模式麦克风静音", "Mute Voice Speaker": "将语音模式扬声器静音",
     "Voice": "音色", "Not set": "未设置", "Change": "更改",
@@ -583,6 +784,10 @@ DOM_TRANSLATOR_INJECTION = r"""
     "Toggle sidebar": "切换侧边栏",
     "Learn more about": "了解更多关于",
     "Configure the agent's visual theme and display preferences.": "配置智能体的视觉主题和显示偏好。",
+    "Interface Layout": "界面布局", "Knowledge Work": "知识工作", "Software Engineering": "软件工程",
+    "Simplified interface for research, writing, and everyday tasks.": "适用于研究、写作和日常任务的精简界面。",
+    "Full interface for coding, developer tools, and managing agents.": "提供编程、开发者工具和智能体管理功能的完整界面。",
+    "Code Preview": "代码预览", "Chat Layout": "对话布局",
     "Chat Settings": "聊天设置", "Verbose Agent Chat": "详细的智能体对话",
     "Conversation Steps": "对话步骤", "Verbose": "详细",
     "Choose how much detail is shown during a conversation.": "选择对话过程中显示的详细程度。",
@@ -646,8 +851,8 @@ DOM_TRANSLATOR_INJECTION = r"""
       prefix: '确定要删除项目“', suffix: '”吗？'
     },
     {
-      pattern: /^(This will permanently delete\s+|这将永久删除其中的\s*)(\d+)(\s*(?:active conversations?|个进行中的对话)\s+within it\.|\s*个进行中的对话。)$/,
-      prefix: '这将永久删除其中的 ', suffix: ' 个进行中的对话。'
+      pattern: /^(This will permanently delete\s+|这将永久删除其中的\s*)(\d+)(\s*(?:active conversations?|个进行中的对话))(\s+within it\.|。)$/,
+      prefix: '这将永久删除其中的 ', noun: ' 个进行中的对话', suffix: '。'
     }
   ];
   const projectDeletionValueOwners = new WeakMap();
@@ -655,12 +860,68 @@ DOM_TRANSLATOR_INJECTION = r"""
   function matchProjectDeletionPrompt(text) {
     for (const rule of projectDeletionPromptRules) {
       const match = text.match(rule.pattern);
-      if (match) return {prefix: rule.prefix, suffix: rule.suffix, value: match[2], offset: match[1].length};
+      if (match) return {rule, match};
     }
     return null;
   }
 
+  // The resource picker and SSH dialog render the interpolated value as a bare React text node.
+  const dialogTextTemplates = [
+    ['Add GitHub resources', 'GitHub'],
+    ['Connect your account to browse GitHub.', 'GitHub'],
+    ['Add Google Drive resources', 'Google Drive'],
+    ['Connect your account to browse Google Drive.', 'Google Drive'],
+    ['No hosts in ~/.ssh/config yet. Type one above.', '~/.ssh/config', '[data-testid="ssh-connect-dialog"]']
+  ].map(([sentence, value, customValueScope]) => {
+    const translatedValue = dictionary[value] || value;
+    return {
+      value, translatedValue, customValueScope,
+      source: sentence.split(value), target: dictionary[sentence].split(translatedValue)
+    };
+  });
+
   const inlineNoticeRules = [
+    {
+      source: ['Scan the code to open this device in Remote Control, or', 'copy link', '.'],
+      target: ['扫描二维码，在远程控制中打开此设备，或', '复制链接', '。']
+    },
+    {
+      source: ['No hosts in', '~/.ssh/config', 'yet. Type one above.'],
+      target: ['', '~/.ssh/config', ' 中暂无主机，请在上方输入。'],
+      allowInlineCode: true
+    },
+    {
+      source: ['Swarms started in this conversation appear here automatically, with their board, members and @mention graph. Start one with', '/swarm', '.'],
+      target: ['在此对话中启动的智能体集群会自动显示在此处，包括协作看板、成员和 @提及关系图。使用 ', '/swarm', ' 即可启动集群。'],
+      allowInlineCode: true
+    },
+    {
+      source: ['Open this pane from a conversation to see its swarm. Swarms started there appear here automatically; start one with', '/swarm', '.'],
+      target: ['从对话中打开此面板，即可查看该对话的智能体集群。在对话中启动的集群会自动显示在此处；使用 ', '/swarm', ' 即可启动集群。'],
+      allowInlineCode: true
+    },
+    {
+      source: ['Swarms started there appear here automatically; start one with', '/swarm', '.'],
+      target: ['在对话中启动的集群会自动显示在此处；使用 ', '/swarm', ' 即可启动集群。'],
+      allowInlineCode: true
+    },
+    {
+      source: ['This project was created for the Swarm automation. Also includes', 'Global Permissions', 'when working in this project.'],
+      target: ['此项目为智能体集群自动化任务而创建。在此项目中工作时，', '全局权限', '仍然适用。'],
+      alternates: [
+        ['This project was created for the Swarm automation. 还包括',
+         '此项目为智能体集群自动化任务而创建。 Also includes', '此项目为智能体集群自动化任务而创建。 还包括',
+         '此项目为智能体集群自动化任务而创建。Also includes', '此项目为智能体集群自动化任务而创建。还包括'],
+        ['Global permissions'], ['（当在此项目中工作时）。']
+      ],
+      trailingLinks: ['Learn more', 'Learn more.', '了解更多', '了解更多.', '了解更多。']
+    },
+    {
+      source: ['Also includes', 'Global Permissions', 'when working in this project.'],
+      target: ['在此项目中工作时，', '全局权限', '仍然适用。'],
+      alternates: [['还包括'], ['Global permissions'], ['（当在此项目中工作时）。']],
+      trailingLinks: ['Learn more', 'Learn more.', '了解更多', '了解更多.', '了解更多。']
+    },
     {
       source: ['Powered by Gemini Live · You can change this in', 'Settings', 'later.'],
       target: ['由 Gemini Live 提供支持 · 您可以稍后在', '设置', '中更改。']
@@ -718,6 +979,44 @@ DOM_TRANSLATOR_INJECTION = r"""
   // Verified marketplace descriptions; match the full text or an unambiguous truncated prefix.
   Object.setPrototypeOf(coreWords, null);
   const marketplaceDescriptionRules = [
+    ...[
+      "Generate visually unified image-based PPT/PPTX decks from articles, reports, papers, notes, or outlines.",
+      "Manage local Antigravity conversations programmatically over HTTP+JSON: create a new conversation (with an optional initial prompt), list conversations, read conversation metadata and run state, rename, archive, pin, star, tag, or group conversations, and delete conversations. Use when the user asks to list, rename, pin, star, archive, delete, or start conversations, including the current one, or when a script, plugin, or automation needs to manage conversations outside of subagent tool calls.",
+      "Choose GPT-Image2 / gpt-image-2 visual styles and industrial prompt templates from the awesome-gpt-image-2 style library. Use when an agent needs to create, rewrite, classify, or improve image-generation prompts with repository-backed templates, categories, style tags, scene tags, pitfalls, and example cases.",
+      "AI-driven presentation workflow for generating editable PPTX decks and slides, reconstructing page visuals, creating reusable Brand/Style/Layout/Deck workspaces, filling native PPTX templates, and enhancing finished PPTX files. Use when the user asks to create, generate, reconstruct, regenerate, beautify, redesign, template, fill, or enhance a presentation, PPT, PPTX, slide deck, or courseware — including adding narration or animation to one — requests a presentation-authored narrated/self-running video, or mentions ppt-master.",
+      "ONLY for the coordinator of an active /swarm session. What the coordinator writes so the Swarm UI's Overview can show the swarm's goal, its groups of work and a screenshot timeline; load it before you brief and add the first workers. Outside /swarm, do not load this.",
+      "Turn a complete beginner's app idea into a buildable plan, then keep them oriented while they build. Use it whenever someone who has never coded wants to build or \"vibe code\" an app, has an idea but no idea where to start, or wants it turned into a plan, MVP scope, tech stack, user flows, or blueprint. It has three on-ramps: the full journey, a validate-only pass (\"is my idea worth building\", \"reality-check this idea\"), and a plan-only path for someone arriving with validation done (\"I already validated my idea\", \"I have the research, just plan my MVP\", \"skip the research\"). ALSO use it when a non-coder needs build-time basics: what Git and GitHub are, making an account, \"commit and push,\" local vs. staging vs. production, putting an app online (deploy/ship), or keeping API keys safe. AND use it in Checkup Mode when someone who built with AI says it became a mess, the AI keeps breaking things or going in circles, they're scared to touch their code, or they ask \"is my code organized\" or \"can you clean it up.\" Built for people who don't know what an API, database, or GitHub is, so reach for it when they never say \"plan\" or \"architecture.\" Not for an experienced dev debugging, refactoring, or setting up CI/CD.",
+    ].map(source => [source, dictionary[source]]),
+    ["Up-to-date documentation lookup. Pull version-specific documentation and code examples directly from source repositories into your coding agent's context.", "查询最新文档，直接从源码仓库获取指定版本的文档和代码示例，并加入编程智能体的上下文。"],
+    ["Connect to Google Workspace, including Docs, Sheets, Slides, Drive, Calendar, and Gmail.", "连接到 Google Workspace，包括文档、表格、幻灯片、云端硬盘、日历和 Gmail。"],
+    ["Search, read, draft, and send emails in Gmail.", "在 Gmail 中搜索、阅读、起草和发送邮件。"],
+    ["Build applications and shell workflows with the Gemini Interactions API, Decisions API, Live API, and Gemini API CLI, including text, image, video, and speech generation, managed agents, and real-time multimodal streaming.", "使用 Gemini Interactions API、Decisions API、Live API 和 Gemini API CLI 构建应用及 Shell 工作流，支持文本、图像、视频和语音生成、托管智能体及实时多模态流式处理。"],
+    ["Core tools and knowledge required to develop for Android.", "开发 Android 应用所需的核心工具和知识。"],
+    ["Robotics skills for any robot: 3D perception, collision-free motion planning, visual servoing, robot bring-up, sim2real, agent iteration, MuJoCo simulation, SimReady 3D asset authoring and physics auditing, and a live MuJoCo Studio 3D web sidecar.", "适用于各类机器人的技能，涵盖三维感知、无碰撞运动规划、视觉伺服、机器人启动调试、仿真到现实迁移、智能体迭代、MuJoCo 仿真、SimReady 三维资产制作与物理校验，并提供实时 MuJoCo Studio 三维网页侧面板。"],
+    ["Google Cloud guidance for coding agents: first-project onboarding, authentication and credential selection, and safety-critical validation for gcloud CLI commands. Includes the Google Developer Knowledge MCP server for grounded, up-to-date Google Cloud documentation.", "面向编程智能体的 Google Cloud 指南，涵盖首个项目入门、身份验证与凭据选择，以及 gcloud CLI 命令的关键安全校验。包含 Google Developer Knowledge MCP 服务器，可获取有据可查的最新 Google Cloud 文档。"],
+    ["Develop ideas with context and review documents with fresh eyes.", "结合上下文完善想法，并以全新视角审阅文档。"],
+    ["Query Arize AX projects, traces, datasets, and experiments from Antigravity, with skills for tracing, evals, and prompt optimization.", "在 Antigravity 中查询 Arize AX 项目、调用追踪、数据集和实验，并提供追踪、评估与提示词优化技能。"],
+    ["Investigate incidents, check who's on call, and query logs, metrics, traces, errors and RUM in Better Stack. Build dashboards and manage uptime monitors.", "在 Better Stack 中调查事件、查看值班人员，并查询日志、指标、调用追踪、错误及真实用户监测（RUM）数据。构建仪表板并管理可用性监控。"],
+    ["Add authentication and user management with Clerk. Skills for setup, frameworks, organizations, billing, webhooks, and testing, plus the Clerk MCP server.", "使用 Clerk 添加身份验证与用户管理功能。提供配置、框架、组织、计费、Webhook 和测试技能，并包含 Clerk MCP 服务器。"],
+    ["Connect Antigravity to your ClickUp workspace — manage tasks, track time, and collaborate with your team without switching context.", "将 Antigravity 连接到您的 ClickUp 工作区，在当前环境中管理任务、跟踪工时并与团队协作。"],
+    ["Build, deploy and manage apps on Cloudflare Workers, storage and AI, with platform skills and the Cloudflare API through one MCP server.", "借助平台技能及通过单个 MCP 服务器提供的 Cloudflare API，在 Cloudflare Workers、存储和 AI 平台上构建、部署和管理应用。"],
+    ["Build, test, and debug Docusign integrations with developer skills for authentication, template-based signing, envelope status, and troubleshooting.", "构建、测试和调试 Docusign 集成，提供身份验证、基于模板的签署、签署信封状态和故障排查方面的开发技能。"],
+    ["Query Grafana Cloud metrics, logs, traces and profiles, manage dashboards, alerts and incidents, and ask Grafana Assistant through the hosted MCP server.", "通过托管的 MCP 服务器查询 Grafana Cloud 指标、日志、调用追踪和性能剖析数据，管理仪表板、告警和事件，并向 Grafana Assistant 提问。"],
+    ["The AI notepad for meetings. Connect to your meeting history and use your conversation context to get things done.", "AI 会议笔记工具。连接您的会议历史，并利用对话上下文完成工作。"],
+    ["Respond to and investigate incidents, manage on-call schedules and escalations, and write runbooks and skills. Bundles the official incident.io MCP server.", "响应和调查事件，管理值班安排与升级处理，并编写操作手册和技能。内含官方 incident.io MCP 服务器。"],
+    ["Connect your agent to invideo's AI-native video editor. It trims, grades and mixes on a real timeline while you watch every change land.", "将智能体连接到 invideo 的 AI 原生视频编辑器。它可在真实时间轴上剪辑、调色和混音，让您实时查看每一处变化。"],
+    ["Real salaries and company levels from Levels.fyi: check if an offer is fair, compare offers, find jobs with pay shown and add your own salary.", "获取 Levels.fyi 的真实薪酬和公司职级信息，判断录用条件是否合理、比较录用方案、查找标明薪资的职位，并提交您自己的薪酬信息。"],
+    ["Agent skills for Neo4j graph database — write Cypher queries, design graph models, use drivers, run imports, build GraphRAG pipelines, run GDS algorithms, and manage Aura instances.", "面向 Neo4j 图数据库的智能体技能，支持编写 Cypher 查询、设计图模型、使用驱动程序、导入数据、构建 GraphRAG 流水线、运行 GDS 算法及管理 Aura 实例。"],
+    ["Skills for integrating the Scandit Data Capture SDK: product selection, docs and implementation guides for barcode scanning, ID capture and smart label capture.", "用于集成 Scandit Data Capture SDK 的技能，提供条码扫描、证件信息采集和智能标签采集方面的产品选择、文档及实施指南。"],
+    ["SonarQube is the AI code quality and security verification platform used by millions of developers to catch bugs, vulnerabilities, and leaked secrets. This plugin enforces those standards in the agent coding loop: 7,500+ distinct issue types, secrets scanning, agentic analysis, and quality gates across 40+ languages.", "SonarQube 是数百万开发者使用的 AI 代码质量与安全验证平台，可发现缺陷、漏洞及泄露的密钥。此插件在智能体编程流程中落实这些标准，支持超过 7,500 种问题类型、密钥扫描、智能体分析，以及覆盖 40 多种语言的质量门禁。"],
+    ["Turn an idea into a website, dashboard, report, or small web tool you can share. Build it in chat or bring your own work, and publish it with Spacefast.", "将想法变成可分享的网站、仪表板、报告或小型网页工具。在对话中构建，或导入您已有的作品，再通过 Spacefast 发布。"],
+    ["Web search, content extraction, website crawling, URL discovery, and deep research for Antigravity via Tavily's hosted MCP server and skills.", "通过 Tavily 托管的 MCP 服务器和技能，为 Antigravity 提供网页搜索、内容提取、网站抓取、网址发现及深度研究功能。"],
+    ["Run, debug and triage tests on the TestMu AI cloud, plus Kane CLI for browser and mobile test automation and Rook CLI for testing AI agents.", "在 TestMu AI 云端运行、调试测试并对问题进行分类处理，同时提供用于浏览器和移动端测试自动化的 Kane CLI，以及用于测试 AI 智能体的 Rook CLI。"],
+    ["Browse, search, and manage Google Drive files and folders. Use when the user shares a drive.google.com URL, asks what is in a folder, wants a file found, downloaded, uploaded, updated in place, moved, copied, or renamed, wants a Google file exported to PDF, Markdown, or CSV, wants comments read or added, wants sharing and permissions checked or changed, or wants Drive activity watched. Don't use for editing the contents of a Doc, Sheet, or Slides deck.", "浏览、搜索和管理 Google 云端硬盘中的文件和文件夹。适用于用户提供 drive.google.com 链接、询问文件夹内容，以及查找、下载、上传、原位更新、移动、复制或重命名文件；也适用于将 Google 文件导出为 PDF、Markdown 或 CSV，读取或添加评论，检查或修改共享权限，以及监测云端硬盘活动。不用于编辑文档、表格或幻灯片的正文内容。"],
+    ["(Preview & Quota Heavy) Run a swarm: several agents working in parallel on one task, each in its own conversation, collaborating through a shared message board. Use when the work splits into pieces that can be done at the same time, or when a second pair of eyes should check the first pair's work.", "（预览功能，配额消耗较高）运行智能体集群：多个智能体在各自的对话中并行处理同一项任务，通过共享消息板协作。适用于能够拆分为并行部分的工作，或需要另一个智能体复核已有工作的情况。"],
+    ["ONLY for the native-swarm worker whose brief says it is the monitor. On a timer, it checks whether the whole swarm has stalled and calls on the one member who can unstick it. Coordinators and other workers: do not load this.", "仅供任务说明中被指定为监控者的原生智能体集群成员使用。它会定时检查整个集群是否停滞，并联系能够解除阻塞的成员。协调者和其他成员不应加载此技能。"],
+    ["Build, package, and debug MCP Apps for Antigravity: MCP server tools whose results render as interactive UI in the conversation, in the side pane, or full-page from the sidebar. Use when adding a UI to an MCP tool, building or theming the app itself, packaging it as a plugin, or debugging an app that doesn't render or behave as expected.", "为 Antigravity 构建、打包和调试 MCP 应用：这些 MCP 服务器工具可将结果呈现为对话内、侧面板或从侧边栏打开的全页交互界面。适用于为 MCP 工具添加界面、构建或调整应用主题、将应用打包为插件，以及排查应用无法呈现或行为异常的问题。"],
+    ["Migrates the user's MCP servers, skills, slash commands, subagents, and instruction files from other coding agents (Claude Code, Codex, Cursor, Gemini CLI) into one new Antigravity plugin. Use when the user wants to bring over, import, or migrate their setup or config from another agent or tool. Don't use for installing Marketplace plugins or authoring a new plugin from scratch (use the plugin skill).", "将其他编程智能体（Claude Code、Codex、Cursor、Gemini CLI）的 MCP 服务器、技能、斜杠命令、子智能体和指令文件迁移到一个新的 Antigravity 插件中。适用于从其他智能体或工具导入、迁移配置的需求。不用于安装市场插件或从零编写插件；编写新插件应使用 plugin 技能。"],
     // Canva
     ["Create, edit, review, resize, and brand-check Canva designs with the Canva MCP server.","通过 Canva MCP 服务器创建、编辑、审阅 Canva 设计，调整尺寸并检查品牌规范。"],
     // Figma
@@ -966,8 +1265,23 @@ DOM_TRANSLATOR_INJECTION = r"""
     if (normalized !== trimmed && dictionary[normalized]) {
       return text.replace(trimmed, () => dictionary[normalized]);
     }
+    const modelLoadingError = normalized.match(/^failed to get load code assist response: Post "(https?:\/\/[^"\s]+)": Post "(https?:\/\/[^"\s]+)": dial tcp (\S+): connectex: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond\.$/);
+    if (modelLoadingError) {
+      const [, url, tokenUrl, address] = modelLoadingError;
+      return text.replace(trimmed, () => '获取代码辅助加载响应失败：向“' + url +
+        '”发送 POST 请求时出错：向“' + tokenUrl + '”发送 POST 请求时出错：连接 TCP ' +
+        address + ' 失败（connectex）：连接尝试失败，因为对方在一段时间后未正确响应，或已建立的连接因远程主机未响应而失败。');
+    }
+    // A card may visually truncate a longer DOM string. Use the approved
+    // abbreviated translation for the verified GitHub description opening.
+    if (/^Access and clone GitHub repositories in remote(?:\s|$)/.test(normalized)) {
+      return text.replace(trimmed, () => dictionary["Access and clone GitHub repositories in remot..."]);
+    }
     const ellipsis = normalized.match(/^(.*?)(?:\.{3}|…)$/);
     const prefix = ellipsis ? ellipsis[1].trimEnd() : "";
+    // Observer passes must keep verified translations intact even when they
+    // contain product names recognized by older fallback rules.
+    if (marketplaceDescriptionRules.some(([, translated]) => translated === normalized)) return text;
     const descriptions = marketplaceDescriptionRules.filter(([original]) =>
       original === normalized || (prefix.length >= 24 && original.startsWith(prefix)));
     if (descriptions.length === 1) {
@@ -977,7 +1291,8 @@ DOM_TRANSLATOR_INJECTION = r"""
     // Dynamic Regex Translations
     const deletionPrompt = matchProjectDeletionPrompt(trimmed);
     if (deletionPrompt) {
-      return text.replace(trimmed, () => deletionPrompt.prefix + deletionPrompt.value + deletionPrompt.suffix);
+      const {rule, match} = deletionPrompt;
+      return text.replace(trimmed, () => rule.prefix + match[2] + (rule.noun || '') + rule.suffix);
     }
     let m;
     if ((m = trimmed.match(/^(?:Voice chat|语音对话)(\s*·\s*)((?:\d{1,2}:){1,2}\d{2})(\s*·\s*)(\d+(?:\.\d+)?)s$/))) {
@@ -996,10 +1311,10 @@ DOM_TRANSLATOR_INJECTION = r"""
       return text.replace(trimmed, () => "本次对话已启用 " + m[1] + " 个");
     }
     // Tooltip labels may share a text node with a user-configurable shortcut.
-    if ((m = trimmed.match(/^(Select Project|Send [Mm]essage|Search Conversations|Quote|Stop Recording(?: and Send)?|Mute mic|Mute Antigravity)(\s+.+)$/))) {
+    if ((m = trimmed.match(/^(Select Project|Send [Mm]essage|Search Conversations|Quote|Side Question|Unpin|Previous Match|Next Match|Close|Stop Recording(?: and Send)?|(?:Mute|Unmute) mic|(?:Mute|Unmute) Antigravity)(\s+.+)$/))) {
       const shortcut = m[2].trim().replace(/^\((.*)\)$/, "$1");
       if (/^(?:(?:Ctrl|Cmd|Alt|Shift|Meta)\s*\+\s*)+\S+$/.test(shortcut) ||
-          /^[⌘⌃⌥⇧]+\S+$/.test(shortcut) || shortcut === "Enter") {
+          /^[⌘⌃⌥⇧]+\S+$/.test(shortcut) || shortcut === "Enter" || shortcut === "Escape") {
         return text.replace(trimmed, () => dictionary[m[1]] + m[2]);
       }
     }
@@ -1101,8 +1416,8 @@ DOM_TRANSLATOR_INJECTION = r"""
     if ((m = trimmed.match(/^Background Tasks?\s*(\d+)$/i))) return text.replace(trimmed, "后台任务 " + m[1]);
     if ((m = trimmed.match(/^Terminals?\s*(\d+)$/i))) return text.replace(trimmed, "终端 " + m[1]);
     if ((m = trimmed.match(/^No subagents?(?:\s*running)?\.?$/i))) return text.replace(trimmed, "暂无子智能体");
-    if ((m = trimmed.match(/^Available AI Credits: ([\d,]+)$/))) {
-      return text.replace(trimmed, "可用 AI 积分: " + m[1]);
+    if ((m = normalized.match(/^Available AI [Cc]redits:\s*(\d+(?:,\d{3})*(?:\.\d+)?)$/))) {
+      return text.replace(trimmed, () => "可用 AI 积分：" + m[1]);
     }
     if ((m = trimmed.match(/^Send feedback as (.+)$/))) {
       return text.replace(trimmed, "以 " + m[1] + " 的身份发送反馈");
@@ -1274,34 +1589,72 @@ DOM_TRANSLATOR_INJECTION = r"""
     if (!prompt) return false;
     const protectedContent = 'pre, code, .monaco-editor, textarea, input, script, style, [contenteditable="true"]';
     if ((el.closest && el.closest(protectedContent)) || el.querySelector(protectedContent)) return false;
-    const start = raw.length - raw.trimStart().length + prompt.offset;
-    const end = start + prompt.value.length;
+    const {rule, match} = prompt;
+    // Map each phrase back to its original text nodes. The bold element can
+    // contain just the number, or the number and the entire noun phrase.
+    const targets = [rule.prefix, null, ...(rule.noun ? [rule.noun] : []), rule.suffix];
+    let position = raw.length - raw.trimStart().length;
+    const parts = targets.map((target, index) => {
+      const start = position;
+      position += match[index + 1].length;
+      return {start, end: position, target};
+    });
     const nodes = [];
     const collect = node => {
       if (node.nodeType === Node.TEXT_NODE) nodes.push(node);
       else Array.from(node.childNodes || []).forEach(collect);
     };
     collect(el);
-    const groups = [[], [], []];
     let offset = 0;
     for (const node of nodes) {
-      const next = offset + node.textContent.length;
-      if (next <= start) groups[0].push(node);
-      else if (offset >= end) groups[2].push(node);
-      else if (offset >= start && next <= end) groups[1].push(node);
-      else return false;
+      const source = node.textContent;
+      const next = offset + source.length;
+      let translated = source.slice(0, Math.max(0, parts[0].start - offset));
+      for (const {start, end, target} of parts) {
+        if (next <= start || offset >= end) continue;
+        if (target === null) {
+          translated += source.slice(Math.max(0, start - offset), end - offset);
+          projectDeletionValueOwners.set(node, el);
+        } else if (offset <= start) {
+          translated += target;
+        }
+      }
+      translated += source.slice(Math.max(0, position - offset));
+      if (source !== translated) node.textContent = translated;
       offset = next;
     }
-    if (groups.some(group => !group.length)) return false;
-    // Keep React's variable nodes and their formatting; replace only surrounding wording.
-    groups[1].forEach(node => projectDeletionValueOwners.set(node, el));
-    for (const [index, target] of [[0, prompt.prefix], [2, prompt.suffix]]) {
-      groups[index].forEach((node, textIndex) => {
-        const translated = textIndex === 0 ? target : '';
-        if (node.textContent !== translated) node.textContent = translated;
-      });
-    }
     return true;
+  }
+
+  function translateModelOption(node) {
+    const label = node.textContent.trim();
+    if (label !== 'New' && label !== '新建') return false;
+    // Menus can render as plain divs. Recognize the model row, including
+    // effort labels already translated in this render.
+    for (let el = node.parentElement; el && el.tagName !== 'BODY'; el = el.parentElement) {
+      const row = (el.textContent || '').trim();
+      if (row.length > 100) break;
+      if (/^(?:(?:Orchestrator )?Gemini 4 (?:Argon|Neon|Hydrogen|Carbon)|Orchestrator \((?:Argon|Neon)\)|Claude (?:Opus|Sonnet) 5\.5)\s*(?:Low|Medium|High|Extra(?: High)?|低|中|高|超高)?\s*(?:New|新建)$/.test(row)) {
+        node.textContent = node.textContent.replace(label, '新增');
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function isVoiceTranscriptDuration(node) {
+    if (!/^(?:(?:\d{1,2}:){1,2}\d{2}\s*·\s*)?(?:\d+(?:\.\d+)?)?s$/.test(node.textContent.trim())) return false;
+    let metadata = node.parentElement;
+    for (let depth = 0; metadata && depth < 3 && metadata.tagName !== 'BODY'; depth++, metadata = metadata.parentElement) {
+      if (!/^(?:\d{1,2}:){1,2}\d{2}\s*·\s*\d+(?:\.\d+)?s$/.test((metadata.textContent || '').trim())) continue;
+      let card = metadata.parentElement;
+      for (let level = 0; card && level < 3 && card.tagName !== 'BODY'; level++, card = card.parentElement) {
+        if (card.querySelectorAll && Array.from(card.querySelectorAll('*')).some(el =>
+            /^(?:Voice transcript|语音转录)$/.test((el.textContent || '').trim()))) return true;
+      }
+      return false;
+    }
+    return false;
   }
 
   function translateVoiceChatDuration(node) {
@@ -1431,20 +1784,48 @@ DOM_TRANSLATOR_INJECTION = r"""
     return changed;
   }
 
+  function translateDialogTextParts(el) {
+    if (el.childNodes.length !== 3 || (el.tagName !== 'SPAN' && el.tagName !== 'P')) return false;
+    const [before, value, after] = el.childNodes;
+    if ([before, value, after].some(node => node.nodeType !== Node.TEXT_NODE)) return false;
+    const prefix = before.data.trim();
+    const suffix = after.data.trim();
+    for (const rule of dialogTextTemplates) {
+      if (prefix !== rule.source[0].trim() && prefix !== rule.target[0].trim()) continue;
+      if (suffix !== rule.source[1].trim() && suffix !== rule.target[1].trim()) continue;
+      if (value.data !== rule.value && value.data !== rule.translatedValue &&
+          !(rule.customValueScope && el.closest(rule.customValueScope))) continue;
+      if (el.closest('pre, code, .monaco-editor, textarea, input, script, style, [contenteditable="true"]')) return false;
+      if (before.data !== rule.target[0]) before.data = rule.target[0];
+      if (value.data === rule.value && value.data !== rule.translatedValue) value.data = rule.translatedValue;
+      if (after.data !== rule.target[1]) after.data = rule.target[1];
+      // Preserve React's original nodes and any user-selected SSH path.
+      return true;
+    }
+    return false;
+  }
+
   function translateInlineNotice(el) {
     if (!el || !el.querySelectorAll || el.tagName === 'BODY' || el.tagName === 'HTML') return false;
+    if (translateDialogTextParts(el)) return true;
     const normalize = text => text.replace(/\s+/g, ' ').trim();
     const text = normalize(el.textContent || '');
-    const rule = inlineNoticeRules.find(({source, target}) =>
-      text.startsWith(source[0]) || text.startsWith(target[0]));
+    const variants = (rule, index) => [rule.source[index], rule.target[index],
+      ...((rule.alternates && rule.alternates[index]) || [])].map(normalize);
+    const rule = inlineNoticeRules.find(rule => variants(rule, 0).some(prefix =>
+      text.startsWith(prefix || rule.target[1])));
     if (!rule) return false;
     const protectedContent = 'pre, code, .monaco-editor, textarea, input, script, style, [contenteditable="true"]';
-    if ((el.closest && el.closest(protectedContent)) || el.querySelector(protectedContent)) return false;
+    const protectedDescendants = rule.allowInlineCode ? protectedContent.replace('code, ', '') : protectedContent;
+    if ((el.closest && el.closest(protectedContent)) || el.querySelector(protectedDescendants)) return false;
+    if (rule.allowInlineCode && Array.from(el.querySelectorAll('code')).some(code =>
+        normalize(code.textContent || '') !== rule.source[1])) return false;
     const isLabel = node => {
       const label = normalize(node.textContent || '');
-      return label === rule.source[1] || label === rule.target[1];
+      return variants(rule, 1).includes(label);
     };
-    let links = Array.from(el.querySelectorAll('a, button, [role="link"], [role="button"]')).filter(isLabel);
+    const controls = Array.from(el.querySelectorAll('a, button, [role="link"], [role="button"]'));
+    let links = controls.filter(isLabel);
     if (!links.length) {
       // Some settings entries use a clickable span without an ARIA role.
       const labels = Array.from(el.querySelectorAll('*')).filter(isLabel);
@@ -1452,10 +1833,15 @@ DOM_TRANSLATOR_INJECTION = r"""
     }
     if (links.length !== 1) return false;
     const link = links[0];
+    const trailingLinks = controls.filter(control => rule.trailingLinks &&
+      rule.trailingLinks.includes(normalize(control.textContent || '')));
     const groups = [[], [], []];
     let group = 0;
+    let afterTrailingLink = false;
     const collectText = node => {
+      if (group === 2 && trailingLinks.includes(node)) { afterTrailingLink = true; return; }
       if (node.nodeType === Node.TEXT_NODE) {
+        if (afterTrailingLink && /^[\s.。]*$/.test(node.textContent)) return;
         groups[group].push(node);
         return;
       }
@@ -1467,14 +1853,18 @@ DOM_TRANSLATOR_INJECTION = r"""
     const values = groups.map(nodes => nodes.map(node => node.textContent).join(''));
     if (values.some((value, index) => {
       const current = normalize(value);
-      return (current !== rule.source[index] && current !== rule.target[index]) ||
+      return !variants(rule, index).includes(current) ||
         (!groups[index].length && rule.target[index]);
     })) return false;
+    let changed = false;
     groups.forEach((nodes, index) => nodes.forEach((node, textIndex) => {
       const translated = textIndex === 0 ? rule.target[index] : '';
-      if (node.textContent !== translated) node.textContent = translated;
+      if (node.textContent !== translated) {
+        node.textContent = translated;
+        changed = true;
+      }
     }));
-    return true;
+    return changed;
   }
 
   function translateCloudResourceNotice(el) {
@@ -1572,6 +1962,48 @@ DOM_TRANSLATOR_INJECTION = r"""
     return true;
   }
 
+  function decodeSshHostnameReason(reason) {
+    if (!/^(?:\\[0-3][0-7]{2})+$/.test(reason)) return reason;
+    const bytes = Uint8Array.from(reason.match(/[0-7]{3}/g), octal => parseInt(octal, 8));
+    for (const encoding of ['utf-8', 'gb18030']) {
+      try {
+        const decoded = new TextDecoder(encoding, {fatal: true}).decode(bytes);
+        if (/\p{Script=Han}/u.test(decoded) && !/[\x00-\x1f\x7f-\x9f]/.test(decoded)) return decoded;
+      } catch {
+        // Try the next encoding. Keep the diagnostic verbatim if decoding fails.
+      }
+    }
+    return reason;
+  }
+
+  const sshConnectionAdvice = "Couldn't connect to the SSH host. Check its name, your network and ssh config (e.g. a ProxyCommand), and that ssh to it works in a terminal without a prompt.";
+
+  function translateSshConnectionError(node) {
+    const parent = node.parentElement;
+    const source = node.textContent;
+    const titlePrefix = "Couldn't connect to ";
+    const translatedPrefix = '无法连接到 ';
+    const first = parent.firstChild;
+    const hasSplitTitle = first && first.nextSibling === parent.lastChild &&
+      parent.lastChild.nodeType === Node.TEXT_NODE &&
+      (first.textContent === titlePrefix || first.textContent === translatedPrefix);
+    if (!hasSplitTitle && !source.startsWith(sshConnectionAdvice) &&
+        !source.startsWith('ssh exited (exit code ') && !source.startsWith('ssh: Could not resolve hostname ')) return false;
+    if (!parent.closest('[data-testid="ssh-connect-error"]')) return false;
+    if (hasSplitTitle) {
+      if (first.textContent === titlePrefix) first.textContent = translatedPrefix;
+      return true;
+    }
+    const translated = source.replace(sshConnectionAdvice, () => translateText(sshConnectionAdvice))
+      .replace(/(^|\r?\n)([ \t]*)ssh exited \(exit code (-?\d+)\)/g,
+        (_, line, space, code) => line + space + 'SSH 已退出（退出代码 ' + code + '）')
+      .replace(/(^|\r?\n|）:)([ \t]*)ssh: Could not resolve hostname ([^\r\n]+?)(?::[ \t]+([^\r\n]*))?(?=\r?$|\r?\n)/g,
+        (_, line, space, host, reason) => line + space + 'ssh：无法解析主机名 ' + host +
+          (reason === undefined ? '' : '：' + decodeSshHostnameReason(reason.trim())));
+    if (translated !== source) node.textContent = translated;
+    return true;
+  }
+
   function processNode(node) {
     if (node.nodeType === Node.TEXT_NODE) {
       // Avoid modifying code snippets or editable user content.
@@ -1580,12 +2012,14 @@ DOM_TRANSLATOR_INJECTION = r"""
         return;
       }
       if (node.parentElement) {
+        if (translateSshConnectionError(node)) return;
+        if (isVoiceTranscriptDuration(node)) return;
         const deletionOwner = projectDeletionValueOwners.get(node);
         if (deletionOwner && deletionOwner.contains(node) && translateProjectDeletionPrompt(deletionOwner)) return;
         if (deletionOwner) projectDeletionValueOwners.delete(node);
         if (translateProjectDeletionPrompt(node.parentElement) ||
             (node.parentElement.parentElement && translateProjectDeletionPrompt(node.parentElement.parentElement))) return;
-        if (translateArchiveRestore(node) || translateVoiceChatDuration(node)) return;
+        if (translateArchiveRestore(node) || translateVoiceChatDuration(node) || translateModelOption(node)) return;
         if (translateArchiveToast(node.parentElement) ||
             (node.parentElement.parentElement && translateArchiveToast(node.parentElement.parentElement))) return;
         if (translateInlineNotice(node.parentElement) ||
@@ -1681,8 +2115,29 @@ MENU_TRANSLATOR_INJECTION = r"""
     'Downloading Update...': '正在下载更新...', 'Restart to Update': '重启以应用更新',
     'Undo': '撤销', 'Redo': '重做', 'Cut': '剪切', 'Copy': '复制', 'Paste': '粘贴',
     'Rename': '重命名', 'Pin': '置顶', 'Mark Unread': '标记为未读',
+    'Mark This Conversation as Unread': '将此对话标记为未读',
+    'Rename This Conversation': '重命名此对话',
+    'Copy Conversation Markdown': '复制对话的 Markdown 内容',
+    'Find in Conversation': '在对话中查找',
+    'Comment on Selection': '评论所选内容', 'Side Question Selection': '针对所选内容发起旁支提问',
+    'Side Question': '旁支提问', 'Terminal: Add to Chat': '终端：添加到对话',
+    'Terminal: Select All': '终端：全选', 'Remove from Split': '从分屏中移除',
+    'Scroll to Bottom': '滚动到底部', 'Copy transcript': '复制转录文本',
+    'Open SSH Host': '打开 SSH 主机',
+    'Undo to this point': '撤销至此处',
+    'Projects (Archived)': '项目（已归档）',
+    'Delete Permanently': '永久删除', 'Restore Conversation': '取消对话归档',
+    'SSH Host': 'SSH 主机', 'Connect to SSH Host': '连接到 SSH 主机',
+    'Connect to SSH Host...': '连接到 SSH 主机...', 'Connect to SSH Host…': '连接到 SSH 主机...',
+    'Search Hosts...': '搜索主机...', 'Search Hosts…': '搜索主机...',
+    'No hosts in ~/.ssh/config yet': '~/.ssh/config 中暂无主机',
+    'No hosts in ~/.ssh/config yet. Type one above.': '~/.ssh/config 中暂无主机，请在上方输入。',
+    'Restore': '取消归档',
     'Conversation Name': '对话名称', 'Conversation ID': '对话 ID', 'Project Name': '项目名称',
     'Copy Project Name': '复制项目名称', 'Project Settings': '项目设置',
+    'Delete Project': '删除项目',
+    'Sort By': '排序方式', 'Last Updated': '最后更新',
+    'Last Prompt': '最新提示词', 'Last prompt': '最新提示词', 'Custom Order': '自定义顺序',
     'Show in File Explorer': '在文件资源管理器中显示',
     'Archive': '归档', 'Delete': '删除',
     'Select All': '全选', 'Minimize': '最小化', 'Close': '关闭', 'Quit Antigravity': '退出 Antigravity',
@@ -1721,6 +2176,63 @@ MENU_TRANSLATOR_INJECTION = r"""
   } catch(e) {
     console.error("Menu hooking failed:", e);
   }
+})();
+"""
+
+SWARM_PANEL_INJECTION = r"""
+// Antigravity Chinese Localization Engine - Swarm Panel
+(() => {
+  const {app, session, webFrameMain} = require('electron');
+  // The built-in panel is a separate plugin document with its own renderer.
+  function localizeEmptyPanel() {
+    if (location.protocol !== 'plugin:') return;
+    const root = document.querySelector('#empty[data-testid="swarm-empty-state"]');
+    if (!root || document.title !== 'Swarm') return;
+    const title = root.querySelector('#empty-title');
+    const hint = root.querySelector('.empty-hint');
+    const body = root.querySelector('#empty-body');
+    if (!title || !hint || !body) return;
+    const bodyPrefixes = new Map([
+      ['Open this pane from a conversation to see its swarm. Swarms started there appear here automatically; start one with',
+       '从对话中打开此面板，即可查看该对话的智能体集群。在对话中启动的集群会自动显示在此处；使用 '],
+      ['Swarms started in this conversation appear here automatically, with their board, members and @mention graph. Start one with',
+       '在此对话中启动的智能体集群会自动显示在此处，包括协作看板、成员和 @提及关系图。使用 ']
+    ]);
+    function update() {
+      for (const [el, source, target] of [
+        [title, 'No swarm in this conversation', '此对话中暂无智能体集群'],
+        [hint, 'Watching for a swarm', '正在等待智能体集群']
+      ]) {
+        for (const node of el.childNodes) {
+          if (node.nodeType === Node.TEXT_NODE && node.data.trim() === source)
+            node.data = node.data.replace(source, target);
+        }
+      }
+      const command = body.querySelector('code');
+      if (command?.textContent !== '/swarm') return;
+      const before = command.previousSibling, after = command.nextSibling;
+      if (before?.nodeType !== Node.TEXT_NODE || after?.nodeType !== Node.TEXT_NODE ||
+          after.data.trim() !== '.') return;
+      const prefix = bodyPrefixes.get(before.data.trim());
+      if (!prefix) return;
+      before.data = prefix;
+      after.data = ' 即可启动集群。';
+    }
+    update();
+    new MutationObserver(update).observe(root, {subtree: true, childList: true, characterData: true});
+  }
+  const script = '(' + localizeEmptyPanel.toString() + ')()';
+  app.on('web-contents-created', (_event, contents) => {
+    if (contents.session !== session.defaultSession || contents.getType() === 'webview') return;
+    contents.on('did-frame-finish-load', (_event, main, processId, routingId) => {
+      if (main) return;
+      const frame = webFrameMain.fromId(processId, routingId);
+      if (frame && /^plugin:\/\/[^/]+\/(?:[?#].*)?$/.test(frame.url)) {
+        // A frame can be detached while the panel is closing.
+        frame.executeJavaScript(script).catch(() => {});
+      }
+    });
+  });
 })();
 """
 
@@ -1845,13 +2357,12 @@ def build_injections(dictionary_snapshot=None):
     dom = DOM_TRANSLATOR_INJECTION.replace('  function translateText(text) {', helpers + '\n  function translateText(text) {', 1)
     dom = dom.replace('    if (!trimmed) return text;',
                       '    if (!trimmed) return text;\n    const custom = customTranslation(text);\n    if (custom !== undefined) return custom;', 1)
-    dom = dom.replace('      if (node.parentElement) {\n        if (translateArchiveRestore',
+    dom = dom.replace('      if (node.parentElement) {\n',
                       '      if (node.parentElement) {\n        if (applyCustomAncestors(node)) return;\n'
                       '        if (customTextStates.get(node) === node.textContent) return;\n'
                       '        customTextStates.delete(node);\n'
                       '        const custom = customTranslation(node.textContent);\n'
-                      '        if (custom !== undefined) { customTextStates.set(node, custom); if (custom !== node.textContent) node.textContent = custom; return; }\n'
-                      '        if (translateArchiveRestore', 1)
+                      '        if (custom !== undefined) { customTextStates.set(node, custom); if (custom !== node.textContent) node.textContent = custom; return; }\n', 1)
     dom = dom.replace("      const textArea = node.tagName === 'TEXTAREA';",
                       "      const customElement = applyCustomElement(node);\n      const textArea = node.tagName === 'TEXTAREA';", 1)
     dom = dom.replace('      if (!textArea) {', '      if (!textArea && !customElement) {', 1)
@@ -1884,6 +2395,9 @@ def build_injections(dictionary_snapshot=None):
 
 def _inject(stage, dictionary_snapshot=None):
     dom, menu = build_injections(dictionary_snapshot)
+    if (stage / 'dist/customScheme.js').is_file() and (stage / 'dist/main.js').is_file():
+        append_once(stage / 'dist/main.js', SWARM_PANEL_INJECTION,
+                    'Antigravity Chinese Localization Engine - Swarm Panel', 'Swarm Panel')
     append_once(stage / 'dist/preload.js', dom,
                 'Antigravity Chinese Localization Engine', 'Web UI Injection')
     append_once(stage / 'dist/menu.js', menu,

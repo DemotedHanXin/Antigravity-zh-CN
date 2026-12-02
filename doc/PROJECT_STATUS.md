@@ -71,7 +71,7 @@
 - 原生菜单翻译保留菜单动作；原生更新弹窗只替换显示字段；`restore_page` 图标有定向 SVG 修复逻辑。
 - DOM 遍历避开代码块、Monaco 编辑器与可编辑正文，输入框占位文字可以翻译。上述保护不能替代真实应用页面的验收。
 
-内置词典和动态规则仍由 `src/Antigravity-Patcher.py` 维护，999 条普通词条同步提取到 `app/resources/builtin-dictionary.json` 供 GUI 展示，一致性测试防止二者漂移。GUI 的用户 JSON 覆盖层经严格校验后交给共享引擎；动态/系统规则只读。CLI 不传词典快照时保持原行为。
+内置词典和动态规则仍由 `src/Antigravity-Patcher.py` 维护，1333 条普通词条同步提取到 `app/resources/builtin-dictionary.json` 供 GUI 展示，一致性测试防止二者漂移。GUI 的用户 JSON 覆盖层经严格校验后交给共享引擎；动态/系统规则只读。CLI 不传词典快照时保持原行为。
 
 ## 2. 源码结构
 
@@ -255,7 +255,7 @@ GUI 新增测试覆盖词典严格导入、特殊字符/对象键、跨节点禁
 | `app/onboarding.py`、`app/workers.py` | 三步只读引导与后台 QThread，GUI 线程只渲染结果 |
 | `app/dictionary.py`、`app/storage.py` | 词典校验、覆盖合并、单次读取快照、文件锁、原子保存及显式恢复 |
 | `app/services.py` | 复用 src 脚本，安装预检、阶段输出、互斥、代理计划复核、脱敏诊断 |
-| `app/resources/builtin-dictionary.json` | 951 UI + 48 menu 普通词条的同步目录 |
+| `app/resources/builtin-dictionary.json` | 1253 UI + 80 menu 普通词条的同步目录 |
 | `packaging/` | 固定依赖、PyInstaller、MSI 构建与校验、可选 Inno 配置、许可文件 |
 | `tests/test_app_*.py`、`tests/test_onboarding.py` | GUI/服务/词典专项回归 |
 | `tests/render_app.py` | 生成实际 Qt 日夜、宽窄和字号检查图，不写真实安装 |

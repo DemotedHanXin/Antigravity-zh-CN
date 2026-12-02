@@ -8,6 +8,7 @@ FIXTURES = r"""
 <div role="dialog">
   <p id="question">Are you sure you want to delete the <span>项目 </span><strong id="name" data-project="Antigravity_Work">Antigravity_Work</strong>?</p>
   <p id="count">This will permanently delete <span><b id="number">2</b></span> 个进行中的对话 within it.</p>
+  <p id="bold-count">This will permanently delete <strong>2 个进行中的对话</strong> within it.</p>
   <button id="confirm">Delete</button>
 </div>
 <textarea id="feedback" placeholder="Describe the bug you encountered…">Continue with Google</textarea>
@@ -27,6 +28,7 @@ const questionNodes = allNodes(get('question'));
 const countNodes = allNodes(get('count'));
 const name = get('name');
 const number = get('number').firstChild;
+const quantity = get('bold-count').querySelector('strong').firstChild;
 const feedback = get('feedback');
 const feedbackText = feedback.firstChild;
 let confirms = 0;
@@ -37,6 +39,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     await tick();
     ensure(get('question').textContent === '确定要删除项目“Antigravity_Work”吗？', 'split project question incorrect');
     ensure(get('count').textContent === '这将永久删除其中的 2 个进行中的对话。', 'split count incorrect');
+    ensure(get('bold-count').textContent === get('count').textContent &&
+           quantity.data === '2 个进行中的对话', 'bold quantity lost its wording or emphasis');
+    quantity.data = '1 active conversation';
+    await tick();
+    ensure(get('bold-count').textContent === '这将永久删除其中的 1 个进行中的对话。' &&
+           quantity.data === '1 个进行中的对话', 'rerendered bold quantity incorrect');
     ensure(feedback.placeholder === '描述您遇到的错误...', 'Unicode placeholder not translated');
     ensure(get('shortcut').placeholder === '请按下快捷键...', 'shortcut placeholder not translated');
     for (const [original, expected] of [

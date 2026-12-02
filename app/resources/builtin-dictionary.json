@@ -246,6 +246,60 @@
       "note": ""
     },
     {
+      "id": "e80c566e0a52f329681d8cdd",
+      "scope": "ui",
+      "source": "Swarm",
+      "target": "智能体集群",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "7c2838021dff38ad08f67153",
+      "scope": "ui",
+      "source": "No swarm in this conversation",
+      "target": "此对话中暂无智能体集群",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "ac5269e3ea91084e9442ae8f",
+      "scope": "ui",
+      "source": "Open this pane from a conversation to see its swarm. Swarms started there appear here automatically; start one with /swarm.",
+      "target": "从对话中打开此面板，即可查看该对话的智能体集群。在对话中启动的集群会自动显示在此处；使用 /swarm 即可启动集群。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "8fa79f136b43e7cb4d6a7e0d",
+      "scope": "ui",
+      "source": "Open this pane from a conversation to see its swarm.",
+      "target": "从对话中打开此面板，即可查看该对话的智能体集群。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "5f6bb51e89cb851c2beac801",
+      "scope": "ui",
+      "source": "Swarms started there appear here automatically; start one with /swarm.",
+      "target": "在对话中启动的集群会自动显示在此处；使用 /swarm 即可启动集群。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "7e10be72e063b9de0a4c2079",
+      "scope": "ui",
+      "source": "Watching for a swarm",
+      "target": "正在等待智能体集群",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
       "id": "e0279b51424427070086091a",
       "scope": "ui",
       "source": "Cancel",
@@ -511,6 +565,312 @@
       "scope": "ui",
       "source": "Repo",
       "target": "仓库",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "a28dbb1e01c6296974387e3c",
+      "scope": "ui",
+      "source": "Drive",
+      "target": "云端硬盘",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "e59f37f0e0f0c2a4c318fa6a",
+      "scope": "ui",
+      "source": "Set up",
+      "target": "设置",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "fed44f2d7ab98b74cbf7e1b3",
+      "scope": "ui",
+      "source": "Sort By",
+      "target": "排序方式",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "884e93159486fc82c8f0efa3",
+      "scope": "ui",
+      "source": "Pinned Conversations",
+      "target": "已置顶对话",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "5ee12cc002b61d0121abf754",
+      "scope": "ui",
+      "source": "Unpin",
+      "target": "取消置顶",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "7897139a2243270c215a9539",
+      "scope": "ui",
+      "source": "Match Case",
+      "target": "区分大小写",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "712164ce2812a920a19b2ae0",
+      "scope": "ui",
+      "source": "Match Case (Aa)",
+      "target": "区分大小写 (Aa)",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "c9e670d956c483b308fba00e",
+      "scope": "ui",
+      "source": "Match Whole Word",
+      "target": "全字匹配",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "71c8cb27e969b0ce153227ad",
+      "scope": "ui",
+      "source": "Match Whole Word (ab)",
+      "target": "全字匹配 (ab)",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "4a58eb391e7487c66ed1a6a1",
+      "scope": "ui",
+      "source": "Use Regular Expression",
+      "target": "使用正则表达式",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "7dde1862c8c30e53c407cc53",
+      "scope": "ui",
+      "source": "Use Regular Expression (.*)",
+      "target": "使用正则表达式 (.*)",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "4373b0a315373e7be945e7bf",
+      "scope": "ui",
+      "source": "No Results",
+      "target": "无结果",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "becdd780c0718de5b138a618",
+      "scope": "ui",
+      "source": "Previous Match",
+      "target": "上一个匹配项",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "93661fe35e2999530aa0cfef",
+      "scope": "ui",
+      "source": "Next Match",
+      "target": "下一个匹配项",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "f30c79bd1108cb648476f2f6",
+      "scope": "ui",
+      "source": "Close",
+      "target": "关闭",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "3fb85e7117fe3e1be742295c",
+      "scope": "ui",
+      "source": "Swarms started in this conversation appear here automatically, with their board, members and @mention graph. Start one with /swarm.",
+      "target": "在此对话中启动的智能体集群会自动显示在此处，包括协作看板、成员和 @提及关系图。使用 /swarm 即可启动集群。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "964f0c870c0da47594746a58",
+      "scope": "ui",
+      "source": "New Side Question",
+      "target": "新建旁支提问",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "1c0ccd0221d47ee643d6f9fa",
+      "scope": "ui",
+      "source": "Side Questions",
+      "target": "旁支提问",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "d96337c70bc08821cfaeb116",
+      "scope": "ui",
+      "source": "Side Question",
+      "target": "旁支提问",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "32b56b99f5666a0f26574318",
+      "scope": "ui",
+      "source": "Side Question Selection",
+      "target": "针对所选内容发起旁支提问",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "d7f39d7ddfe1b0b663625938",
+      "scope": "ui",
+      "source": "Comment on Selection",
+      "target": "评论所选内容",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "4f36d6b4ce3579eee0e2c5b3",
+      "scope": "ui",
+      "source": "Cancel Generation",
+      "target": "取消生成",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "5cd67e1a4b5e4a0dd0eacdaa",
+      "scope": "ui",
+      "source": "Terminal: Add to Chat",
+      "target": "终端：添加到对话",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "abafc7b99cd09b4400739b55",
+      "scope": "ui",
+      "source": "Terminal: Select All",
+      "target": "终端：全选",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "a9e06d3c3aae9843674dbdb0",
+      "scope": "ui",
+      "source": "Remove from Split",
+      "target": "从分屏中移除",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "8dc3d5682cadf79f72d3764e",
+      "scope": "ui",
+      "source": "Scroll to Bottom",
+      "target": "滚动到底部",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "90beb486c032434a7c83810c",
+      "scope": "ui",
+      "source": "Browse",
+      "target": "浏览",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "c144b19096b1cbf5a80be1bb",
+      "scope": "ui",
+      "source": "Browse rules",
+      "target": "浏览规则",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "6e217011f5551081a6483358",
+      "scope": "ui",
+      "source": "Search conversations",
+      "target": "搜索对话",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "a83f96d6805c6d9498b21694",
+      "scope": "ui",
+      "source": "Install or enable the Google Drive plugin in Customizations to search files with @drive: or paste Drive links",
+      "target": "在“自定义项”中安装或启用 Google 云端硬盘插件，即可使用 @drive: 搜索文件，或粘贴云端硬盘链接",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "ced9f13dbda9f763a639ea2a",
+      "scope": "ui",
+      "source": "Permission Details",
+      "target": "权限详情",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "60f0cddb6bb4c03d0926e246",
+      "scope": "ui",
+      "source": "Ask a side question without interrupting the main conversation",
+      "target": "在不中断主对话的情况下发起旁支提问",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "525b641cdb90a64c562897f2",
+      "scope": "ui",
+      "source": "Pull Requests",
+      "target": "拉取请求",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "d7f2528ce824170b52ce32d0",
+      "scope": "ui",
+      "source": "Robotics",
+      "target": "机器人技术",
       "enabled": true,
       "category": "界面",
       "note": ""
@@ -1020,6 +1380,96 @@
       "note": ""
     },
     {
+      "id": "1f4759a2203b8109ae8deda2",
+      "scope": "ui",
+      "source": "Mark This Conversation as Unread",
+      "target": "将此对话标记为未读",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "6c6753dd20d2160047298702",
+      "scope": "ui",
+      "source": "Rename This Conversation",
+      "target": "重命名此对话",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "1519b41241dcdc85f9c51b9d",
+      "scope": "ui",
+      "source": "Copy Conversation Markdown",
+      "target": "复制对话的 Markdown 内容",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "8a9d8b48dfdcdddef4027021",
+      "scope": "ui",
+      "source": "Find in Conversation",
+      "target": "在对话中查找",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "c454c394d8c21575c100b4be",
+      "scope": "ui",
+      "source": "Undo to this point",
+      "target": "撤销至此处",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "23a57b0ad81b022cc164608c",
+      "scope": "ui",
+      "source": "Search conversations...",
+      "target": "搜索对话...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "5099fe97a8bc4743c763cc51",
+      "scope": "ui",
+      "source": "Search conversations…",
+      "target": "搜索对话...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "7ff1beefaee546c4e14b51d9",
+      "scope": "ui",
+      "source": "Projects (Archived)",
+      "target": "项目（已归档）",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "f2df762f3a2430260b6c6f97",
+      "scope": "ui",
+      "source": "Delete Permanently",
+      "target": "永久删除",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "2f2e39de682aae38611b6690",
+      "scope": "ui",
+      "source": "Restore Conversation",
+      "target": "取消对话归档",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
       "id": "21975dc6d393ff59ad95905d",
       "scope": "ui",
       "source": "Mark All as Read",
@@ -1231,6 +1681,15 @@
       "scope": "ui",
       "source": "Copy Path",
       "target": "复制路径",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "ccce106c3701404b4720f0c1",
+      "scope": "ui",
+      "source": "Path copied!",
+      "target": "路径已复制！",
       "enabled": true,
       "category": "界面",
       "note": ""
@@ -2595,6 +3054,123 @@
       "note": ""
     },
     {
+      "id": "378559e673f170b18b5d21e5",
+      "scope": "ui",
+      "source": "GitHub resources",
+      "target": "GitHub 资源",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "691b25056c1d166981a2cda5",
+      "scope": "ui",
+      "source": "Add GitHub resources",
+      "target": "添加 GitHub 资源",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "0ff08984af6564560600ccdd",
+      "scope": "ui",
+      "source": "添加 GitHub resources",
+      "target": "添加 GitHub 资源",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "7af96debf6208d036c61e8a1",
+      "scope": "ui",
+      "source": "添加GitHub resources",
+      "target": "添加 GitHub 资源",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "1a3404e3eeb25178397cfa21",
+      "scope": "ui",
+      "source": "Connect your account to browse GitHub.",
+      "target": "连接您的账号以浏览 GitHub。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "cd83a159afd82eb87aac8c19",
+      "scope": "ui",
+      "source": "Add Google Drive resources",
+      "enabled": true,
+      "category": "界面",
+      "note": "",
+      "target": "添加 Google 云端硬盘资源"
+    },
+    {
+      "id": "baee25480cc1956d552cbc44",
+      "scope": "ui",
+      "source": "添加 Google 云端硬盘 resources",
+      "enabled": true,
+      "category": "界面",
+      "note": "",
+      "target": "添加 Google 云端硬盘资源"
+    },
+    {
+      "id": "dac714b5e9a14d0f9144b594",
+      "scope": "ui",
+      "source": "Connect your account to browse Google Drive.",
+      "enabled": true,
+      "category": "界面",
+      "note": "",
+      "target": "连接您的账号以浏览 Google 云端硬盘。"
+    },
+    {
+      "id": "66a9d0b0023bc7057892cfd6",
+      "scope": "ui",
+      "source": "Connect your account to browse Google 云端硬盘.",
+      "enabled": true,
+      "category": "界面",
+      "note": "",
+      "target": "连接您的账号以浏览 Google 云端硬盘。"
+    },
+    {
+      "id": "4de8b4efdbcbeda2331e248d",
+      "scope": "ui",
+      "source": "Loading resources...",
+      "target": "正在加载资源...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "61dd268aff80aa9ba906e2be",
+      "scope": "ui",
+      "source": "Loading resources…",
+      "target": "正在加载资源...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "1cad5dbcc15e4fd80ef272f4",
+      "scope": "ui",
+      "source": "Not connected",
+      "target": "未连接",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "9dda2749e3b615115056c834",
+      "scope": "ui",
+      "source": "Create a project on this computer or remotely.",
+      "target": "在本机或远程创建项目。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
       "id": "a33ec542d71a4cda292b1229",
       "scope": "ui",
       "source": "Files, folders, and repositories you connect are accessible to your agent in this project, including during background or scheduled runs.",
@@ -2761,6 +3337,132 @@
       "scope": "ui",
       "source": "Google Privacy Policy",
       "target": "Google 隐私权政策",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "a583364313f0b57c6f6af104",
+      "scope": "ui",
+      "source": "Welcome to Antigravity",
+      "target": "欢迎使用 Antigravity",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "c68d595097d077f9d4e4b9d9",
+      "scope": "ui",
+      "source": "Continue with Google",
+      "target": "使用 Google 账号继续",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "99d2f045ecdfb317448eed33",
+      "scope": "ui",
+      "source": "Use Business Account",
+      "target": "使用企业账号",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "2e87632b7e93961501c37b2f",
+      "scope": "ui",
+      "source": "Having trouble signing in?",
+      "target": "登录遇到问题？",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "7bfe283b7cafee0ca31121c1",
+      "scope": "ui",
+      "source": "Business Account Sign In",
+      "target": "企业账号登录",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "a1716c969430406a6cc848ff",
+      "scope": "ui",
+      "source": "Continue with Google Cloud",
+      "target": "使用 Google Cloud 继续",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "2e086ba5333f77eb1b9aae72",
+      "scope": "ui",
+      "source": "Use Advanced SSO Config",
+      "target": "使用高级 SSO 配置",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "6e5fc5782c1ee8959a557955",
+      "scope": "ui",
+      "source": "WIF Config",
+      "target": "WIF 配置",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "9200f8442f778594acf1d7b8",
+      "scope": "ui",
+      "source": "Use this if your admin gave you a WIF config. Paste it below to sign in.",
+      "target": "如果管理员向您提供了 WIF 配置，请使用此方式。将配置粘贴到下方即可登录。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "b154b6bfaee21e89246ac88b",
+      "scope": "ui",
+      "source": "Use this if your admin gave you a WIF config.",
+      "target": "如果管理员向您提供了 WIF 配置，请使用此方式。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "1380bbc455904cf57f04e0ad",
+      "scope": "ui",
+      "source": "Paste it below to sign in.",
+      "target": "将配置粘贴到下方即可登录。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "1e12384d601c08c631f013ac",
+      "scope": "ui",
+      "source": "E.g. locations/global/workforcePools...",
+      "target": "例如：locations/global/workforcePools...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "bcf629a7b3e978e3c6ddfce5",
+      "scope": "ui",
+      "source": "E.g. locations/global/workforcePools…",
+      "target": "例如：locations/global/workforcePools...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "5a49eed6227f71d330c016ad",
+      "scope": "ui",
+      "source": "Sign In with SSO",
+      "target": "使用 SSO 登录",
       "enabled": true,
       "category": "界面",
       "note": ""
@@ -3261,6 +3963,51 @@
       "note": ""
     },
     {
+      "id": "a432965b82ac36611cee4482",
+      "scope": "ui",
+      "source": "Delete All Remote Agents Data?",
+      "target": "删除所有远程智能体数据？",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "bd53e78cb11a9bc71cd75419",
+      "scope": "ui",
+      "source": "This permanently deletes all of your Remote Agents conversations, projects, scheduled tasks, connected plugins and settings, and stops any running remote agents. It can't be undone. Data in the desktop app and your Google account are not affected, and you can keep using Remote Agents afterwards.",
+      "target": "此操作将永久删除您的所有远程智能体对话、项目、计划任务、已连接的插件和设置，并停止所有正在运行的远程智能体。此操作无法撤销。桌面应用及 Google 账号中的数据不受影响，之后您仍可继续使用远程智能体。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "08130e9def61a1ab98e51a7b",
+      "scope": "ui",
+      "source": "This permanently deletes all of your Remote Agents conversations, projects, scheduled tasks, connected plugins and settings, and stops any running remote agents.",
+      "target": "此操作将永久删除您的所有远程智能体对话、项目、计划任务、已连接的插件和设置，并停止所有正在运行的远程智能体。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "b8caee3c54f1cf30c37ecda2",
+      "scope": "ui",
+      "source": "It can't be undone.",
+      "target": "此操作无法撤销。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "59e6be6721972a51f6443c84",
+      "scope": "ui",
+      "source": "Data in the desktop app and your Google account are not affected, and you can keep using Remote Agents afterwards.",
+      "target": "桌面应用及 Google 账号中的数据不受影响，之后您仍可继续使用远程智能体。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
       "id": "5529b1ea2dcade6eb961784d",
       "scope": "ui",
       "source": "Permanently delete your remote conversations, projects, scheduled tasks, connected plugins and settings. Data in the desktop app and your Google account are not affected.",
@@ -3333,6 +4080,15 @@
       "note": ""
     },
     {
+      "id": "975b2b762b5e18ff705fb71f",
+      "scope": "ui",
+      "source": "This computer",
+      "target": "本机",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
       "id": "90cce2a8f4ee3c803fa4781d",
       "scope": "ui",
       "source": "This Computer",
@@ -3351,10 +4107,307 @@
       "note": ""
     },
     {
+      "id": "f93645a9388190f18865ae8d",
+      "scope": "ui",
+      "source": "Runs in a cloud environment",
+      "target": "在云端环境中运行",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "f27f8a64208473bb4b584c87",
+      "scope": "ui",
+      "source": "Connect to SSH Host",
+      "target": "连接到 SSH 主机",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "f78d03e3e3720e5d452701b4",
+      "scope": "ui",
+      "source": "Open SSH Host",
+      "target": "打开 SSH 主机",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "57baf70a7fd0c5f0f8a814b7",
+      "scope": "ui",
+      "source": "Couldn't connect to the SSH host. Check its name, your network and ssh config (e.g. a ProxyCommand), and that ssh to it works in a terminal without a prompt.",
+      "target": "无法连接到 SSH 主机。请检查主机名、网络和 SSH 配置（例如 ProxyCommand），并确认能够在终端中无需交互提示直接通过 SSH 连接该主机。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "eab11cc8c64821518f73d280",
+      "scope": "ui",
+      "source": "Allowed by you",
+      "target": "您已允许的操作",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "ea77c7a0f122c1ef478f6bb7",
+      "scope": "ui",
+      "source": "Nothing is always allowed. You'll be asked before this plugin makes changes.",
+      "target": "尚未设置始终允许的操作。插件进行更改前会询问您。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "76d96eaa9c97f44890bd278e",
+      "scope": "ui",
+      "source": "File reads",
+      "target": "文件读取",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "ca540e1f330982646bce87f8",
+      "scope": "ui",
+      "source": "File writes",
+      "target": "文件写入",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "75f02a151c18f84e8ced35ac",
+      "scope": "ui",
+      "source": "Search settings",
+      "target": "搜索设置",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "d0ab4417fac1fc19c80d61dc",
+      "scope": "ui",
+      "source": "Upgrade to AI Ultra",
+      "target": "升级至 AI Ultra",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "b1f38c462da1b863766b0de3",
+      "scope": "ui",
+      "source": "Higher limits on AI Ultra",
+      "target": "AI Ultra 提供更高的使用限额",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "5d47a00c11a845c376cd398d",
+      "scope": "ui",
+      "source": "From settings",
+      "target": "来自设置",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "75eb14b923b6e6d458fdaca1",
+      "scope": "ui",
+      "source": "Create a project on a machine you reach over SSH. It opens in that host's own window.",
+      "target": "在通过 SSH 连接的计算机上创建项目。项目将在该主机的独立窗口中打开。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "448cdb720ab42ee524bd836b",
+      "scope": "ui",
+      "source": "Then create the project in its window.",
+      "target": "然后在该主机的窗口中创建项目。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "6c0266171b9a94588fd8de08",
+      "scope": "ui",
+      "source": "Enter [user@]host[:port], or pick a host from your SSH config. Then create the project in its window.",
+      "target": "输入 [user@]host[:port]，或从 SSH 配置中选择主机。然后在该主机的窗口中创建项目。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "afc3c3ae54b332591f5f2a50",
+      "scope": "ui",
+      "source": "输入 [user@]host[:port]，或从 SSH 配置中选择主机。 Then create the project in its window.",
+      "target": "输入 [user@]host[:port]，或从 SSH 配置中选择主机。然后在该主机的窗口中创建项目。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "07d07043f90a4b31f7502eb7",
+      "scope": "ui",
+      "source": "No hosts found in ~/.ssh/config yet. Type one above.",
+      "target": "~/.ssh/config 中尚未找到主机，请在上方输入。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "3a7c3157a9b7c8b65dc3d98a",
+      "scope": "ui",
+      "source": "Connect to SSH Host...",
+      "target": "连接到 SSH 主机...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "bbbadac8f4387af32491ad3d",
+      "scope": "ui",
+      "source": "Connect to SSH Host…",
+      "target": "连接到 SSH 主机...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "7e2415cbf383ef461cae03ec",
+      "scope": "ui",
+      "source": "Enter [user@]host[:port], or pick a host from your SSH config.",
+      "target": "输入 [user@]host[:port]，或从 SSH 配置中选择主机。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "de7b2dad07035f0c04afd30c",
+      "scope": "ui",
+      "source": "SSH config:",
+      "target": "SSH 配置：",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "a0b06831ef1de3d238dd7eb9",
+      "scope": "ui",
+      "source": "(default)",
+      "target": "（默认）",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "5471e1b25d72dc4aad4900a7",
+      "scope": "ui",
+      "source": "SSH config: ~/.ssh/config (default)",
+      "target": "SSH 配置：~/.ssh/config（默认）",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "5a4079f84e702665e7151b66",
+      "scope": "ui",
+      "source": "~/.ssh/config (default)",
+      "target": "~/.ssh/config（默认）",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "b23b99e95146a6791bdefbec",
+      "scope": "ui",
+      "source": "Choose File...",
+      "target": "选择文件...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "5893b2a952ee558d17e3bee0",
+      "scope": "ui",
+      "source": "Choose File…",
+      "target": "选择文件...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "cc65aaabd450b9189c4820d5",
+      "scope": "ui",
+      "source": "No hosts in ~/.ssh/config yet. Type one above.",
+      "target": "~/.ssh/config 中暂无主机，请在上方输入。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "a43f6a20331e647a63da623d",
+      "scope": "ui",
+      "source": "SSH Host",
+      "target": "SSH 主机",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "653183ac43a3e2b799fe40c9",
+      "scope": "ui",
+      "source": "Search Hosts...",
+      "target": "搜索主机...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "efdafc451658281509a705ed",
+      "scope": "ui",
+      "source": "Search Hosts…",
+      "target": "搜索主机...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "bc4ce8a7200049542be03d16",
+      "scope": "ui",
+      "source": "No hosts in ~/.ssh/config yet",
+      "target": "~/.ssh/config 中暂无主机",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "ce268ed86a6f62018862d897",
+      "scope": "ui",
+      "source": "Your This Computer setting",
+      "target": "您的“本机”设置",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
       "id": "d387349792114dc8ccc00d1b",
       "scope": "ui",
       "source": "Controls permissions for remote conversations.",
       "target": "控制远程对话的权限。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "96b3750819f5cdc77aa89c8c",
+      "scope": "ui",
+      "source": "Auto",
+      "target": "帮我审批",
       "enabled": true,
       "category": "界面",
       "note": ""
@@ -3531,6 +4584,717 @@
       "note": ""
     },
     {
+      "id": "95d0f9586aba53aec5979d81",
+      "scope": "ui",
+      "source": "Controls how much time and quota the model spends reasoning before responding. Higher effort improves accuracy on hard problems, at the cost of slower responses and higher quota use.",
+      "target": "控制模型在回复前用于推理的时间和配额。提高思考强度可提升复杂问题的回答准确性，同时会增加响应时间和配额消耗。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "86327c315372f502c77881c0",
+      "scope": "ui",
+      "source": "Finalizing...",
+      "target": "正在收尾...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "2890324d4a2bb493d03d710d",
+      "scope": "ui",
+      "source": "Expand",
+      "target": "展开",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "2c785a256f8783f68c50d1fa",
+      "scope": "ui",
+      "source": "File access rules",
+      "target": "文件访问规则",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "7f58d2a3cfd08690655c080c",
+      "scope": "ui",
+      "source": "Terminal commands",
+      "target": "终端命令",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "57042c23144610684e1d83bd",
+      "scope": "ui",
+      "source": "MCP tools",
+      "target": "MCP 工具",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "fa61e27b41ab7221187846f6",
+      "scope": "ui",
+      "source": "Plugin permissions",
+      "target": "插件权限",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "d5cef930a895666949bff41c",
+      "scope": "ui",
+      "source": "Changes plugins can make without asking.",
+      "target": "插件无需询问即可进行的更改。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "66852ade9b92fbff054da28b",
+      "scope": "ui",
+      "source": "Device name",
+      "target": "设备名称",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "a48e4e2705012f1d065fe38a",
+      "scope": "ui",
+      "source": "Scan the code to open this device in Remote Control, or copy link.",
+      "target": "扫描二维码，在远程控制中打开此设备，或复制链接。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "1af629779cd34cc9b6401c6e",
+      "scope": "ui",
+      "source": "copy link",
+      "target": "复制链接",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "20dfc31e4195417ff1b5218a",
+      "scope": "ui",
+      "source": "Copied!",
+      "target": "已复制！",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "64690d877f35988dc3c5492b",
+      "scope": "ui",
+      "source": "Copy sign-in link",
+      "target": "复制登录链接",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "35501b7fc45bbcc5fb65a675",
+      "scope": "ui",
+      "source": "Trouble signing in? Enter authorization code",
+      "target": "登录遇到问题？输入授权码",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "208eac1455b110144df06c24",
+      "scope": "ui",
+      "source": "Sign in in your browser, then paste the authorization code shown on the callback page.",
+      "target": "在浏览器中登录，然后粘贴回调页面上显示的授权码。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "3b708057e0cb7a432b06d56f",
+      "scope": "ui",
+      "source": "Authorization code",
+      "target": "授权码",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "99159f0e31f5c3f4609715c3",
+      "scope": "ui",
+      "source": "Paste authorization code",
+      "target": "粘贴授权码",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "991b40c574014a4fd56fa459",
+      "scope": "ui",
+      "source": "Invalid authorization code. Please copy the code again and retry.",
+      "target": "授权码无效。请重新复制授权码后重试。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "2d5449d872a33f5fad10297a",
+      "scope": "ui",
+      "source": "Submit code",
+      "target": "提交授权码",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "70b25e0c24c873d692927d24",
+      "scope": "ui",
+      "source": "Enable notifications for agent",
+      "target": "启用智能体通知",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "c5589006b91932724a385200",
+      "scope": "ui",
+      "source": "Enable sounds for agent",
+      "target": "启用智能体提示音",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "f154a9e3266252b631786202",
+      "scope": "ui",
+      "source": "Permission preset",
+      "target": "权限预设",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "da7bd1c09c5d0643c03ebf50",
+      "scope": "ui",
+      "source": "Press Enter to send, Shift+Enter for a new line.",
+      "target": "按 Enter 发送，按 Shift+Enter 换行。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "2b7873ec38220045caca62d6",
+      "scope": "ui",
+      "source": "Press Ctrl+Enter to send, Enter for a new line.",
+      "target": "按 Ctrl+Enter 发送，按 Enter 换行。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "c6198f34ffd3a2c4bab1e6aa",
+      "scope": "ui",
+      "source": "Orchestrator Settings",
+      "target": "Orchestrator 设置",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "240004512bf6c8f39a961e19",
+      "scope": "ui",
+      "source": "Choose the models Orchestrator uses. A larger, smarter orchestrator model with a faster, cheaper executor gives high quality for fewer tokens.",
+      "target": "选择 Orchestrator 使用的模型。将规模更大、更智能的编排模型与速度更快、成本更低的执行模型搭配，可用更少的词元获得高质量结果。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "f4b9b1943813b8920b4b24f3",
+      "scope": "ui",
+      "source": "Orchestrator Model",
+      "target": "Orchestrator 模型",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "69534452e268bafbb4e99bb8",
+      "scope": "ui",
+      "source": "Plans the work, makes design decisions, and reviews the result. Pick a top-tier model. You can also pick one per conversation from the Orchestrator row in the model menu.",
+      "target": "规划工作、做出设计决策并审查结果。请选择顶级模型。您也可以在模型菜单的 Orchestrator 行中为每个对话单独选择模型。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "6aac662c15bd775fb753595f",
+      "scope": "ui",
+      "source": "Executor Model",
+      "target": "执行模型",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "d7bf34d49dcedd1d511e6bbb",
+      "scope": "ui",
+      "source": "Carries out the plan: searches, edits, builds, and tests. Pick a faster, cheaper model.",
+      "target": "执行计划，包括搜索、编辑、构建和测试。请选择速度更快、成本更低的模型。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "8f4dd19184ffb15ae2c44ae9",
+      "scope": "ui",
+      "source": "Open links in",
+      "target": "链接打开方式",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "11babdf2dcb2dfaaddf11f2d",
+      "scope": "ui",
+      "source": "Download location",
+      "target": "下载位置",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "447dd6911dc11c8810836ace",
+      "scope": "ui",
+      "source": "Browsing history",
+      "target": "浏览历史记录",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "7b41266d0f116df149b0a4b3",
+      "scope": "ui",
+      "source": "Browser actuation rules",
+      "target": "浏览器操作规则",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "4a90d15e64f4f83aef862aa5",
+      "scope": "ui",
+      "source": "Delete project",
+      "target": "删除项目",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "e1f45ffe25c6fe6e7d874350",
+      "scope": "ui",
+      "source": "Pin This Conversation",
+      "target": "置顶此对话",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "c21d37af88ae605a781e36f4",
+      "scope": "ui",
+      "source": "Enable telemetry",
+      "target": "启用遥测",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "f57f07a4111b612f77bddeed",
+      "scope": "ui",
+      "source": "Marketing emails",
+      "target": "营销邮件",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "1976d84b4acef27da7fbacd6",
+      "scope": "ui",
+      "source": "Delete all Remote Agents data",
+      "target": "删除所有远程智能体数据",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "804f8dac75fb2fa2361636d0",
+      "scope": "ui",
+      "source": "Thinking effort",
+      "target": "思考强度",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "47c70d8ac3f48286cdd76244",
+      "scope": "ui",
+      "source": "Extra High",
+      "target": "超高",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "5bd3045522b91f4c77f4ad44",
+      "scope": "ui",
+      "source": "Gemini 4 Neon Extra High",
+      "target": "Gemini 4 Neon 超高",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "2ff389bba2eb5d006fbdd653",
+      "scope": "ui",
+      "source": "Orchestrator Gemini 4 Neon High",
+      "target": "Orchestrator Gemini 4 Neon 高",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "93b43dcad56ed8de11bb6a68",
+      "scope": "ui",
+      "source": "Offloads routine steps to a faster executor. Same quality, fewer tokens used.",
+      "target": "将常规步骤交由更快的执行模型处理。保持相同质量，同时减少词元用量。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "c777aa09985e56944789f19c",
+      "scope": "ui",
+      "source": "Generate visually unified image-based PPT/PPTX decks from articles, reports, papers, notes, or outlines.",
+      "target": "根据文章、报告、论文、笔记或大纲生成视觉风格统一、以图像为基础的 PPT/PPTX 演示文稿。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "0ffa43aa59edd49258183b2c",
+      "scope": "ui",
+      "source": "Manage local Antigravity conversations programmatically over HTTP+JSON: create a new conversation (with an optional initial prompt), list conversations, read conversation metadata and run state, rename, archive, pin, star, tag, or group conversations, and delete conversations. Use when the user asks to list, rename, pin, star, archive, delete, or start conversations, including the current one, or when a script, plugin, or automation needs to manage conversations outside of subagent tool calls.",
+      "target": "通过 HTTP+JSON 以编程方式管理本地 Antigravity 对话，包括创建新对话（可选初始提示）、列出对话、读取对话元数据和运行状态，以及重命名、归档、置顶、标星、添加标签、分组或删除对话。当用户要求列出、重命名、置顶、标星、归档、删除或启动对话（包括当前对话），或脚本、插件、自动化需要在子智能体工具调用之外管理对话时使用。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "5d10a232012318173e644f17",
+      "scope": "ui",
+      "source": "Choose GPT-Image2 / gpt-image-2 visual styles and industrial prompt templates from the awesome-gpt-image-2 style library. Use when an agent needs to create, rewrite, classify, or improve image-generation prompts with repository-backed templates, categories, style tags, scene tags, pitfalls, and example cases.",
+      "target": "从 awesome-gpt-image-2 风格库中选择 GPT-Image2 / gpt-image-2 视觉风格与行业提示词模板。当智能体需要借助仓库提供的模板、分类、风格标签、场景标签、注意事项和示例，创建、重写、分类或改进图像生成提示词时使用。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "0f6ac2378c69b594670bb4c4",
+      "scope": "ui",
+      "source": "AI-driven presentation workflow for generating editable PPTX decks and slides, reconstructing page visuals, creating reusable Brand/Style/Layout/Deck workspaces, filling native PPTX templates, and enhancing finished PPTX files. Use when the user asks to create, generate, reconstruct, regenerate, beautify, redesign, template, fill, or enhance a presentation, PPT, PPTX, slide deck, or courseware — including adding narration or animation to one — requests a presentation-authored narrated/self-running video, or mentions ppt-master.",
+      "target": "AI 驱动的演示文稿工作流，用于生成可编辑的 PPTX 演示文稿和幻灯片、重建页面视觉效果、创建可复用的品牌／风格／布局／演示文稿工作区、填充原生 PPTX 模板，以及改进已有 PPTX 文件。当用户要求创建、生成、重建、重新生成、美化、重新设计、模板化、填充或增强演示文稿、PPT、PPTX、幻灯片或课件（包括添加旁白或动画），请求制作以演示文稿为基础的带旁白或自动播放视频，或提及 ppt-master 时使用。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "f5b854e0d6f7c0a80bad3709",
+      "scope": "ui",
+      "source": "ONLY for the coordinator of an active /swarm session. What the coordinator writes so the Swarm UI's Overview can show the swarm's goal, its groups of work and a screenshot timeline; load it before you brief and add the first workers. Outside /swarm, do not load this.",
+      "target": "仅供正在运行的 /swarm 会话协调者使用。用于指导协调者撰写内容，使智能体集群界面的“概览”能够展示集群目标、工作分组和截图时间线。请在编写任务说明并添加首批成员之前加载。在 /swarm 之外不要加载。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "c999a9288b1a80ca3f9100c2",
+      "scope": "ui",
+      "source": "Turn a complete beginner's app idea into a buildable plan, then keep them oriented while they build. Use it whenever someone who has never coded wants to build or \"vibe code\" an app, has an idea but no idea where to start, or wants it turned into a plan, MVP scope, tech stack, user flows, or blueprint. It has three on-ramps: the full journey, a validate-only pass (\"is my idea worth building\", \"reality-check this idea\"), and a plan-only path for someone arriving with validation done (\"I already validated my idea\", \"I have the research, just plan my MVP\", \"skip the research\"). ALSO use it when a non-coder needs build-time basics: what Git and GitHub are, making an account, \"commit and push,\" local vs. staging vs. production, putting an app online (deploy/ship), or keeping API keys safe. AND use it in Checkup Mode when someone who built with AI says it became a mess, the AI keeps breaking things or going in circles, they're scared to touch their code, or they ask \"is my code organized\" or \"can you clean it up.\" Built for people who don't know what an API, database, or GitHub is, so reach for it when they never say \"plan\" or \"architecture.\" Not for an experienced dev debugging, refactoring, or setting up CI/CD.",
+      "target": "将编程新手的应用想法转化为可实施的计划，并在开发过程中持续提供方向指引。当从未写过代码的人想开发应用或通过自然语言编程（vibe code）制作应用、有想法却不知道从何开始，或希望将想法整理为计划、MVP 范围、技术栈、用户流程或蓝图时使用。提供三种入口，包括完整流程、仅验证想法，以及面向已完成验证用户的仅规划流程。当非程序员需要了解 Git 和 GitHub、创建账号、提交和推送、本地／预发布／生产环境、应用上线或 API 密钥安全等开发基础知识时，也应使用。若用户借助 AI 开发后表示项目变乱、AI 反复破坏代码或绕圈、害怕修改代码，或询问代码是否组织合理、能否帮助整理，则使用检查模式。本技能面向不了解 API、数据库或 GitHub 的用户，即使他们没有提及“规划”或“架构”，也可使用。不适用于有经验的开发者调试、重构或配置 CI/CD。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "e3a67c9aeab8eae9ec989215",
+      "scope": "ui",
+      "source": "Recording",
+      "target": "正在录音",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "e1eb2048a280bcdf94218440",
+      "scope": "ui",
+      "source": "Security preset",
+      "target": "安全预设",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "75b4889fa13469cd538ee5e6",
+      "scope": "ui",
+      "source": "Outside of folders file access policy",
+      "target": "工作文件夹外的文件访问策略",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "4d00e0ecc2c451816adec86c",
+      "scope": "ui",
+      "source": "Configures how the agent tries to access files outside of its working folders.",
+      "target": "配置智能体尝试访问工作文件夹之外文件时的处理方式。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "4129a3b0763ab1141288f074",
+      "scope": "ui",
+      "source": "Terminal command auto execution",
+      "target": "终端命令自动执行",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "101c9dc6c3bf8096e1d094b5",
+      "scope": "ui",
+      "source": "Controls whether terminal commands require your approval before running.",
+      "target": "控制终端命令在运行前是否需要您的审批。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "3cf29eb7e587ffc1fb798b7a",
+      "scope": "ui",
+      "source": "Proceed In Sandbox",
+      "target": "在沙盒中执行",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "878fce0397f85184798f2f39",
+      "scope": "ui",
+      "source": "Require Review",
+      "target": "需要审批",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "3e978185b0273086f4c8179c",
+      "scope": "ui",
+      "source": "Enable sandbox mode",
+      "target": "启用沙盒模式",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "d372d5ba3f2ba0c2eb2852a4",
+      "scope": "ui",
+      "source": "Restricts agent tools to a secure, isolated local sandbox.",
+      "target": "将智能体工具限制在安全、隔离的本地沙盒中运行。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "0ed0bfe23a6506d80740505d",
+      "scope": "ui",
+      "source": "Network access rules",
+      "target": "网络访问规则",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "6a257e47a0512b809029c07b",
+      "scope": "ui",
+      "source": "Commands outside sandbox",
+      "target": "沙盒外执行的命令",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "48eba6fe20660162b58b9b80",
+      "scope": "ui",
+      "source": "Input Box",
+      "target": "输入框",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "718582a08267fed52fa739be",
+      "scope": "ui",
+      "source": "Queued messages",
+      "target": "排队消息",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "4eb5030994be666bbe0bbe2d",
+      "scope": "ui",
+      "source": "Choose which key sends a message in the chat composer.",
+      "target": "选择在对话输入框中发送消息的按键。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "f1a24803870e748077b6f6bb",
+      "scope": "ui",
+      "source": "Prevent sleep",
+      "target": "阻止睡眠",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "6111ceabb5908613bd5cc250",
+      "scope": "ui",
+      "source": "Keep in menu bar",
+      "target": "保留在系统托盘",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "754f69948736ea1d93d076eb",
+      "scope": "ui",
+      "source": "Notification settings",
+      "target": "通知设置",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "8306135ec68214f308decb71",
+      "scope": "ui",
+      "source": "Automatic check for updates",
+      "target": "自动检查更新",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "c82b71a4cfde6fad3f20f5e0",
+      "scope": "ui",
+      "source": "Conversation steps",
+      "target": "对话步骤",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "068bac9b604fe46e0eb58623",
+      "scope": "ui",
+      "source": "Font",
+      "target": "字体",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "9423676461abcd00b1188403",
+      "scope": "ui",
+      "source": "Font size",
+      "target": "字体大小",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "77c35f2fcec5505beb7a8239",
+      "scope": "ui",
+      "source": "Conversation width",
+      "target": "对话宽度",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "5183f1973253ad5e977efc75",
+      "scope": "ui",
+      "source": "Screen reader mode",
+      "target": "屏幕阅读器模式",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "34810de627c50090cd8303cc",
+      "scope": "ui",
+      "source": "Start Voice Recording",
+      "target": "开始语音录制",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "1654b575965b4e6c626fa57c",
+      "scope": "ui",
+      "source": "Your plan: Google AI Pro",
+      "target": "当前计划：Google AI Pro",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "7fe2ce5bf75fb78b168996e8",
+      "scope": "ui",
+      "source": "Your plan:",
+      "target": "当前计划：",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "c2d7ca6968c2793bfc457d4c",
+      "scope": "ui",
+      "source": "Enable AI credit overages",
+      "target": "启用 AI 积分超额使用",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "93e0dded7624d2fde948417e",
+      "scope": "ui",
+      "source": "Available AI credits:",
+      "target": "可用 AI 积分：",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
       "id": "fe276fa4d728de6299d6065e",
       "scope": "ui",
       "source": "Security Preset",
@@ -3585,6 +5349,78 @@
       "note": ""
     },
     {
+      "id": "85d4c1811ca8b3555e9c276a",
+      "scope": "ui",
+      "source": "Configure global allowed and denied resource permissions.",
+      "target": "配置全局资源的访问权限，包括允许和拒绝规则。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "0f5b321ed2c0fb8fcb9806ff",
+      "scope": "ui",
+      "source": "Permission Preset",
+      "target": "权限预设",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "367f05be23ada50d3493a4b8",
+      "scope": "ui",
+      "source": "Permission Settings",
+      "target": "权限设置",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "12471da9068f3c74e7aa0f09",
+      "scope": "ui",
+      "source": "This project was created for the Swarm automation.",
+      "target": "此项目为智能体集群自动化任务而创建。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "f48da9df4d22d8143ff2d4bb",
+      "scope": "ui",
+      "source": "Also includes Global Permissions when working in this project.",
+      "target": "在此项目中工作时，全局权限仍然适用。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "4896c058f7b40b1ca99ed04c",
+      "scope": "ui",
+      "source": "还包括 全局权限 when working in this project.",
+      "target": "在此项目中工作时，全局权限仍然适用。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "fb6081fdf00696dda8f25f7d",
+      "scope": "ui",
+      "source": "This project was created for the Swarm automation. Also includes Global Permissions when working in this project.",
+      "target": "此项目为智能体集群自动化任务而创建。在此项目中工作时，全局权限仍然适用。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "3fb3b90ffa15ee3f04ca7d75",
+      "scope": "ui",
+      "source": "This project was created for the Swarm automation. 还包括 全局权限 when working in this project.",
+      "target": "此项目为智能体集群自动化任务而创建。在此项目中工作时，全局权限仍然适用。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
       "id": "af263b7f0f30de3ac05901cb",
       "scope": "ui",
       "source": "Tool Permissions",
@@ -3607,6 +5443,15 @@
       "scope": "ui",
       "source": "Modify permissions for file, terminal, and MCP tools.",
       "target": "修改文件、终端和 MCP 工具的权限。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "8e8192d3112b7dfb7bb153a5",
+      "scope": "ui",
+      "source": "Modify permissions for file and terminal tools.",
+      "target": "修改文件和终端工具的权限。",
       "enabled": true,
       "category": "界面",
       "note": ""
@@ -5187,6 +7032,24 @@
       "note": ""
     },
     {
+      "id": "a414dc10d32ac39d8d85fd9f",
+      "scope": "ui",
+      "source": "Error Loading Models",
+      "target": "加载模型时出错",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "54e90aa0f98d4b9354c71aca",
+      "scope": "ui",
+      "source": "No models available",
+      "target": "暂无可用模型",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
       "id": "31e23546cefb13fdf79e8479",
       "scope": "ui",
       "source": "Usage",
@@ -5295,6 +7158,204 @@
       "note": ""
     },
     {
+      "id": "96ea9f83890175b128f09505",
+      "scope": "ui",
+      "source": "Introducing Gemini 4 Hydrogen",
+      "target": "全新推出 Gemini 4 Hydrogen",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "33c0ed0ad877b2a08fc10f71",
+      "scope": "ui",
+      "source": "Introducing Gemini 4 Neon",
+      "target": "全新推出 Gemini 4 Neon",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "0b7ba4591702496a7476e6a2",
+      "scope": "ui",
+      "source": "Gemini 4 Carbon now available!",
+      "target": "Gemini 4 Carbon 现已上线！",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "2515ea30879b9d87689b9c80",
+      "scope": "ui",
+      "source": "Both Carbon and Argon are now included as part of the entire Gemini entitlement, so you can use them for much longer.",
+      "target": "Carbon 和 Argon 现已纳入 Gemini 的整体使用额度，让您可以更长时间地使用这两个模型。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "f679e90aad1ebc5c3d8e1ddc",
+      "scope": "ui",
+      "source": "Our best balance of intelligence, cost, and latency. Get building today with Neon.",
+      "target": "智能、成本与延迟的最佳平衡之选。即刻使用 Neon 开始构建。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "db3949d9535a1ac0a9e6422c",
+      "scope": "ui",
+      "source": "Unavailable",
+      "target": "不可用",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "9d496953930dac448e29e281",
+      "scope": "ui",
+      "source": "GPT-OSS 120B (Medium)",
+      "target": "GPT-OSS 120B (中)",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "1d6883628c4c0e64dcb45ae8",
+      "scope": "ui",
+      "source": "GPT-OSS will be removed from Antigravity on November 30, 2026.",
+      "target": "GPT-OSS 将于 2026 年 11 月 30 日从 Antigravity 中移除。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "2d5bf4a608c85c7f9a588c52",
+      "scope": "ui",
+      "source": "Argon that may offload routine steps to Hydrogen. Same Argon-level quality, fewer tokens used.",
+      "target": "Argon 可将常规步骤交由 Hydrogen 执行。保持 Argon 级别的质量，同时减少 Token 消耗。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "518afabf9ce86dfd99b8495d",
+      "scope": "ui",
+      "source": "Neon that may offload routine steps to Hydrogen. Same Neon-level quality, fewer tokens used.",
+      "target": "Neon 可将常规步骤交由 Hydrogen 执行。保持 Neon 级别的质量，同时减少 Token 消耗。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "6ec9d7db84d32543ef1a9b6f",
+      "scope": "ui",
+      "source": "For speed and efficiency in execution tasks",
+      "target": "适用于注重速度与效率的执行任务",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "c823319d4e28dba87cd59652",
+      "scope": "ui",
+      "source": "For most deep reasoning and complex problems",
+      "target": "适用于大多数深度推理与复杂问题",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "24c9995606417151b96956d0",
+      "scope": "ui",
+      "source": "For your hardest, long-horizon tasks",
+      "enabled": true,
+      "category": "界面",
+      "note": "",
+      "target": "适用于您最艰巨、需要长期推进的任务"
+    },
+    {
+      "id": "16b7272562096a81be526bee",
+      "scope": "ui",
+      "source": "Carbon that may offload routine steps to Hydrogen. Same Carbon-level quality, fewer tokens used.",
+      "enabled": true,
+      "category": "界面",
+      "note": "",
+      "target": "Carbon 可将常规步骤交由 Hydrogen 处理，以更少的词元用量保持 Carbon 级别的质量。"
+    },
+    {
+      "id": "2b47a7f62ce5a7e438773e6d",
+      "scope": "ui",
+      "source": "Use Hydrogen for better quality with lower quota usage. Leaving on Nov 30.",
+      "enabled": true,
+      "category": "界面",
+      "note": "",
+      "target": "使用 Hydrogen 可获得更高质量，并减少配额用量。将于 11 月 30 日下线。"
+    },
+    {
+      "id": "8f664418e60a5f84fc9248e3",
+      "scope": "ui",
+      "source": "Extra",
+      "target": "超高",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "ab8d1a562f1747da83a75510",
+      "scope": "ui",
+      "source": "Gemini 4 Hydrogen Extra",
+      "target": "Gemini 4 Hydrogen 超高",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "ba418037a4655295ea8b9c0c",
+      "scope": "ui",
+      "source": "The original Gemini 4 model for advanced workflows",
+      "target": "最初的 Gemini 4 模型，适用于高级工作流",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "92e239f241784ccda2df4353",
+      "scope": "ui",
+      "source": "The original Gemini 4 model for advanced workflows. Leaving on Nov 30.",
+      "enabled": true,
+      "category": "界面",
+      "note": "",
+      "target": "最初的 Gemini 4 模型，适用于高级工作流。将于 11 月 30 日下线。"
+    },
+    {
+      "id": "d638bd85f9eb13083ddae5dc",
+      "scope": "ui",
+      "source": "Edit Conversation Title",
+      "target": "编辑对话标题",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "098f65095d06562d7a42d757",
+      "scope": "ui",
+      "source": "Our daily driver for rapid coding and dependable agentic execution!",
+      "target": "日常主力模型，支持快速编程与可靠的智能体任务执行！",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "731b68772216579b312ec4cb",
+      "scope": "ui",
+      "source": "Gemini 4 Carbon is currently available to Ultra plan subscribers.",
+      "target": "Gemini 4 Carbon 目前面向 Ultra 套餐订阅用户开放。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
       "id": "c4530e934797ccbf9d378c1b",
       "scope": "ui",
       "source": "GPT-OSS will be removed from Antigravity on November 18, 2026.",
@@ -5317,6 +7378,114 @@
       "scope": "ui",
       "source": "Sonnet 5.5 is now available on paid Pro and Ultra plans. Third-party model access will no longer be available on your current plan starting on November 2, 2026.",
       "target": "Sonnet 5.5 现已在付费的 Pro 和 Ultra 方案中提供。从 2026 年 11 月 2 日起，您当前的方案将不再支持访问第三方模型。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "7969f5211763e2ed8d4a7ad9",
+      "scope": "ui",
+      "source": "Access and clone GitHub repositories in remot...",
+      "target": "在远程环境中访问和克隆 GitHub 仓库...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "6890157939bf2d3eb513f4c9",
+      "scope": "ui",
+      "source": "Access and clone GitHub repositories in remot…",
+      "target": "在远程环境中访问和克隆 GitHub 仓库...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "09f3243074c7b714f1bce1d4",
+      "scope": "ui",
+      "source": "Loading plugin...",
+      "target": "正在加载插件...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "51b47c6e7374f20a88d050bb",
+      "scope": "ui",
+      "source": "Loading plugin…",
+      "target": "正在加载插件...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "eec798b881a4c28852df03f9",
+      "scope": "ui",
+      "source": "Unlock the power of agent swarms.",
+      "target": "释放智能体集群的协作能力。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "376d288cbd104b6d43029f92",
+      "scope": "ui",
+      "source": "Find last quarter's budget and share it with Alex",
+      "target": "查找上季度的预算，并与 Alex 共享",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "05d3153a9deff657e9374c6d",
+      "scope": "ui",
+      "source": "Move this week's design exports into the Launch folder",
+      "target": "将本周导出的设计文件移至 Launch 文件夹",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "9155c6c08dae1d7d97d2e8f5",
+      "scope": "ui",
+      "source": "Download the Q3 report as a PDF",
+      "target": "将第三季度报告下载为 PDF",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "92e068f8f92e6fc38358edd4",
+      "scope": "ui",
+      "source": "Find and organize your Google Drive. Search across your files, tidy up folders, share them with the right people, and download or export them as PDF, CSV, or Markdown.",
+      "target": "查找并整理您的 Google 云端硬盘内容。搜索文件、整理文件夹、与合适的人员共享，并下载文件或将其导出为 PDF、CSV 或 Markdown。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "f95e25aad2a2fbb46b2dbd12",
+      "scope": "ui",
+      "source": "Stop Editing",
+      "target": "停止编辑",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "8a04cfb61912e6cce6491e62",
+      "scope": "ui",
+      "source": "Download files",
+      "target": "下载文件",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "53700c04637fd30a7fbc3032",
+      "scope": "ui",
+      "source": "Allow/deny agent browser file downloads from specific sites.",
+      "target": "允许或拒绝智能体通过浏览器从指定网站下载文件。",
       "enabled": true,
       "category": "界面",
       "note": ""
@@ -5389,6 +7558,15 @@
       "scope": "ui",
       "source": "Delete Project",
       "target": "删除项目",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "096a3a3fd547071e1cd8e5e3",
+      "scope": "ui",
+      "source": "Select Folder(s)",
+      "target": "选择文件夹",
       "enabled": true,
       "category": "界面",
       "note": ""
@@ -6402,10 +8580,118 @@
       "note": ""
     },
     {
+      "id": "4d1b87b8117be24980f9f3f6",
+      "scope": "ui",
+      "source": "Submit Prompt (Alternate to Enter)",
+      "target": "提交提示词（Enter 之外的快捷键）",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "255563c4b14aca670bd0d294",
+      "scope": "ui",
+      "source": "Enter always submits. This adds a second shortcut.",
+      "target": "Enter 键始终用于提交。此项可添加另一个提交快捷键。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "a9a90fcac3a336f304a05754",
+      "scope": "ui",
+      "source": "Enter always submits.",
+      "target": "Enter 键始终用于提交。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "d3879824157e15cb9341f3a9",
+      "scope": "ui",
+      "source": "This adds a second shortcut.",
+      "target": "此项可添加另一个提交快捷键。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "62e1fcb212071a9a5728156c",
+      "scope": "ui",
+      "source": "Jump to Previous Prompt",
+      "target": "跳转到上一条提示词",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "8f80f3ff86e8c3d2374009e6",
+      "scope": "ui",
+      "source": "Jump to Next Prompt",
+      "target": "跳转到下一条提示词",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "3462028b42a11aa500c60264",
+      "scope": "ui",
+      "source": "Pin / Unpin Conversation",
+      "target": "置顶／取消置顶对话",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
       "id": "907b56fd3856c9a7a3c9e63e",
       "scope": "ui",
       "source": "Edit Shortcut",
       "target": "编辑快捷键",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "1a0bb5a0a18088d787b65636",
+      "scope": "ui",
+      "source": "Remove Shortcut",
+      "target": "移除快捷键",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "04fdcd74145a7d79c6f3d38b",
+      "scope": "ui",
+      "source": "Add Shortcut",
+      "target": "添加快捷键",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "bdb6d401ca923913acfbffc6",
+      "scope": "ui",
+      "source": "Press keys...",
+      "target": "请按下快捷键...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "add7fdfe75f1dd904cfd542a",
+      "scope": "ui",
+      "source": "Press keys…",
+      "target": "请按下快捷键...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "65d417682c4716bf24bb1030",
+      "scope": "ui",
+      "source": "No keyboard shortcuts found matching your filter.",
+      "target": "未找到符合筛选条件的快捷键。",
       "enabled": true,
       "category": "界面",
       "note": ""
@@ -6870,6 +9156,258 @@
       "note": ""
     },
     {
+      "id": "28c233c33ad684bed037fc49",
+      "scope": "ui",
+      "source": "Describe the bug you encountered…",
+      "target": "描述您遇到的错误...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "7b53f80f160a67b4bbec7c2d",
+      "scope": "ui",
+      "source": "Please describe the feature you'd like to see. The more detailed the requirements, the easier it will be for our team to incorporate your ideas. Some helpful information includes:",
+      "target": "请描述您希望增加的功能。需求描述越详细，我们的团队就越容易实现您的想法。建议提供以下信息：",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "21b7b4274bcbd3bbabc45cef",
+      "scope": "ui",
+      "source": "Please describe the feature you'd like to see.",
+      "target": "请描述您希望增加的功能。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "48147f64117ea0fbd4209a50",
+      "scope": "ui",
+      "source": "The more detailed the requirements, the easier it will be for our team to incorporate your ideas.",
+      "target": "需求描述越详细，我们的团队就越容易实现您的想法。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "8e0b81d12649ec2745e7ae84",
+      "scope": "ui",
+      "source": "Some helpful information includes:",
+      "target": "建议提供以下信息：",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "ed33870c9abf5a87b9bc258e",
+      "scope": "ui",
+      "source": "What is missing in your workflow",
+      "target": "您的工作流程中缺少什么",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "739b1d2686017e5ff20cc667",
+      "scope": "ui",
+      "source": "What you would like to see to address this gap in your workflow",
+      "target": "您希望增加哪些功能来弥补工作流程中的不足",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "b29c434d588bb30055c9204d",
+      "scope": "ui",
+      "source": "How this feature would help you and other users",
+      "target": "这项功能将如何帮助您和其他用户",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "27ebc84fdef9d1c2137882fc",
+      "scope": "ui",
+      "source": "Describe the feature you would like to see...",
+      "target": "描述您希望增加的功能...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "ec2d9df2c6ade62aa0efbc8c",
+      "scope": "ui",
+      "source": "Describe the feature you would like to see…",
+      "target": "描述您希望增加的功能...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "6a67b88831771907321ac445",
+      "scope": "ui",
+      "source": "Please describe your auth or billing issue. More details will help our support team resolve your issue quicker. Some helpful information includes:",
+      "target": "请描述您遇到的身份验证或计费问题。提供更多细节有助于支持团队更快地解决问题。建议提供以下信息：",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "a2545ebfeaef10892a0a4bce",
+      "scope": "ui",
+      "source": "Please describe your auth or billing issue.",
+      "target": "请描述您遇到的身份验证或计费问题。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "450f9d5329d46bdcf3a2218d",
+      "scope": "ui",
+      "source": "More details will help our support team resolve your issue quicker.",
+      "target": "提供更多细节有助于支持团队更快地解决问题。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "588d7feff646d92203ba157d",
+      "scope": "ui",
+      "source": "What quota or feature is being incorrectly limited",
+      "target": "哪项配额或功能被错误限制",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "c3e4fac42eca17c553c836f8",
+      "scope": "ui",
+      "source": "What functionality you expect your account tier to have available that is missing",
+      "target": "您认为当前账号套餐应包含、但实际缺失的功能",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "1a6f978b53f6c15bca9653e1",
+      "scope": "ui",
+      "source": "Any error messages seen when trying to log in",
+      "target": "尝试登录时出现的错误信息",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "916bbf941a4ddca9f913d61d",
+      "scope": "ui",
+      "source": "Describe your auth or billing issue...",
+      "target": "描述您遇到的身份验证或计费问题...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "ac58c6e82020e0ae883f2776",
+      "scope": "ui",
+      "source": "Describe your auth or billing issue…",
+      "target": "描述您遇到的身份验证或计费问题...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "aa1e77265a1d8a65781573a7",
+      "scope": "ui",
+      "source": "Use this form if you cannot connect to Remote Control. If your instance is already connected and you are experiencing issues in the browser, report directly from the Remote Control web page so that relevant logs are included. Some helpful information includes:",
+      "target": "如果无法连接远程控制，请使用此表单。如果您的实例已连接，但在浏览器中遇到问题，请直接通过远程控制网页反馈，以便附带相关日志。建议提供以下信息：",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "31f0dd0ecd88363c5542853e",
+      "scope": "ui",
+      "source": "Use this form if you cannot connect to Remote Control.",
+      "target": "如果无法连接远程控制，请使用此表单。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "95bdf5aa7947b3542e819bfc",
+      "scope": "ui",
+      "source": "If your instance is already connected and you are experiencing issues in the browser, report directly from the Remote Control web page so that relevant logs are included.",
+      "target": "如果您的实例已连接，但在浏览器中遇到问题，请直接通过远程控制网页反馈，以便附带相关日志。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "4e16eb3729cd3c422b885a7c",
+      "scope": "ui",
+      "source": "Whether it never connects or is intermittent/flaky",
+      "target": "是始终无法连接，还是连接时断时续、不稳定",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "0964896d28d605543bf87d7f",
+      "scope": "ui",
+      "source": "Did restarting the desktop app help?",
+      "target": "重启桌面应用后是否有所改善？",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "f12ffb8917edc39ac3651118",
+      "scope": "ui",
+      "source": "Describe your Remote Control issue...",
+      "target": "描述您遇到的远程控制问题...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "8098f4f1b473bb34acfa73e7",
+      "scope": "ui",
+      "source": "Describe your Remote Control issue…",
+      "target": "描述您遇到的远程控制问题...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "c09d3e725c126f7a65ff2640",
+      "scope": "ui",
+      "source": "For any feedback that does not fit into the above categories.",
+      "target": "适用于不属于上述类别的其他反馈。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "b535530a3f0de5beea74c02b",
+      "scope": "ui",
+      "source": "Enter your feedback here...",
+      "target": "在此输入您的反馈...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "a42e6d93087b9b79cf83ee99",
+      "scope": "ui",
+      "source": "Enter your feedback here…",
+      "target": "在此输入您的反馈...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
       "id": "4d4803d74cbcd720b2c104ea",
       "scope": "ui",
       "source": "Steps to Reproduce",
@@ -6910,6 +9448,33 @@
       "scope": "ui",
       "source": "Attach Antigravity server logs",
       "target": "附加 Antigravity 服务器日志",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "c579db9733cb20cd88e0cea9",
+      "scope": "ui",
+      "source": "We recommend attaching logs. Attaching logs will help the Antigravity team act on and prioritize your feedback.",
+      "target": "建议附加日志。日志有助于 Antigravity 团队处理您的反馈，并确定处理优先级。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "fd7c6e66f4b5c079543e4204",
+      "scope": "ui",
+      "source": "We recommend attaching logs.",
+      "target": "建议附加日志。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "0ab68966241be1f013f07e5a",
+      "scope": "ui",
+      "source": "Attaching logs will help the Antigravity team act on and prioritize your feedback.",
+      "target": "日志有助于 Antigravity 团队处理您的反馈，并确定处理优先级。",
       "enabled": true,
       "category": "界面",
       "note": ""
@@ -7144,6 +9709,42 @@
       "scope": "ui",
       "source": "Send Feedback",
       "target": "发送反馈",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "2b4bc33f8366a163b5cb3f8b",
+      "scope": "ui",
+      "source": "Configure built-in browser, link opening, and browser subagent preferences.",
+      "target": "配置内置浏览器、链接打开方式和浏览器子智能体的偏好设置。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "df4e164fa325c3b997cb9648",
+      "scope": "ui",
+      "source": "Configure allowed and denied URLs for the browser subagent. It runs in the built-in browser, so no separate browser install is needed.",
+      "target": "配置浏览器子智能体允许和拒绝访问的 URL。该智能体在内置浏览器中运行，无需另行安装浏览器。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "8d671763226afa38bfbaa36c",
+      "scope": "ui",
+      "source": "Configure allowed and denied URLs for the browser subagent.",
+      "target": "配置浏览器子智能体允许和拒绝访问的 URL。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "a4eef97962f71c61161072b4",
+      "scope": "ui",
+      "source": "It runs in the built-in browser, so no separate browser install is needed.",
+      "target": "该智能体在内置浏览器中运行，无需另行安装浏览器。",
       "enabled": true,
       "category": "界面",
       "note": ""
@@ -7401,6 +10002,42 @@
       "note": ""
     },
     {
+      "id": "6ade530c4767bc8fc2fb9bda",
+      "scope": "ui",
+      "source": "Voice transcript",
+      "target": "语音转录",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "63b6d60c49422a9f7eeaebfb",
+      "scope": "ui",
+      "source": "Copy transcript",
+      "target": "复制转录文本",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "1a14db69cad8251a9dcd1bec",
+      "scope": "ui",
+      "source": "Summarizing call...",
+      "target": "正在总结通话...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "179e062c6b8372cd63c92c95",
+      "scope": "ui",
+      "source": "Summarizing call…",
+      "target": "正在总结通话...",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
       "id": "5d449ad609cca33ea0f298b8",
       "scope": "ui",
       "source": "Voice mode",
@@ -7504,6 +10141,24 @@
       "scope": "ui",
       "source": "Mute Antigravity",
       "target": "将 Antigravity 静音",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "af849cc020c17030fb66b99a",
+      "scope": "ui",
+      "source": "Unmute mic",
+      "target": "取消麦克风静音",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "c4627cc7d29f00da0c1f623b",
+      "scope": "ui",
+      "source": "Unmute Antigravity",
+      "target": "取消 Antigravity 静音",
       "enabled": true,
       "category": "界面",
       "note": ""
@@ -7990,6 +10645,69 @@
       "scope": "ui",
       "source": "Configure the agent's visual theme and display preferences.",
       "target": "配置智能体的视觉主题和显示偏好。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "194772f1c01c5a2d1a60f6bc",
+      "scope": "ui",
+      "source": "Interface Layout",
+      "target": "界面布局",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "8339c0a1b4bdc75fc348588e",
+      "scope": "ui",
+      "source": "Knowledge Work",
+      "target": "知识工作",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "92539d2d54d99a4ed711afa3",
+      "scope": "ui",
+      "source": "Software Engineering",
+      "target": "软件工程",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "0c4d3ca522b0833fe233878e",
+      "scope": "ui",
+      "source": "Simplified interface for research, writing, and everyday tasks.",
+      "target": "适用于研究、写作和日常任务的精简界面。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "f4c56baa36e9ad83ea81fce1",
+      "scope": "ui",
+      "source": "Full interface for coding, developer tools, and managing agents.",
+      "target": "提供编程、开发者工具和智能体管理功能的完整界面。",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "1f9a7581485710dd26ca392d",
+      "scope": "ui",
+      "source": "Code Preview",
+      "target": "代码预览",
+      "enabled": true,
+      "category": "界面",
+      "note": ""
+    },
+    {
+      "id": "d47b9183b1d0e0b370e96621",
+      "scope": "ui",
+      "source": "Chat Layout",
+      "target": "对话布局",
       "enabled": true,
       "category": "界面",
       "note": ""
@@ -8742,6 +11460,240 @@
       "note": ""
     },
     {
+      "id": "2a1cf8865140c2783113e2e1",
+      "scope": "menu",
+      "source": "Mark This Conversation as Unread",
+      "target": "将此对话标记为未读",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "877cf93dc6b3008288203212",
+      "scope": "menu",
+      "source": "Rename This Conversation",
+      "target": "重命名此对话",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "c8be3154b5e742e9c0c2bde2",
+      "scope": "menu",
+      "source": "Copy Conversation Markdown",
+      "target": "复制对话的 Markdown 内容",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "d3ea26f0b45c1b4c926e15fe",
+      "scope": "menu",
+      "source": "Find in Conversation",
+      "target": "在对话中查找",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "a8bbe0f9e787b3fb6ee1a28e",
+      "scope": "menu",
+      "source": "Comment on Selection",
+      "target": "评论所选内容",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "04b802e81d117cde8c6fd39b",
+      "scope": "menu",
+      "source": "Side Question Selection",
+      "target": "针对所选内容发起旁支提问",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "4b11d8853bdd3a9e5a496918",
+      "scope": "menu",
+      "source": "Side Question",
+      "target": "旁支提问",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "eae6e6bd3916cd3227ca587e",
+      "scope": "menu",
+      "source": "Terminal: Add to Chat",
+      "target": "终端：添加到对话",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "e3a037554ab1ff93b90a31a0",
+      "scope": "menu",
+      "source": "Terminal: Select All",
+      "target": "终端：全选",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "026b273a727779c3303a027f",
+      "scope": "menu",
+      "source": "Remove from Split",
+      "target": "从分屏中移除",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "c242d66ffeb7995ad75bdd42",
+      "scope": "menu",
+      "source": "Scroll to Bottom",
+      "target": "滚动到底部",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "2b5797f93e3d017b3e5a6216",
+      "scope": "menu",
+      "source": "Copy transcript",
+      "target": "复制转录文本",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "0f3a354c814523ea265fb16e",
+      "scope": "menu",
+      "source": "Open SSH Host",
+      "target": "打开 SSH 主机",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "6a2f9f8d2185fec5aa4df78a",
+      "scope": "menu",
+      "source": "Undo to this point",
+      "target": "撤销至此处",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "5cd4bafdb569fc020bfebce0",
+      "scope": "menu",
+      "source": "Projects (Archived)",
+      "target": "项目（已归档）",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "74c1f206ba6f667835f3cb5e",
+      "scope": "menu",
+      "source": "Delete Permanently",
+      "target": "永久删除",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "0748223e8a1e2122814dd310",
+      "scope": "menu",
+      "source": "Restore Conversation",
+      "target": "取消对话归档",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "5ed07fa6048b8a388778089b",
+      "scope": "menu",
+      "source": "SSH Host",
+      "target": "SSH 主机",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "0178c6911dd2a2c355270b03",
+      "scope": "menu",
+      "source": "Connect to SSH Host",
+      "target": "连接到 SSH 主机",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "f259e68eb438d70c1bda875a",
+      "scope": "menu",
+      "source": "Connect to SSH Host...",
+      "target": "连接到 SSH 主机...",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "1e8f99119ac6f5db8ca66421",
+      "scope": "menu",
+      "source": "Connect to SSH Host…",
+      "target": "连接到 SSH 主机...",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "945c6dbe3fe2e4a7f2c8910f",
+      "scope": "menu",
+      "source": "Search Hosts...",
+      "target": "搜索主机...",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "980207bb303b11b5e3dfb651",
+      "scope": "menu",
+      "source": "Search Hosts…",
+      "target": "搜索主机...",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "c90634ba67631195aeadf1ba",
+      "scope": "menu",
+      "source": "No hosts in ~/.ssh/config yet",
+      "target": "~/.ssh/config 中暂无主机",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "a58dd267e7c253eb3d015e05",
+      "scope": "menu",
+      "source": "No hosts in ~/.ssh/config yet. Type one above.",
+      "target": "~/.ssh/config 中暂无主机，请在上方输入。",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "213a302867461750b6a004a8",
+      "scope": "menu",
+      "source": "Restore",
+      "target": "取消归档",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
       "id": "601689d7586d59ec589c8e07",
       "scope": "menu",
       "source": "Conversation Name",
@@ -8782,6 +11734,60 @@
       "scope": "menu",
       "source": "Project Settings",
       "target": "项目设置",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "6afcb79ee428db8e1e6394f8",
+      "scope": "menu",
+      "source": "Delete Project",
+      "target": "删除项目",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "31c7bd524fed134be799f281",
+      "scope": "menu",
+      "source": "Sort By",
+      "target": "排序方式",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "0925949fea360822faa12f22",
+      "scope": "menu",
+      "source": "Last Updated",
+      "target": "最后更新",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "579e79d071d5848e035efd49",
+      "scope": "menu",
+      "source": "Last Prompt",
+      "target": "最新提示词",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "ffbe682f01e4f452fec59470",
+      "scope": "menu",
+      "source": "Last prompt",
+      "target": "最新提示词",
+      "enabled": true,
+      "category": "菜单",
+      "note": ""
+    },
+    {
+      "id": "e8c3c30b1ea9f625fcf4d353",
+      "scope": "menu",
+      "source": "Custom Order",
+      "target": "自定义顺序",
       "enabled": true,
       "category": "菜单",
       "note": ""

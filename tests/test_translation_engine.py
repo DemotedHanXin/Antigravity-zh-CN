@@ -85,6 +85,23 @@ class TranslationEngineTests(unittest.TestCase):
             ['剩余 100%', '剩余 0%', '剩余 7.5%', '  剩余 99.25%\n'],
         )
 
+    def test_available_ai_credits_preserve_values_and_label_case(self):
+        sources = [
+            'Available AI credits: 0', 'Available AI Credits: 42',
+            'Available AI credits: 1,234', 'Available AI Credits: 1,234.5',
+            ' \nAvailable AI credits:\t12.75\n',
+        ]
+        expected = [
+            '可用 AI 积分：0', '可用 AI 积分：42',
+            '可用 AI 积分：1,234', '可用 AI 积分：1,234.5',
+            ' \n可用 AI 积分：12.75\n',
+        ]
+        self.assertEqual(self.translate(*sources), expected)
+        self.assertEqual(self.translate(*expected), expected)
+        unrelated = ['Available AI credits: 5 today', 'Available AI credits: unknown',
+                     'AI credits: 0', 'Available AI credits: -1']
+        self.assertEqual(self.translate(*unrelated), unrelated)
+
     def test_connector_count_values_and_partial_translation(self):
         results = self.translate('0 on for this conversation', '1 on for this conversation',
                                  '27 on for this conversation', '  12 on for this conversation\n',
@@ -130,14 +147,44 @@ class TranslationEngineTests(unittest.TestCase):
             ('Stop Recording', '停止录音', ' ⌘M'),
             ('Mute mic', '将麦克风静音', ' (Alt+M)'),
             ('Mute Antigravity', '将 Antigravity 静音', ' (Alt+Shift+M)'),
+            ('Unmute mic', '取消麦克风静音', ' (Alt+M)'),
+            ('Unmute Antigravity', '取消 Antigravity 静音', ' (Alt+Shift+M)'),
+            ('Unmute mic', '取消麦克风静音', ' (Ctrl+Shift+M)'),
+            ('Unpin', '取消置顶', ' Alt+Shift+P'),
+            ('Previous Match', '上一个匹配项', ' (Shift+Enter)'),
+            ('Next Match', '下一个匹配项', ' (Enter)'),
+            ('Close', '关闭', ' (Escape)'),
+            ('Side Question', '旁支提问', ' Ctrl+E'),
+            ('Side Question', '旁支提问', ' (Ctrl+Shift+E)'),
         ]
         results = self.translate(*(label + shortcut for label, _, shortcut in cases))
         self.assertEqual(results, [translated + shortcut for _, translated, shortcut in cases])
         self.assertEqual(self.translate(*results), results)
         prose = ['Select Project from the list', 'Send Message Enter when ready',
                  'Search Conversations Ctrl+K in another window', 'Quote this message',
-                 'Stop Recording Ctrl+M when finished', 'Mute mic for this task']
+                 'Stop Recording Ctrl+M when finished', 'Mute mic for this task',
+                 'Unmute mic for this task', 'Unmute Antigravity Alt+M when ready']
+        prose += ['Close this document', 'Next Match tomorrow', 'Unpin Alt+Shift+P when ready']
         self.assertEqual(self.translate(*prose), prose)
+
+    def test_model_loading_error_preserves_request_urls_and_network_address(self):
+        reason = ('A connection attempt failed because the connected party did not properly respond after a period of time, '
+                  'or established connection failed because connected host has failed to respond.')
+        originals, expected = [], []
+        for url, token_url, address in [
+            ('https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist',
+             'https://oauth2.googleapis.com/token', '74.125.142.95:443'),
+            ("https://example.test/load?q=$&", "https://example.test/token?q=$1", '[2001:db8::1]:8443')
+        ]:
+            source = f'failed to get load code assist response: Post "{url}": Post "{token_url}": dial tcp {address}: connectex: {reason}'
+            target = (f'获取代码辅助加载响应失败：向“{url}”发送 POST 请求时出错：向“{token_url}”发送 POST 请求时出错：'
+                      f'连接 TCP {address} 失败（connectex）：连接尝试失败，因为对方在一段时间后未正确响应，或已建立的连接因远程主机未响应而失败。')
+            originals.extend([source, ' \n' + source + '\t'])
+            expected.extend([target, ' \n' + target + '\t'])
+        self.assertEqual(self.translate(*originals), expected)
+        self.assertEqual(self.translate(*expected), expected)
+        unknown = originals[0].replace(reason, 'An unreviewed network error.')
+        self.assertEqual(self.translate(unknown), [unknown])
 
     def test_voice_speed_tooltips_preserve_dynamic_values(self):
         speeds = ['0.5', '1', '1.25', '1.5', '2', '10']
@@ -224,7 +271,10 @@ class TranslationEngineTests(unittest.TestCase):
         )
 
     def test_translations_are_stable_and_leave_unrelated_values_unchanged(self):
-        originals = ['0% left', 'Permanently delete My Project including 2 active conversations.']
+        originals = ['0% left', 'Permanently delete My Project including 2 active conversations.',
+                     'Google Cloud guidance for coding agents: first-project onboarding, authentication and credential selection, '
+                     'and safety-critical validation for gcloud CLI commands. Includes the Google Developer Knowledge MCP server '
+                     'for grounded, up-to-date Google Cloud documentation.']
         translated = self.translate(*originals)
         self.assertEqual(self.translate(*translated), translated)
         unchanged = ['Gemini 4 Argon', 'Antigravity_Work', 'run-workflow', 'generative_ui',
@@ -250,6 +300,34 @@ class TranslationEngineTests(unittest.TestCase):
                      'Search the web for my own question...',
                      'Connect Antigravity to your Notion workspace with custom access']
         self.assertEqual(self.translate(*unchanged), unchanged)
+
+    def test_skill_descriptions_match_visible_prefixes_and_keep_identifiers(self):
+        cases = [
+            ('Generate visually unified image-based PPT/PPTX decks from articles, reports, papers, notes, or outlines.',
+             '根据文章、报告、论文、笔记或大纲生成视觉风格统一、以图像为基础的 PPT/PPTX 演示文稿。'),
+            ('Manage local Antigravity conversations programmatically over HTTP+JSON: create a new conversation...',
+             '通过 HTTP+JSON 以编程方式管理本地 Antigravity 对话'),
+            ('Choose GPT-Image2 / gpt-image-2 visual styles and industrial prompt templates from the awesome-gpt-image-2 style library. Use when an agent needs to create, rewrite, classify, or improve image-...',
+             '从 awesome-gpt-image-2 风格库中选择 GPT-Image2 / gpt-image-2 视觉风格与行业提示词模板。'),
+            ('AI-driven presentation workflow for generating editable PPTX decks and slides, reconstructing page visuals, creating reusable Brand/Style/Layout/Deck workspaces, filling native PPTX templates, and...',
+             'AI 驱动的演示文稿工作流，用于生成可编辑的 PPTX 演示文稿和幻灯片'),
+            ("ONLY for the coordinator of an active /swarm session. What the coordinator writes so the Swarm UI's Overview can show the swarm's goal, its groups of work and a screenshot timeline; load it before yo...",
+             '仅供正在运行的 /swarm 会话协调者使用。'),
+            ("Turn a complete beginner's app idea into a buildable plan, then keep them oriented while they build. Use it whenever someone who has never coded wants to build or...",
+             '将编程新手的应用想法转化为可实施的计划'),
+        ]
+        translated = self.translate(*(source for source, _ in cases))
+        for result, (_, prefix) in zip(translated, cases):
+            self.assertTrue(result.startswith(prefix), result)
+        self.assertEqual(translated[0], cases[0][1])
+        self.assertEqual(self.translate(*translated), translated)
+        identifiers = ['codex-ppt', 'conversations', 'gpt-image-2-style-library',
+                       'ppt-master', 'swarm_pane', 'vibe-check', '/swarm']
+        self.assertEqual(self.translate(*identifiers), identifiers)
+        unknown = ['Manage local Antigravity conversations using a custom protocol',
+                   'ONLY for the coordinator of another session.',
+                   'Turn a complete beginner into an experienced developer.']
+        self.assertEqual(self.translate(*unknown), unknown)
 
     def test_marketplace_privacy_preserves_links_and_handles_separate_sentences(self):
         sentences = [
@@ -278,6 +356,31 @@ class TranslationEngineTests(unittest.TestCase):
             {'children': ['No automations yesterday']},
             {'children': ['No', ' automations yet'], 'protectedContent': True},
         ]
+        self.assert_dom_translations(fixtures, ['暂无自动化任务'] * 4 + ['No automations yesterday', 'No automations yet'])
+
+    def test_model_badges_and_effort_labels_respect_context(self):
+        names = ['Orchestrator (Neon)', 'Orchestrator (Argon)']
+        fixtures = [{'children': [[name], ['New']]} for name in names]
+        fixtures += [{'children': [['Gemini 4 Neon'], ['Medium'], ['新建']]},
+                     {'children': [['Low'], ['Medium'], ['High'], ['Extra']]},
+                     {'children': ['New']}, {'children': ['Extra']}, {'children': ['GPT-OSS 120B (Medium)']},
+                     {'children': ['Gemini 4 Hydrogen Extra']},
+                     {'children': [['Gemini 4 Hydrogen '], ['Extra'], [' New']]},
+                     {'children': ['Extra'], 'protectedContent': True},
+                     {'children': [['Gemini 4 Neon Extra High'], ['New']]},
+                     {'children': [['Gemini 4 Neon '], ['Extra High'], [' New']]},
+                     {'children': [['Orchestrator Gemini 4 Neon High'], ['新建']]},
+                     {'children': [['Orchestrator '], ['Gemini 4 Neon'], [' High'], ['New']]},
+                     {'children': [['Gemini 4 Carbon '], ['Medium'], ['New']]},
+                     {'children': ['Extra High'], 'protectedContent': True}]
+        self.assert_dom_translations(fixtures, [name + '新增' for name in names] +
+                                     ['Gemini 4 Neon中新增', '低中高超高', '新建', '超高', 'GPT-OSS 120B (中)',
+                                      'Gemini 4 Hydrogen 超高', 'Gemini 4 Hydrogen 超高 新增', 'Extra',
+                                      'Gemini 4 Neon 超高新增', 'Gemini 4 Neon 超高 新增',
+                                      'Orchestrator Gemini 4 Neon 高新增', 'Orchestrator Gemini 4 Neon 高新增',
+                                      'Gemini 4 Carbon 中新增', 'Extra High'])
+
+    def assert_dom_translations(self, fixtures, expected):
         result = subprocess.run(
             [NODE, '-e', RUNNER],
             input=json.dumps({'script': self.script, 'domTrees': fixtures}, ensure_ascii=False),
@@ -285,8 +388,7 @@ class TranslationEngineTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stderr)
         results = json.loads(result.stdout)
-        self.assertEqual([item['text'] for item in results],
-                         ['暂无自动化任务'] * 4 + ['No automations yesterday', 'No automations yet'])
+        self.assertEqual([item['text'] for item in results], expected)
         self.assertTrue(all(item['sameNodes'] and item['stable'] for item in results))
 
 

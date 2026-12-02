@@ -16,6 +16,8 @@ FIXTURES = r"""
 <div id="voice-split"><span>Voice chat</span> · <span id="time">09:05</span> · <span id="duration">12s</span></div>
 <div id="voice-numeric"><span>Voice chat</span> · 23:59 · <span id="seconds">9</span><span id="unit">s</span></div>
 <span id="unrelated-duration">12s</span>
+<div id="transcript"><header><div><span id="transcript-label">Voice transcript</span><div id="transcript-time">21:00 · <span id="transcript-duration">20s</span></div></div><button>Open</button></header><p>Summarizing call...</p></div>
+<div id="transcript-split"><span>Voice transcript</span><div>21:00 · <span>20</span><span>s</span></div></div>
 <pre id="icon-repair-result"></pre>
 """
 
@@ -24,7 +26,7 @@ const ensure = (condition, message) => { if (!condition) throw new Error(message
 const tick = () => new Promise(resolve => setTimeout(resolve, 0));
 const get = id => document.getElementById(id);
 const allNodes = root => [root, ...Array.from(root.childNodes || []).flatMap(allNodes)];
-const ids = ['toast', 'menu-restore', 'footer', 'voice-whole', 'voice-split', 'voice-numeric'];
+const ids = ['toast', 'menu-restore', 'footer', 'voice-whole', 'voice-split', 'voice-numeric', 'transcript', 'transcript-split'];
 const roots = ids.map(get);
 const originalNodes = roots.map(allNodes);
 const filter = get('filter');
@@ -58,6 +60,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     ensure(get('voice-whole').textContent === '语音对话 · 17:00 · 9 秒', 'whole voice record incorrect');
     ensure(get('voice-split').textContent === '语音对话 · 09:05 · 12 秒', 'split voice record incorrect');
     ensure(get('voice-numeric').textContent === '语音对话 · 23:59 · 9 秒', 'numeric voice record incorrect');
+    ensure(get('transcript-label').textContent === '语音转录' &&
+           get('transcript-time').textContent === '21:00 · 20s' &&
+           get('transcript').querySelector('p').textContent === '正在总结通话...', 'transcript labels or duration incorrect');
+    ensure(get('transcript-split').textContent === '语音转录21:00 · 20s', 'split transcript duration changed');
     get('toast-prefix').firstChild.textContent = 'View archived in the sidebar (';
     get('toast-suffix').firstChild.textContent = ' menu).';
     get('menu-label').firstChild.textContent = 'Restore';
@@ -67,12 +73,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     get('duration').firstChild.textContent = '23.5s';
     get('seconds').firstChild.textContent = '71';
     get('unit').firstChild.textContent = 's';
+    get('transcript-label').firstChild.textContent = 'Voice transcript';
+    get('transcript-duration').firstChild.textContent = '35.5s';
     await tick();
     checkArchive();
     checkNodes();
     ensure(get('voice-whole').textContent === '语音对话 · 18:01 · 0 秒', 'whole voice update incorrect');
     ensure(get('voice-split').textContent === '语音对话 · 10:06 · 23.5 秒', 'split voice update incorrect');
     ensure(get('voice-numeric').textContent === '语音对话 · 23:59 · 71 秒', 'numeric voice update incorrect');
+    ensure(get('transcript-label').textContent === '语音转录' &&
+           get('transcript-time').textContent === '21:00 · 35.5s', 'transcript duration update changed');
     get('menu-restore').click();
     get('footer-restore').click();
     ensure(clicks === 2, 'restore actions changed');

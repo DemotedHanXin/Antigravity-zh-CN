@@ -35,8 +35,14 @@ const id = {id: 'conversation-id', label: 'Conversation ID', click};
 const project = {id: 'project-name', label: 'Project Name', click};
 const replace = {id: 'replace', label: 'Replace with New', accelerator: 'Ctrl+Shift+D', click};
 const unknown = {id: 'custom', label: 'Custom plugin action', enabled: false};
+const sort = [
+  {label: 'Sort By', enabled: false},
+  {label: 'Last Updated', type: 'radio', checked: false, click},
+  {label: 'Last Prompt', type: 'radio', checked: false, click},
+  {label: 'Custom Order', type: 'radio', checked: true, click}
+];
 const template = [{label: 'Copy', submenu: [name, id, project]},
-                  {label: 'Split', submenu: {items: [replace, unknown]}}];
+                  {label: 'Split', submenu: {items: [replace, unknown]}}, ...sort];
 const built = Menu.buildFromTemplate(template);
 ensure(built.items === template && builds === 1, 'original builder result changed');
 ensure(name.label === '对话名称' && id.label === '对话 ID' && project.label === '项目名称' &&
@@ -44,6 +50,10 @@ ensure(name.label === '对话名称' && id.label === '对话 ID' && project.labe
 ensure(template[0].submenu[0] === name && template[1].submenu.items[0] === replace, 'menu item replaced');
 ensure(replace.accelerator === 'Ctrl+Shift+D' && replace.id === 'replace', 'action values changed');
 ensure(unknown.label === 'Custom plugin action' && !unknown.enabled, 'unknown item changed');
+ensure(sort.map(item => item.label).join('|') === '排序方式|最后更新|最新提示词|自定义顺序',
+       'sort menu labels not translated');
+ensure(!sort[0].enabled && sort[3].checked && !sort[1].checked &&
+       sort[3].type === 'radio' && sort[3].click === click, 'sort behavior changed');
 for (const item of [name, id, project, replace]) {
   ensure(item.click === click, 'handler replaced');
   item.click();

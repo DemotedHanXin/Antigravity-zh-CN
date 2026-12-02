@@ -4,7 +4,7 @@
 
 为 Antigravity 桌面端提供中文界面补丁、汉化还原，以及 Windows 代理启动与快捷方式管理。运行脚本使用 Python 标准库，不需要安装 pip 依赖。
 
-当前提供 **Windows 图形助手（测试版）和 Python 命令行工具**。图形助手包含安装检查、汉化/恢复、999 条普通词条的可视化管理和代理入口预览/配置/清理。设计素材见 [设计目录](doc/design/README.md)。翻译覆盖与兼容性取决于 Antigravity 版本和文件结构，实际验证边界见 [项目状态](doc/PROJECT_STATUS.md)。
+当前提供 **Windows 图形助手（测试版）和 Python 命令行工具**。图形助手包含安装检查、汉化/恢复、1333 条普通词条的可视化管理和代理入口预览/配置/清理。设计素材见 [设计目录](doc/design/README.md)。翻译覆盖与兼容性取决于 Antigravity 版本和文件结构，实际验证边界见 [项目状态](doc/PROJECT_STATUS.md)。
 
 ## Windows 图形助手
 
