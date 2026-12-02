@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
-    QHBoxLayout, QStackedWidget, QComboBox, QCheckBox, QPlainTextEdit,
+    QHBoxLayout, QStackedWidget, QPlainTextEdit,
     QFileDialog, QProgressBar, QGridLayout, QMessageBox)
 
 from .dictionary import DictionaryStore
@@ -14,7 +14,7 @@ from .storage import load_settings, save_settings, data_directory
 from .services import AppService
 from .workers import Task
 from .theme import Artwork, apply_theme, high_contrast
-from .widgets import label, button, row, card, scroll, error, confirm
+from .widgets import NoWheelComboBox, label, button, row, card, scroll, error, confirm
 from .dictionary_view import DictionaryPage
 from .onboarding import InstallationWizard
 
@@ -32,6 +32,7 @@ class MainWindow(QMainWindow):
         self.settings_error = ''
         try:
             self.settings = load_settings(self.data_dir)
+            self.settings.pop('artwork', None)  # Older versions let users hide the overview background.
         except (OSError, ValueError) as exc:
             self.settings = {}
             self.settings_error = str(exc)
@@ -61,7 +62,7 @@ class MainWindow(QMainWindow):
         nav_layout = QVBoxLayout(self.sidebar)
         nav_layout.setContentsMargins(16, 28, 16, 20)
         nav_layout.setSpacing(10)
-        self.brand = label('ANTIGRAVITY\n中文助手', 'heading')
+        self.brand = label('', 'heading')
         nav_layout.addWidget(self.brand)
         nav_layout.addSpacing(28)
         self.nav_buttons = []
@@ -73,9 +74,7 @@ class MainWindow(QMainWindow):
             self.nav_buttons.append(btn)
             nav_layout.addWidget(btn)
         nav_layout.addStretch()
-        self.nav_note = label('本地运行\n你的译文，由你决定。', 'muted')
-        nav_layout.addWidget(self.nav_note)
-        self.theme_combo = QComboBox()
+        self.theme_combo = NoWheelComboBox()
         self.theme_combo.addItem('跟随系统', 'system')
         self.theme_combo.addItem('浅色 · 日间', 'light')
         self.theme_combo.addItem('深色 · 夜间', 'dark')
@@ -114,18 +113,19 @@ class MainWindow(QMainWindow):
         if autoload:
             QTimer.singleShot(0, self.refresh_installation)
 
-    def _page(self, title, subtitle):
+    def _page(self, title, subtitle=None):
         widget = QWidget()
         layout = QVBoxLayout(widget)
         layout.setContentsMargins(24, 24, 24, 24)
         layout.setSpacing(16)
         layout.addWidget(label(title, 'title'))
-        layout.addWidget(label(subtitle, 'muted'))
+        if subtitle:
+            layout.addWidget(label(subtitle, 'muted'))
         self.pages.addWidget(scroll(widget))
         return widget, layout
 
     def _overview(self):
-        self.home, layout = self._page('你的中文工作台', '本地管理 · 安心修改 · 随时还原')
+        self.home, layout = self._page('你的中文工作台')
         self.hero = label('中文界面，\n从这里开始。', 'hero')
         layout.addWidget(self.hero)
         layout.addSpacing(8)
@@ -150,7 +150,7 @@ class MainWindow(QMainWindow):
         self.local_state = label('尚未检查')
         local.addWidget(self.local_state)
         local.addWidget(label('完整验证原版归档，在暂存目录生成中文界面。', 'muted'))
-        self.patch_button = button('预览并应用汉化', self.patch, 'primary')
+        self.patch_button = button('应用汉化', self.patch, 'primary')
         self.patch_button.setEnabled(False)
         local.addWidget(self.patch_button)
         local.addWidget(button('编辑词典', lambda: self.navigate(1)))
@@ -194,7 +194,7 @@ class MainWindow(QMainWindow):
         self.proxy_plan.setReadOnly(True)
         self.proxy_plan.setMinimumHeight(180)
         self.proxy_plan.setAccessibleName('代理快捷方式预览详情')
-        self.proxy_plan.setPlaceholderText('预览后在这里显示将处理的快捷方式、启动文件与错误。')
+        self.proxy_plan.setPlaceholderText('预览后显示需要修改的快捷方式和启动文件路径。')
         detail.addWidget(self.proxy_plan)
         self.proxy_execute = button('请先预览操作', self.apply_proxy, 'primary')
         self.proxy_execute.setEnabled(False)
@@ -208,7 +208,7 @@ class MainWindow(QMainWindow):
         self.restore_state = label('选择安装后检查恢复来源。')
         detail.addWidget(self.restore_state)
         detail.addWidget(label('恢复英文与移除代理启动是两个独立操作。恢复英文不会删除你的自定义词典，也不会自动启动 Antigravity。', 'muted'))
-        self.restore_button = button('预览并恢复英文', self.restore, 'danger')
+        self.restore_button = button('删除汉化', self.restore, 'danger')
         self.restore_button.setEnabled(False)
         detail.addWidget(self.restore_button)
         layout.addWidget(frame)
@@ -222,25 +222,22 @@ class MainWindow(QMainWindow):
         detail.addWidget(label('详情仅保留在本次会话；导出报告过滤个人路径、代理地址及凭证。', 'muted'))
         layout.addWidget(frame)
         frame, detail = card('外观与本地数据')
-        self.artwork_check = QCheckBox('显示日夜插画')
-        self.artwork_check.setChecked(self.settings.get('artwork', True) is not False)
-        detail.addWidget(self.artwork_check)
         detail.addWidget(label('文字大小'))
-        self.font_combo = QComboBox()
+        self.font_combo = NoWheelComboBox()
         for text, scale in [('100%', 1.0), ('115%', 1.15), ('130%', 1.3)]:
             self.font_combo.addItem(text, scale)
         self.font_combo.setCurrentIndex(max(0, self.font_combo.findData(self.settings.get('font_scale', 1.0))))
         self.font_combo.setAccessibleName('文字大小')
         detail.addWidget(self.font_combo)
         detail.addWidget(label('主题'))
-        help_theme = QComboBox()
+        help_theme = NoWheelComboBox()
         help_theme.setModel(self.theme_combo.model())
         help_theme.setCurrentIndex(self.theme_combo.currentIndex())
         help_theme.setAccessibleName('帮助页外观主题')
         help_theme.currentIndexChanged.connect(self.theme_combo.setCurrentIndex)
         self.theme_combo.currentIndexChanged.connect(help_theme.setCurrentIndex)
         detail.addWidget(help_theme)
-        detail.addWidget(label('界面不使用过渡动画；系统高对比度模式优先，自动关闭插画。', 'muted'))
+        detail.addWidget(label('概览背景随主题切换。系统高对比度模式下使用纯色背景。', 'muted'))
         self.storage_note = label(f'词典及偏好保存位置：{self.data_dir}', 'muted')
         detail.addWidget(self.storage_note)
         if self.store.error:
@@ -255,12 +252,10 @@ class MainWindow(QMainWindow):
         detail.addWidget(label('Antigravity 中文助手 0.1.0 · Windows 测试版\n基于 MIMICTE / Antigravity-zh-CN，沿用 MIT 许可。PySide6 / Qt 为 LGPLv3 动态库；许可文件随包提供。', 'muted'))
         layout.addWidget(frame)
         layout.addStretch()
-        self.artwork_check.toggled.connect(self.change_appearance)
         self.font_combo.currentIndexChanged.connect(self.change_appearance)
 
     def change_appearance(self, *args, save=True):
         self.background.theme = apply_theme(QApplication.instance(), self.theme_combo.currentData(), self.font_combo.currentData())
-        self.background.enabled = self.artwork_check.isChecked()
         self.background.update()
         self.adjust_layout()
         if save:
@@ -270,7 +265,7 @@ class MainWindow(QMainWindow):
         # A malformed settings file is never silently overwritten.
         if self.settings_error:
             return
-        self.settings.update(theme=self.theme_combo.currentData(), artwork=self.artwork_check.isChecked(),
+        self.settings.update(theme=self.theme_combo.currentData(),
                              font_scale=self.font_combo.currentData(), app_dir=self.path,
                              window_size=[self.width(), self.height()])
         try:
@@ -407,16 +402,31 @@ class MainWindow(QMainWindow):
         if result.installation:
             self.render_installation(result.installation)
         if result.action in ('proxy_preview', 'proxy_remove_preview'):
-            self.proxy_plan.setPlainText(text + '\n\n' + '\n'.join(result.details))
-            self.preview_action = ('proxy_setup' if result.action == 'proxy_preview' else 'proxy_remove') if result.ok else None
-            self.proxy_execute.setText('确认修复代理入口' if self.preview_action == 'proxy_setup' else '确认移除代理入口' if self.preview_action else '请修正问题后重新预览')
-            self.proxy_execute.setEnabled(self.preview_action is not None)
+            self.render_proxy_preview(result)
         elif result.action.startswith('proxy_'):
-            self.proxy_plan.setPlainText(text + '\n\n' + '\n'.join(result.details))
             self.invalidate_preview()
+            self.proxy_plan.setPlainText(result.message + '\n逐项结果见“恢复与帮助”的会话详情。')
+
+    def render_proxy_preview(self, result):
+        self.invalidate_preview()
+        lines = [f"[{item['action']}] {item['path']}" for item in result.items]
+        if not result.ok:
+            issue = '扫描有警告，请到“恢复与帮助”查看详情。' if result.status == 'partial' else result.message
+            lines.insert(0, issue)
+            self.proxy_execute.setText('请修正问题后重新预览')
+        elif not lines:
+            lines.append('无需修改快捷方式或启动文件。')
+            self.proxy_execute.setText('无需执行')
+        else:
+            repair = result.action == 'proxy_preview'
+            self.preview_action = 'proxy_setup' if repair else 'proxy_remove'
+            self.proxy_execute.setText('确认修复代理入口' if repair else '确认移除代理入口')
+            self.proxy_execute.setEnabled(True)
+        self.proxy_plan.setPlainText('\n'.join(lines))
 
     def invalidate_preview(self):
         self.preview_action = None
+        self.proxy_plan.clear()
         self.proxy_execute.setEnabled(False)
         self.proxy_execute.setText('请先预览操作')
 
@@ -454,19 +464,18 @@ class MainWindow(QMainWindow):
     def adjust_layout(self):
         compact = self.width() < 900
         self.sidebar.setFixedWidth(100 if compact else 208)
-        self.brand.setText('中文\n助手' if compact else 'ANTIGRAVITY\n中文助手')
-        self.nav_note.setVisible(not compact)
+        self.brand.setText('中文\n助手' if compact else 'Antigravity\n中文助手')
         self.theme_combo.setVisible(not compact)
         for i, btn in enumerate(self.nav_buttons):
             btn.setText(['概览', '词典', '代理', '帮助'][i] if compact else self.nav_names[i])
-        wide_art = self.width() >= 1280 and self.artwork_check.isChecked() and not high_contrast()
+        wide_art = self.width() >= 1280 and not high_contrast()
         self.home_content.setMaximumWidth(min(760, max(560, self.width()-208-340-48)) if wide_art else 980)
         single = self.home_content.width() < 600
         self.cards.addWidget(self.proxy_card, 1 if single else 0, 0 if single else 1)
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
-        if hasattr(self, 'artwork_check'):
+        if hasattr(self, 'font_combo'):
             self.adjust_layout()
 
     def closeEvent(self, event):

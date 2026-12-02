@@ -22,7 +22,7 @@ Use `--app-dir` to select an installation, `--data-dir` for isolated user data, 
 
 The four pages cover installation status/localization, dictionary search and editing, proxy preview/setup/removal, and restoration/help. Save work in Antigravity before applying or restoring. Neither operation launches Antigravity automatically. Dictionary saves remain pending until reapplied; the installed revision and content hash are checked independently. Import previews offer explicit keep-local/overwrite choices. Dynamic rules are read-only.
 
-Proxy changes require a preview; changed plans stop before execution. Configuration status does not claim network connectivity. Session details remain in memory and diagnostics export only allowed, redacted metadata. Light/dark/system themes, optional artwork and font sizes are available.
+Proxy changes require a preview; changed plans stop before execution. Configuration status does not claim network connectivity. Session details remain in memory and diagnostics export only allowed, redacted metadata. You can adjust the font size and choose a light, dark or system theme. The overview background follows the theme and uses a solid color in Windows high contrast mode.
 
 Settings and personal dictionaries live in `%LOCALAPPDATA%/AntigravityZhCN/`. Atomic writes preserve invalid files and reject stale-window saves. Upgrading or uninstalling the assistant preserves these files and does not revert the target application's localization or proxy setup.
 

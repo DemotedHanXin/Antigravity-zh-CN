@@ -1,11 +1,11 @@
 """Searchable native table and responsive dictionary editor."""
 from PySide6.QtCore import Qt, QAbstractTableModel, QModelIndex, Signal
 from PySide6.QtGui import QKeySequence, QShortcut
-from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QComboBox,
+from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLineEdit,
     QTableView, QHeaderView, QAbstractItemView, QPlainTextEdit, QCheckBox,
     QSplitter, QFileDialog, QMessageBox, QDialog, QDialogButtonBox, QTableWidget,
     QTableWidgetItem)
-from .widgets import label, button, card, row, scroll, error, confirm
+from .widgets import NoWheelComboBox, label, button, card, row, scroll, error, confirm
 
 ORIGINS = {'builtin': '内置', 'custom': '自定义', 'override': '已修改'}
 
@@ -60,10 +60,10 @@ class DictionaryPage(QWidget):
         self.search = QLineEdit()
         self.search.setPlaceholderText('搜索英文或中文…')
         self.search.setAccessibleName('搜索词典')
-        self.scope_filter = QComboBox()
+        self.scope_filter = NoWheelComboBox()
         self.scope_filter.addItems(['全部用途', '界面', '原生菜单'])
         self.scope_filter.setAccessibleName('用途筛选')
-        self.origin_filter = QComboBox()
+        self.origin_filter = NoWheelComboBox()
         self.origin_filter.addItems(['全部来源', '内置', '已修改 / 自定义', '已禁用'])
         self.origin_filter.setAccessibleName('来源筛选')
         layout.addLayout(row(self.search, self.scope_filter, self.origin_filter))
@@ -97,7 +97,7 @@ class DictionaryPage(QWidget):
         form.addWidget(self.back)
         self.edit_status = label('选择一条词条，查看完整内容。', 'muted')
         form.addWidget(self.edit_status)
-        self.scope = QComboBox()
+        self.scope = NoWheelComboBox()
         self.scope.addItem('界面文本', 'ui')
         self.scope.addItem('原生菜单', 'menu')
         self.source = QPlainTextEdit()
@@ -270,7 +270,7 @@ class DictionaryPage(QWidget):
             layout = QVBoxLayout(dialog)
             conflicts = preview['conflicts']
             layout.addWidget(label(f"新增 {preview['added']} 条 · 冲突 {len(conflicts)} 条。只导入普通文本词条。"))
-            policy = QComboBox()
+            policy = NoWheelComboBox()
             policy.addItem('冲突时保留本地译文', 'keep')
             policy.addItem('冲突时采用导入译文', 'overwrite')
             layout.addWidget(policy)

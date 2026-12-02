@@ -71,7 +71,12 @@ def apply_theme(app, preference='system', scale=1.0):
         QTableView {{ background: {t['surface']}; alternate-background-color: {t['subtle']}; border: 1px solid {t['border']}; border-radius: 10px; gridline-color: {t['border']}; selection-background-color: {t['accentSoft']}; selection-color: {t['text']}; }}
         QHeaderView::section {{ background: {t['subtle']}; border: none; border-bottom: 1px solid {t['border']}; padding: 10px; font-weight: 600; }}
         QScrollArea {{ background: transparent; border: none; }}
-        QScrollArea > QWidget > QWidget {{ background: transparent; }}
+        QScrollBar#pageScrollBar:vertical {{ background: {t['subtle']}; width: 16px; border: none; margin: 0; }}
+        QScrollBar#pageScrollBar::handle:vertical {{ background: {t['controlBorder']}; min-height: 36px; border: 3px solid {t['subtle']}; border-radius: 8px; }}
+        QScrollBar#pageScrollBar::handle:vertical:hover {{ background: {t['accentHover']}; }}
+        QScrollBar#pageScrollBar::handle:vertical:pressed {{ background: {t['accentPressed']}; }}
+        QScrollBar#pageScrollBar::add-line:vertical, QScrollBar#pageScrollBar::sub-line:vertical {{ height: 0; }}
+        QScrollBar#pageScrollBar::add-page:vertical, QScrollBar#pageScrollBar::sub-page:vertical {{ background: {t['subtle']}; }}
         QProgressBar {{ border: none; background: {t['subtle']}; border-radius: 3px; max-height: 6px; }}
         QProgressBar::chunk {{ background: {t['accent']}; border-radius: 3px; }}
         QCheckBox {{ spacing: 8px; padding: 4px 0; }}
@@ -86,7 +91,6 @@ class Artwork(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.theme = 'light'
-        self.enabled = True
         self.overview = True
         self._key = None
         self._cache = QPixmap()
@@ -94,7 +98,7 @@ class Artwork(QWidget):
     def paintEvent(self, event):
         painter = QPainter(self)
         painter.fillRect(self.rect(), self.palette().window())
-        if not self.enabled or not self.overview or high_contrast():
+        if not self.overview or high_contrast():
             return
         # Cache by logical size, theme and DPR; painting never stretches the source.
         key = (self.size().width(), self.size().height(), self.theme, self.devicePixelRatioF())

@@ -288,12 +288,23 @@ class AppService:
             finally:
                 setup.make_plan = original_plan
             lines = output.getvalue().splitlines()
-            items = [{'path': line[len('[计划修复] '):].split(' -> ', 1)[0],
-                      'action': '配置代理启动', 'status': '待执行'}
-                     for line in lines if line.startswith('[计划修复] ')]
             launcher_hashes = {name: hashlib.sha256(setup.regular_bytes(root / name)).hexdigest()
                                if _exists(root / name) else None
                                for name in ('Antigravity-Proxy.cmd', 'Antigravity-Proxy.ps1')}
+            scanned_shortcuts = {link['path'] for scan in snapshots for link in scan}
+            items = []
+            for line in lines:
+                if line.startswith('[计划修复] '):
+                    path = line[len('[计划修复] '):].split(' -> ', 1)[0]
+                    exists = path in scanned_shortcuts
+                    items.append({'path': path, 'action': '修复快捷方式' if exists else '新增快捷方式',
+                                  'status': '待执行'})
+            for name, original_hash in launcher_hashes.items():
+                path = str(root / name)
+                if '[计划部署] ' + path in lines:
+                    exists = original_hash is not None
+                    items.append({'path': path, 'action': '更新启动文件' if exists else '新增启动文件',
+                                  'status': '待执行'})
             signature = json.dumps({'lines': lines, 'links': snapshots, 'launchers': launcher_hashes},
                                    sort_keys=True, ensure_ascii=False)
             return code, lines, items, (signature, None)

@@ -57,7 +57,7 @@ DOM_TRANSLATOR_INJECTION = r"""
     "Install or enable the Google Drive plugin in Customizations to search files with @drive: or paste Drive links": "在“自定义项”中安装或启用 Google 云端硬盘插件，即可使用 @drive: 搜索文件，或粘贴云端硬盘链接",
     "Permission Details": "权限详情",
     "Ask a side question without interrupting the main conversation": "在不中断主对话的情况下发起旁支提问",
-    "Pull Requests": "拉取请求", "Robotics": "机器人技术",
+    "Decorations": "标记", "Pull Requests": "拉取请求", "Robotics": "机器人技术",
     "Display": "显示", "Auto Pin": "自动置顶", "Archived Only": "仅显示已归档",
     "Alphabetical (A-Z)": "字母顺序 (A-Z)", "Alphabetical (Z-A)": "字母倒序 (Z-A)", "Date Added": "添加日期", "Creation Date": "创建日期", "Created Date": "创建日期", "Subtitles": "副标题", "No Subtitle": "无副标题",
     "Filter": "筛选", "Scheduled": "已计划", "Environment": "环境", "None": "无", "Fast": "快速",
@@ -97,6 +97,7 @@ DOM_TRANSLATOR_INJECTION = r"""
     "Copy Conversation ID": "复制对话 ID", "Copy Conversation Link": "复制对话链接", "Duplicate Conversation": "复制对话",
     "Close Others": "关闭其他", "Close All": "全部关闭", "Close to the Right": "关闭右侧", "Close Saved": "关闭已保存",
     "Create New Project": "创建新项目", "Archive Conversation": "归档对话", "now": "刚刚",
+    "Next": "下一步", "Project deleted": "项目已删除",
     "Conversation Name": "对话名称", "Conversation ID": "对话 ID", "Project Name": "项目名称",
     "Set Project Name": "设置项目名称",
     "Enter project name...": "输入项目名称...", "Enter project name…": "输入项目名称…",
@@ -135,6 +136,15 @@ DOM_TRANSLATOR_INJECTION = r"""
     "+ New Conversation": "+ 新建对话", "New Conversation": "新建对话", "Conversation History": "历史对话", "Scheduled Tasks": "计划任务",
     "New Conversation in Project": "在项目中新建对话",
     "Automations": "自动化", "Automation": "自动化",
+    "Untitled": "未命名", "Required": "必填",
+    "Uses your local files and tools. Schedules only.": "使用本地文件和工具。仅支持计划任务。",
+    "Trigger": "触发方式", "at": "于", "Instructions": "指令",
+    "Every hour": "每小时", "Every day": "每天", "Every weekday": "每个工作日", "Every week": "每周",
+    "Repeat every": "重复间隔", "hours": "小时", "week": "周", "month": "月",
+    "Monday": "星期一", "Tuesday": "星期二", "Wednesday": "星期三", "Thursday": "星期四",
+    "Friday": "星期五", "Saturday": "星期六", "Sunday": "星期日",
+    "Custom...": "自定义...", "Custom…": "自定义...",
+    "What should the agent do on each run? For example: summarize new bugs assigned to me and anything that changed overnight.": "智能体每次运行时应该做什么？例如：总结分配给我的新错误，以及一夜之间发生的任何变化。",
     "Create with Prompt": "通过提示词创建",
     "No automations yet": "暂无自动化任务", "否 automations yet": "暂无自动化任务",
     "Run a prompt on a schedule, like a morning summary of yesterday's changes. Runs show up here.": "按计划运行提示词，例如在早晨汇总前一天的更改。运行记录会显示在此处。",
@@ -253,6 +263,7 @@ DOM_TRANSLATOR_INJECTION = r"""
     "Configure what the agent can do in local and remote conversations.": "配置智能体在本地和远程对话中可以执行的操作。",
     "This Computer": "本机", "Remote": "远程",
     "This computer": "本机",
+    "Runs on this machine": "在此计算机上运行",
     "Runs in a cloud environment": "在云端环境中运行",
     "Connect to SSH Host": "连接到 SSH 主机",
     "Open SSH Host": "打开 SSH 主机",
@@ -582,7 +593,7 @@ DOM_TRANSLATOR_INJECTION = r"""
     "MCP Servers": "MCP 服务器",
     "No MCP servers yet. Use Add to browse the store.": "暂无 MCP 服务器。请使用“添加”浏览商店。",
     "Create a Plugin with the Agent": "使用智能体创建插件",
-    "See less": "收起",
+    "See more": "查看更多", "+ See more": "+ 查看更多", "See less": "收起",
     "Google Docs": "Google 文档",
     "Google Sheets": "Google 表格",
     "Google Slides": "Google 幻灯片",
@@ -599,6 +610,10 @@ DOM_TRANSLATOR_INJECTION = r"""
     "Google Antigravity SDK": "Google Antigravity SDK",
     "Using the Antigravity Python SDK to build AI agents": "使用 Antigravity Python SDK 构建 AI 智能体",
     "Science": "科学", "Curated collection of agent skills for science.": "精选的科学领域智能体技能集合。",
+    "Agent skills, databases, and interactive viewers for scientific research.": "用于科学研究的智能体技能、数据库和交互式查看器。",
+    "Science Overview": "科学概览", "Scientific Literature": "科学文献",
+    "Structural Biology": "结构生物学", "Genomics": "基因组学",
+    "Chemistry": "化学", "Mass Spectrometry": "质谱",
     "Firebase": "Firebase",
     "Prototype, build & run modern apps users love with Firebase's backend, AI, and operational infrastructure.": "借助 Firebase 的后端、AI 和运营基础设施，设计原型、构建并运行深受用户喜爱的现代应用。",
     "Chrome DevTools": "Chrome 开发者工具",
@@ -979,7 +994,55 @@ DOM_TRANSLATOR_INJECTION = r"""
   // Verified marketplace descriptions; match the full text or an unambiguous truncated prefix.
   Object.setPrototypeOf(coreWords, null);
   const marketplaceDescriptionRules = [
+    ["Connect to Google Workspace, including Docs, Sheets, Slides, Drive, and Calendar.", "连接到 Google Workspace，包括文档、表格、幻灯片、云端硬盘和日历。"],
+    ["Read, draft, and edit docs.", "读取、起草和编辑文档。"],
+    ["Read, write, and format spreadsheets.", "读取、写入和格式化电子表格。"],
+    ["Read, edit, and export presentations.", "读取、编辑和导出演示文稿。"],
+    ["Search, upload, download, and share files.", "搜索、上传、下载和共享文件。"],
+    ["Check availability, schedule events, and RSVP.", "查看空闲时间、安排活动并回复邀请。"],
+    ["This plugin provides a specialized suite of skills for data engineers and database practitioners working on Google Cloud. It acts as an expert assistant, allowing you to use natural language prompts in your preferred coding agent to architect complex data pipelines, transform data with dbt, write Spark and BigQuery SQL notebooks, and orchestrate end-to-end workflows across GCP's data ecosystem.", "这套技能面向在 Google Cloud 上工作的数据工程师和数据库从业者。您可以向常用的编程智能体输入自然语言指令，让它协助设计复杂的数据流水线、用 dbt 转换数据、编写 Spark 和 BigQuery SQL 笔记本，并编排贯穿 Google Cloud 数据生态的端到端工作流。"],
+    ["Prototype, build & run modern apps that users love with Firebase's backend, AI, and operational infrastructure.", "借助 Firebase 的后端、AI 和运营基础设施，设计原型、构建并运行深受用户喜爱的现代应用。"],
+    ["Using the Google Antigravity Python SDK to build AI agents", "使用 Google Antigravity Python SDK 构建 AI 智能体。"],
+    ["Search and retrieve official documentation across Google Cloud, Gemini, Android, Firebase, Flutter, and Web. Requires Google Cloud credentials (ADC) or an API key.", "搜索并获取 Google Cloud、Gemini、Android、Firebase、Flutter 和 Web 的官方文档。需要 Google Cloud 应用默认凭据（ADC）或 API 密钥。"],
+    ["Integration skill and tools for Google Maps Platform APIs", "用于集成 Google Maps Platform API 的技能和工具。"],
+    ["Build applications and shell workflows with the Gemini Interactions API, Decisions API, Live API, Genie 4 interactive worlds, and Gemini API CLI, including text, image, video, speech, and music generation, managed agents, and real-time multimodal streaming.", "使用 Gemini Interactions API、Decisions API、Live API、Genie 4 交互世界和 Gemini API CLI 构建应用程序与 Shell 工作流，支持生成文本、图像、视频、语音和音乐，以及托管智能体和实时多模态流式传输。"],
+    ["Search and retrieve official Google Health API documentation on developers.google.com/health through the Google Health Developer MCP server.", "通过 Google Health Developer MCP 服务器，搜索并获取 developers.google.com/health 上的 Google Health API 官方文档。"],
+    ["Search official Google Home, Matter, and OpenThread documentation and query Cloud-to-cloud user feedback integration diagnostics through the Google Home Developer MCP server.", "通过 Google Home Developer MCP 服务器搜索 Google Home、Matter 和 OpenThread 的官方文档，并查询云对云集成中与用户反馈有关的诊断信息。"],
+    ["Tools to work with molecules, their properties, and the data associated with them.", "用于研究分子、分子性质及相关数据的工具。"],
+    ["AlphaGenome and major genetics databases to analyze DNA variants, gene regulation, and links between genes and disease.", "使用 AlphaGenome 和主要遗传学数据库分析 DNA 变异、基因调控以及基因与疾病之间的关联。"],
+    ["Collection of tools for tandem mass spectrometry (MS/MS) analysis, including spectrum preprocessing, GNPS and MoNA spectral library search, SIRIUS formula prediction, and MetFrag and MAGMa fragment annotation.", "串联质谱（MS/MS）分析工具集，支持质谱图预处理、GNPS 和 MoNA 谱库检索、使用 SIRIUS 预测分子式，以及使用 MetFrag 和 MAGMa 进行碎片注释。"],
+    ["Antigravity for science highlights, and an overview of the main science plugins.", "介绍 Antigravity 在科学研究中的应用亮点，并概述主要科学插件。"],
+    ["Search, synthesize, and review scientific literature, clinical trials, and preprints.", "检索、综合分析并评阅科学文献、临床试验和预印本。"],
+    ["Tools to analyze protein sequence, structure, function, interactions, and pathways.", "用于分析蛋白质序列、结构、功能、相互作用和通路的工具。"],
+    ["Official plugin for Dart and Flutter that installs Flutter/Dart Skills, Rules, Custom Agents, and Dart MCP server for building natively compiled, visually stunning applications for mobile, web, desktop, and embedded devices from a single codebase", "Dart 和 Flutter 官方插件。它会安装 Flutter/Dart 技能、规则、自定义智能体和 Dart MCP 服务器，帮助您用同一套代码为移动设备、Web、桌面和嵌入式设备构建原生编译、界面精美的应用。"],
+    ["Connect Harvey's legal AI to Antigravity for general legal Q&A, Vault project document analysis, and specialized knowledge source research.", "将 Harvey 的法律 AI 连接到 Antigravity，用于一般法律问答、Vault 项目文档分析和专业知识来源检索。"],
+    ["Build, test, and manage n8n workflows and Agents through your instance MCP server. Use official skills for node setup, credentials, and debugging.", "通过您的 n8n 实例的 MCP 服务器构建、测试和管理工作流与智能体。使用官方技能设置节点、配置凭据和调试。"],
+    ["Read-only marketing analytics: report spend, conversions, CPA and ROAS across ad platforms, GA4 and Search Console. It never changes your accounts.", "以只读方式分析营销数据，汇报各广告平台、GA4 和 Search Console 的支出、转化次数、每次获客成本（CPA）和广告支出回报率（ROAS）。此插件不会更改您的账户。"],
+    ["Manage Any.do personal tasks, workspace boards and sections, subtasks, reminders, and connected calendar events from your agent.", "通过智能体管理 Any.do 个人任务、工作区看板及分区、子任务、提醒和已关联的日历日程。"],
+    ["Search European procurement data and manage your tender pipeline.", "搜索欧洲采购数据并管理投标流程。"],
+    ["CodeRabbit is the governance and control layer for agentic software development helping developers trust AI written code.", "CodeRabbit 为智能体软件开发提供治理和管控，帮助开发者放心使用 AI 编写的代码。"],
+    ["Search U.S. case law, federal dockets and filings, judges and oral arguments from CourtListener, and verify legal citations. Includes skills for legal research, citation checking, docket research and judge research.", "在 CourtListener 中检索美国判例法、联邦法院案卷及提交文件、法官资料和口头辩论，并核实法律引文。包含法律研究、引文核查、案卷检索和法官研究技能。"],
+    ["Civil legal guidance for people handling a U.S. court case without a lawyer: assess a case, find procedural deadlines, and get next steps.", "为未委托律师、在美国法院自行办理案件的人提供民事法律指导，帮助评估案情、查找程序期限并了解下一步该怎么做。"],
+    ["Databricks skills for the CLI, Apps, Lakebase, Model Serving, Lakeflow Jobs, Spark Declarative Pipelines, Declarative Automation Bundles (DABs), and classic-to-serverless migration. On CLI v1.27.0+, the skills tag CLI requests with loaded skill names in the User-Agent, sent to your Databricks workspace or account and, for some auth types, the token provider. Opt out with DATABRICKS_CLI_DISABLE_TELEMETRY=1.", "提供适用于 Databricks CLI、Apps、Lakebase、Model Serving、Lakeflow Jobs、Spark 声明式流水线、声明式自动化包（DAB）以及从传统计算迁移至无服务器计算的技能。使用 CLI 1.27.0 或更高版本时，这些技能会在 CLI 请求的 User-Agent 中标注已加载的技能名称，并随请求发送到您的 Databricks 工作区或账户。部分身份验证方式还会将其发送给令牌提供方。设置 DATABRICKS_CLI_DISABLE_TELEMETRY=1 即可退出。"],
+    ["Use Datadog directly in Antigravity through a preconfigured Datadog MCP server. Query logs, metrics, traces, dashboards, and more through natural conversation.", "通过预配置的 Datadog MCP 服务器，直接在 Antigravity 中使用 Datadog。通过自然语言对话查询日志、指标、追踪记录、仪表板等内容。"],
+    ["Research U.S. case law, statutes, regulations, and court rules. Find authorities, check quotations against opinions, and see how later courts cite a case.", "研究美国判例法、成文法、法规和法院规则。查找法律依据，对照法院意见核实引文，并了解后续法院如何引用某一判例。"],
+    ["Export Google Antigravity agent, model, tool, and sub-agent spans through the CoreWeave Forge SDK.", "通过 CoreWeave Forge SDK 导出 Google Antigravity 中智能体、模型、工具和子智能体的追踪跨度（span）。"],
+    ["Create and edit images with Kling Image 4.0, generate Kling 4.0 and Flash videos with supported HDR settings, reuse Elements, and track tasks.", "使用 Kling Image 4.0 创建和编辑图像，使用支持的 HDR 设置生成 Kling 4.0 和 Flash 视频，复用 Elements 素材并跟踪任务。"],
+    ["Use legal methods and guidance shared by practitioners directly in Antigravity. Discover legal agent skills and apply their authors' methodologies.", "直接在 Antigravity 中使用法律从业者分享的方法和指导。探索法律智能体技能并应用其作者的方法。"],
+    ["Search and resolve primary legal sources across 230+ jurisdictions: legislation, case law, and citations, via the Legal Data Hunter MCP.", "通过 Legal Data Hunter MCP 检索和定位覆盖 230 多个司法辖区的一手法律资料，包括立法、判例法和法律引文。"],
+    ["Salaries, jobs & career advice. Levels.fyi is your career companion to ensure you get paid fairly and find jobs you'll love.", "查询薪资、寻找职位并获取职业建议。Levels.fyi 帮助您获得公平的薪酬，找到喜欢的工作。"],
+    ["Generate 3D models from text or images with Meshy, then texture them and download game-ready GLB, FBX, OBJ and USDZ files, using your Meshy credits.", "使用 Meshy 根据文本或图像生成 3D 模型，为模型添加纹理，再下载可直接用于游戏的 GLB、FBX、OBJ 和 USDZ 文件。此操作使用您的 Meshy 积分。"],
+    ["Research US case law, statutes, and regulations, plus live dockets from federal and state courts. A Midpage account is required.", "研究美国判例法、成文法和法规，并查看联邦法院及州法院实时更新的案卷。需要 Midpage 账户。"],
+    ["Bring Claude, GPT, Muse, Kimi & more into Antigravity. Run a multi-model panel with cross-model reactions, or ask one model for a second opinion.", "在 Antigravity 中使用 Claude、GPT、Muse、Kimi 等模型。可组织多模型讨论，让模型相互回应，也可单独征询一个模型的第二意见。"],
+    ["Investigate cloud risk from your IDE: query Orca alerts, assets, attack paths, CVEs and compliance posture, and triage findings with Orca's MCP server.", "在 IDE 中调查云端风险，查询 Orca 的告警、资产、攻击路径、CVE 和合规状况，并通过 Orca 的 MCP 服务器对发现的问题进行分级处理。"],
+    ["U.S. immigration law research: published and unpublished BIA/AAO and federal cases, INA/CFR, USCIS policy, citator validity checks, and visa bulletins.", "美国移民法研究：可检索移民上诉委员会（BIA）、行政上诉办公室（AAO）和联邦法院已公布及未公布的裁决，查阅《移民与国籍法》（INA）、《联邦法规汇编》（CFR）、美国公民及移民服务局（USCIS）的政策和签证公告，并核查所引判例是否仍然有效。"],
+    ["Transcribe meetings, interviews, podcasts and videos in 119 languages, then write minutes, show notes and subtitles from the transcripts.", "支持转录 119 种语言的会议、采访、播客和视频，并根据转录文本撰写会议纪要、节目说明和字幕。"],
+    ["Direct access to the US state trial court system, enabling legal research and insights on cases, verdicts, judges, attorneys, motions, litigation trends, and more - all grounded and sourced from trial court data and documents.", "直接查阅美国各州初审法院的资料，研究案件、裁决、法官、律师、动议和诉讼趋势等。所有研究和分析均以初审法院的数据和文书为依据。"],
+    ["See what GPTBot, ClaudeBot, PerplexityBot and other AI crawlers get from a website. Skills and a remote MCP server for robots.txt checks, AI visibility scans and agent directory listings.", "查看 GPTBot、ClaudeBot、PerplexityBot 等 AI 爬虫从网站获取的内容。提供技能和远程 MCP 服务器，用于检查 robots.txt、扫描网站对 AI 的可见性，以及查看智能体目录中的条目。"],
+    ["Automate workflows across 10,000+ apps. Run one-off actions or build automations for YouTube, Instagram, Gmail, Facebook Pages, LinkedIn, Slack, Pinterest.", "跨 10,000 多款应用自动执行工作流。运行一次性操作，或为 YouTube、Instagram、Gmail、Facebook 公共主页、LinkedIn 和 Pinterest 构建自动化流程。"],
     ...[
+      "Keep your coding agent up to date with the latest web best practices.",
+      "Reliable automation, in-depth debugging, and performance analysis in Chrome using Chrome DevTools and Puppeteer",
       "Generate visually unified image-based PPT/PPTX decks from articles, reports, papers, notes, or outlines.",
       "Manage local Antigravity conversations programmatically over HTTP+JSON: create a new conversation (with an optional initial prompt), list conversations, read conversation metadata and run state, rename, archive, pin, star, tag, or group conversations, and delete conversations. Use when the user asks to list, rename, pin, star, archive, delete, or start conversations, including the current one, or when a script, plugin, or automation needs to manage conversations outside of subagent tool calls.",
       "Choose GPT-Image2 / gpt-image-2 visual styles and industrial prompt templates from the awesome-gpt-image-2 style library. Use when an agent needs to create, rewrite, classify, or improve image-generation prompts with repository-backed templates, categories, style tags, scene tags, pitfalls, and example cases.",
@@ -1130,24 +1193,11 @@ DOM_TRANSLATOR_INJECTION = r"""
     ["Google will protect any such data in accordance with the Google Privacy Policy, found here:","Google 将依据 Google 隐私权政策保护此类数据，详见："],
   ];
 
-  // Structured Prefix & Content Match Rules for Complex / Truncated Text
-  const textPrefixRules = [
-    // Plugins & Customizations
-    ["Plugins are packaged collections of skills and MCPs to help the Agent in", "插件是技能和 MCP 的打包集合，用于帮助 "],
-    ["Plugins are packaged collections of skills and MCPs", "插件是技能和 MCP 的打包集合，用于帮助 "],
-    ["work with Google developer products. You can always change your choices in Settings.", " 中的智能体与 Google 开发者产品协同工作。您可以随时在“设置”中更改您的选择。"],
-    ["Provides a comprehensive guide", "提供 Google Antigravity (AGY) 的综合指南、快速参考和站点地图，包括 Antigravity CLI、Antigravity 2.0、IDE、Python SDK、斜杠命令、快捷键和自定义项。"],
-    ["How to render rich interactive HTML widgets inline in the chat or as standalone artifacts. Use this skill", "如何在对话中内联或作为独立产物渲染丰富的交互式 HTML 小部件。当您想要向用户显示图表、数据可视化或交互式控件时，请使用此技能。"],
-    ["Automatically migrate legacy workflows", "自动将旧版工作流迁移到技能目录。它会扫描现有工作流，并创建目标..."],
-    ["Guidelines for interacting with GitHub and request permissions", "关于与 GitHub 交互的指南，并在智能体环境中由于限制导致命令失败时向用户请求相应的权限。"],
-    ["Comprehensive guide and reference for the Antigravity Customization System", "Antigravity 自定义系统的综合指南和参考。用于解释自定义项的工作原理、加载优先级、发现机制，并指导创建技能、规则、插件、钩子和 MCP 服务器。"],
-    ["Skills providing tailored instructions for happy path", "提供 Dart 和 Flutter 开发主流程定制化指南的技能。"],
-    ["Interactive guide to design and create a scheduled background automation", "设计和创建计划后台自动化的交互式指南。当用户想要创建自动化或周期性计划任务时（例如“总结我的邮件”），请使用此技能。"],
-    ["How to write and run a dynamic workflow script with the `run_workflow` tool:", "如何使用 `run_workflow` 工具编写和运行动态工作流脚本：通过 Python 脚本，使用 `agent`、`parallel`、`pipeline` 和 `phase` 编排多个智能体。适用于任务可拆分为多个独立或分阶段的智能体工作单元（按文件、模块、问题或审查角度分别处理，再汇总结果），或用户要求使用工作流的情况。单个委派任务应使用子智能体；旧版工作流文件请参阅 `migrate-workflows`。"],
-    ["How to manage and create plugins", "如何管理和创建插件——作为单一单元安装、启用和禁用的命名空间技能、智能体、规则、MCP 服务器和钩子捆绑包。"],
-    ["Build, package, run, and debug UI extensions for Antigravity", "为 Antigravity 构建、打包、运行和调试 UI 扩展：在侧边面板中渲染的交互式 Web 面板，由使用内置 Sidecar SDK 的 Node.js sidecar 提供服务。"],
-    ["Discover UI plugin panels relevant to the current task", "发现与当前任务相关的 UI 插件面板，并在对话中显示一键式快捷胶囊以在侧边面板中打开（切换）它们。"],
+  // Abbreviated catalog copy must never replace a longer detail paragraph.
+  const marketplacePreviewRules = [
+    ["Access and clone GitHub repositories in remot", dictionary["Access and clone GitHub repositories in remot..."]],
     ["Build and prototype location-aware applications with Google Maps Platform", "使用 Google Maps Platform 构建具有位置感知能力的应用并设计原型。"],
+    ["Up-to-date documentation lookup. Pull version-specific", "查询最新文档，获取指定版本的文档和代码示例……"],
     ["Specialized suite of skills for data engineers and database", "专为 Google Cloud 上的数据工程师和数据库从业人员打造的专业技能套件。"],
     ["Build applications with the Gemini Interactions API and Live API", "使用 Gemini Interactions API 和 Live API 构建应用，包括文本生成、多轮对话等功能。"],
     ["Build on Google's developer platforms, including Android, Chrome, Gemini, and Google Cloud.", "基于 Google 开发者平台（包括 Android、Chrome、Gemini 和 Google Cloud）构建。"],
@@ -1158,12 +1208,41 @@ DOM_TRANSLATOR_INJECTION = r"""
     ["Integration skill and tools for Google Maps Pl", "适用于 Google Maps Platform 的集成技能和工具。"],
     ["Official plugin for Dart and Flutter that installs", "Dart 和 Flutter 官方插件，提供相关工具安装和开发支持。"],
     ["This plugin provides a specialized suite of skill", "此插件提供一套专为数据处理打造的专业技能..."],
-    ["Connect to Google Workspace, including Docs, Sheets, Slides, Drive, and Calendar.", "连接到 Google Workspace，包括文档、表格、幻灯片、云端硬盘和日历。"],
-    ["Read, draft, and edit docs.", "读取、起草和编辑文档。"],
-    ["Read, write, and format spreadsheets.", "读取、写入和格式化电子表格。"],
-    ["Read, edit, and export presentations.", "读取、编辑和导出演示文稿。"],
-    ["Search, upload, download, and share files.", "搜索、上传、下载和共享文件。"],
-    ["Check availability, schedule events, and RSVP.", "查看空闲时间、安排活动并回复邀请。"],
+
+    // Marketplace descriptions verified from visible card text.
+    ["Build applications and shell workflows with the", "使用……构建应用程序和 Shell 工作流……"],
+    ["Search and retrieve official Google Health API", "搜索并获取官方 Google Health API 文档……"],
+    ["Search official Google Home, Matter, and Open", "搜索官方 Google Home、Matter 和 Open……"],
+    ["Antigravity for science highlights", "Antigravity 科学功能亮点及概览……"],
+    ["Search, synthesize, and review scientific", "搜索、综合和审阅科学文献……"],
+    ["Tools to analyze protein sequence, structure", "用于分析蛋白质序列、结构、功能……的工具"],
+    ["AlphaGenome and major genetics databases", "AlphaGenome 和主要遗传学数据库……"],
+    ["Tools to work with molecules, their properties", "用于处理分子及其属性等的工具……"],
+    ["Collection of tools for tandem mass", "用于串联质谱……的工具集"],
+    ["CodeRabbit is the governance and control layer", "CodeRabbit 是治理和控制层……"],
+    ["Use Datadog directly in Antigravity through a pr", "通过……直接在 Antigravity 中使用 Datadog……"],
+    ["Databricks skills for the CLI, Apps, Lakebase, M", "适用于 CLI、Apps、Lakebase、M……的 Databricks 技能"],
+    ["Salaries, jobs & career advice. Levels.fyi is your", "薪资、职位与职业建议。Levels.fyi 是您的……"],
+    ["Automate workflows across 10,000+ apps.", "跨 10,000 多款应用自动执行工作流。运行……"],
+    ["Connect Harvey's legal AI to Antigravity for gen", "将 Harvey 的法律 AI 连接到 Antigravity，以便生成……"],
+    ["Build, test, and manage n8n workflows and Age", "构建、测试和管理 n8n 工作流及智能体……"],
+    ["Read-only marketing analytics: report spend", "只读营销分析，包括报告支出、……"],
+    ["Manage Any.do personal tasks, workspace boar", "管理 Any.do 个人任务、工作区看板……"],
+    ["Search European procurement data and manag", "搜索欧洲采购数据并管理……"],
+    ["Search U.S. case law, federal dockets and filings", "搜索美国判例法、联邦法院案卷和提交文件……"],
+    ["Civil legal guidance for people handling a U.S. c", "为处理美国民事……的人提供法律指导……"],
+    ["Research U.S. case law, statutes, regulations", "研究美国判例法、成文法、法规及……"],
+    ["Export Google Antigravity agent, model, tool", "导出 Google Antigravity 智能体、模型、工具及……"],
+    ["Use legal methods and guidance shared by pra", "使用执业人士分享的法律方法和指导……"],
+    ["Search and resolve primary legal sources acros", "搜索并定位不同来源的原始法律资料……"],
+    ["Generate 3D models from text or images with", "使用……根据文本或图像生成 3D 模型……"],
+    ["Research US case law, statutes, and regulations", "研究美国判例法、成文法和法规……"],
+    ["Bring Claude, GPT, Muse, Kimi & more into Anti", "将 Claude、GPT、Muse、Kimi 等引入 Antigravity……"],
+    ["Investigate cloud risk from your IDE: query Orc", "在 IDE 中调查云端风险：查询 Orc……"],
+    ["U.S. immigration law research: published and u", "美国移民法研究：已发布和未……"],
+    ["Transcribe meetings, interviews, podcasts and", "转录会议、采访、播客及……"],
+    ["Direct access to the US state trial court system", "直接访问美国州初审法院系统……"],
+    ["See what GPTBot, ClaudeBot, PerplexityBot an", "查看 GPTBot、ClaudeBot、PerplexityBot 和……"],
 
     // MCP Servers Descriptions
     ["Investigate and fix software issues using AI-powered root cause analysis", "使用 AI 驱动的根本原因分析来调查和修复软件问题。此 MCP 服务器连接到您的 Antimetal 账户..."],
@@ -1228,6 +1307,23 @@ DOM_TRANSLATOR_INJECTION = r"""
     ["Access enterprise mobility data using natural language queries", "使用关于设备队列的自然语言查询、策略合规性的自动审计以及设备集成来访问企业移动数据..."],
     ["Search your Google Cloud projects using natural language", "使用自然语言搜索您的 Google Cloud 项目。"],
 
+  ];
+
+  const textPrefixRules = [
+    ["Provides a comprehensive guide", "提供 Google Antigravity (AGY) 的综合指南、快速参考和站点地图，包括 Antigravity CLI、Antigravity 2.0、IDE、Python SDK、斜杠命令、快捷键和自定义项。"],
+    ["How to render rich interactive HTML widgets inline in the chat or as standalone artifacts. Use this skill", "如何在对话中内联或作为独立产物渲染丰富的交互式 HTML 小部件。当您想要向用户显示图表、数据可视化或交互式控件时，请使用此技能。"],
+    ["Automatically migrate legacy workflows", "自动将旧版工作流迁移到技能目录。它会扫描现有工作流，并创建目标..."],
+    ["Guidelines for interacting with GitHub and request permissions", "关于与 GitHub 交互的指南，并在智能体环境中由于限制导致命令失败时向用户请求相应的权限。"],
+    ["Comprehensive guide and reference for the Antigravity Customization System", "Antigravity 自定义系统的综合指南和参考。用于解释自定义项的工作原理、加载优先级、发现机制，并指导创建技能、规则、插件、钩子和 MCP 服务器。"],
+    ["Skills providing tailored instructions for happy path", "提供 Dart 和 Flutter 开发主流程定制化指南的技能。"],
+    ["Interactive guide to design and create a scheduled background automation", "设计和创建计划后台自动化的交互式指南。当用户想要创建自动化或周期性计划任务时（例如“总结我的邮件”），请使用此技能。"],
+    ["How to write and run a dynamic workflow script with the `run_workflow` tool:", "如何使用 `run_workflow` 工具编写和运行动态工作流脚本：通过 Python 脚本，使用 `agent`、`parallel`、`pipeline` 和 `phase` 编排多个智能体。适用于任务可拆分为多个独立或分阶段的智能体工作单元（按文件、模块、问题或审查角度分别处理，再汇总结果），或用户要求使用工作流的情况。单个委派任务应使用子智能体；旧版工作流文件请参阅 `migrate-workflows`。"],
+    ["How to manage and create plugins", "如何管理和创建插件——作为单一单元安装、启用和禁用的命名空间技能、智能体、规则、MCP 服务器和钩子捆绑包。"],
+    ["Build, package, run, and debug UI extensions for Antigravity", "为 Antigravity 构建、打包、运行和调试 UI 扩展：在侧边面板中渲染的交互式 Web 面板，由使用内置 Sidecar SDK 的 Node.js sidecar 提供服务。"],
+    ["Discover UI plugin panels relevant to the current task", "发现与当前任务相关的 UI 插件面板，并在对话中显示一键式快捷胶囊以在侧边面板中打开（切换）它们。"],
+    ["Plugins are packaged collections of skills and MCPs to help the Agent in", "插件是技能和 MCP 的打包集合，用于帮助 "],
+    ["Plugins are packaged collections of skills and MCPs", "插件是技能和 MCP 的打包集合，用于帮助 "],
+    ["work with Google developer products. You can always change your choices in Settings.", " 中的智能体与 Google 开发者产品协同工作。您可以随时在“设置”中更改您的选择。"],
     // Error and Fallback Links
     ["Kick off work on your computer and continue working", "在电脑上启动工作，并可以通过手机或其他设备继续与智能体协同工作。请在应用设置中开启“远程控制”。"],
     ["Turn on Remote Control in app settings", "请在应用设置中开启“远程控制”。"],
@@ -1272,11 +1368,6 @@ DOM_TRANSLATOR_INJECTION = r"""
         '”发送 POST 请求时出错：向“' + tokenUrl + '”发送 POST 请求时出错：连接 TCP ' +
         address + ' 失败（connectex）：连接尝试失败，因为对方在一段时间后未正确响应，或已建立的连接因远程主机未响应而失败。');
     }
-    // A card may visually truncate a longer DOM string. Use the approved
-    // abbreviated translation for the verified GitHub description opening.
-    if (/^Access and clone GitHub repositories in remote(?:\s|$)/.test(normalized)) {
-      return text.replace(trimmed, () => dictionary["Access and clone GitHub repositories in remot..."]);
-    }
     const ellipsis = normalized.match(/^(.*?)(?:\.{3}|…)$/);
     const prefix = ellipsis ? ellipsis[1].trimEnd() : "";
     // Observer passes must keep verified translations intact even when they
@@ -1287,6 +1378,13 @@ DOM_TRANSLATOR_INJECTION = r"""
     if (descriptions.length === 1) {
       return text.replace(trimmed, () => descriptions[0][1]);
     }
+    if (prefix.length >= 24) {
+      const previews = marketplacePreviewRules.filter(([opening]) =>
+        prefix.startsWith(opening) || opening.startsWith(prefix));
+      if (previews.length === 1) return text.replace(trimmed, () => previews[0][1]);
+    }
+    const preview = marketplacePreviewRules.find(([opening]) => normalized.startsWith(opening));
+    if (preview) return normalized === preview[0] ? text.replace(trimmed, () => preview[1]) : text;
     
     // Dynamic Regex Translations
     const deletionPrompt = matchProjectDeletionPrompt(trimmed);
@@ -1464,7 +1562,7 @@ DOM_TRANSLATOR_INJECTION = r"""
     }
 
     // Special Multi-segment Matches
-    if (text.indexOf("Google Developer Knowledge") !== -1 || text.indexOf("official developer documentation and retrieve") !== -1) {
+    if (ellipsis && /^(?:(?:The )?Google Developer Knowledge MCP server|official developer documentation and retrieve)\b/i.test(normalized)) {
       return "Google Developer Knowledge MCP 服务器使 AI 驱动的开发工具能够搜索 Google 的官方开发者文档并检索相关内容...";
     }
     if (text.indexOf("Ask questions. Get answers") !== -1) {
@@ -2004,6 +2102,55 @@ DOM_TRANSLATOR_INJECTION = r"""
     return true;
   }
 
+  function translateScheduleOn(node) {
+    const label = node.textContent.trim();
+    if (label !== 'on' && label !== '开') return false;
+
+    // Weekly schedules use either a weekday dropdown or seven day buttons.
+    const weekday = /(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|星期[一二三四五六日])/;
+    const weekdayButtons = /[M一]\s*[T二]\s*[W三]\s*[T四]\s*[F五]\s*[S六]\s*[S日]/;
+    const dayOfMonth = /\d{1,2}(?:st|nd|rd|th|日)?/;
+    const schedule = new RegExp(
+      String.raw`^\s*(?:${weekday.source}|${weekdayButtons.source}|${dayOfMonth.source})\s*(?:at|于)\s*\d{1,2}:\d{2}`
+    );
+    let followingText = '';
+    let part = node;
+    for (let depth = 0; part.parentElement && part.parentElement.tagName !== 'BODY' && depth < 4; depth++) {
+      for (let sibling = part.nextSibling; sibling; sibling = sibling.nextSibling) {
+        followingText += sibling.textContent || '';
+      }
+      part = part.parentElement;
+      if (!schedule.test(followingText)) continue;
+      node.textContent = node.textContent.replace(label, '在');
+      return true;
+    }
+    return false;
+  }
+
+  function translateWeekdayInitial(node) {
+    const initial = node.textContent.trim();
+    if (!/^[MTWFS]$/.test(initial)) return false;
+    const button = node.parentElement.closest('button, [role="button"]');
+    if (!button) return false;
+
+    for (const name of ['aria-label', 'title']) {
+      const label = button.getAttribute(name);
+      const day = dictionary[label] || label;
+      if (/^星期[一二三四五六日]$/.test(day)) {
+        node.textContent = node.textContent.replace(initial, day.slice(-1));
+        return true;
+      }
+    }
+
+    const group = button.parentElement;
+    if (!group) return false;
+    const buttons = Array.from(group.children).filter(child => child.matches('button, [role="button"]'));
+    const initials = buttons.map(child => child.textContent.trim()).join(' ');
+    if (buttons.length !== 7 || !/^[M一] [T二] [W三] [T四] [F五] [S六] [S日]$/.test(initials)) return false;
+    node.textContent = node.textContent.replace(initial, '一二三四五六日'[buttons.indexOf(button)]);
+    return true;
+  }
+
   function processNode(node) {
     if (node.nodeType === Node.TEXT_NODE) {
       // Avoid modifying code snippets or editable user content.
@@ -2012,6 +2159,7 @@ DOM_TRANSLATOR_INJECTION = r"""
         return;
       }
       if (node.parentElement) {
+        if (translateScheduleOn(node) || translateWeekdayInitial(node)) return;
         if (translateSshConnectionError(node)) return;
         if (isVoiceTranscriptDuration(node)) return;
         const deletionOwner = projectDeletionValueOwners.get(node);

@@ -1,7 +1,18 @@
 """Small accessible widget helpers; untrusted strings are always plain text."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QLabel, QPushButton, QFrame, QVBoxLayout, QHBoxLayout,
+from PySide6.QtWidgets import (QComboBox, QLabel, QPushButton, QFrame, QVBoxLayout, QHBoxLayout,
                               QScrollArea, QWidget, QMessageBox)
+
+
+class NoWheelComboBox(QComboBox):
+    """Leave wheel events over the closed field to the enclosing page."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+
+    def wheelEvent(self, event):
+        event.ignore()
 
 
 def label(text='', role=None):
@@ -46,7 +57,10 @@ def scroll(content):
     area = QScrollArea()
     area.setWidgetResizable(True)
     area.setFrameShape(QFrame.Shape.NoFrame)
+    area.verticalScrollBar().setObjectName('pageScrollBar')
     area.setWidget(content)
+    # QScrollArea.setWidget enables auto-fill; the page sits over fixed artwork.
+    content.setAutoFillBackground(False)
     return area
 
 

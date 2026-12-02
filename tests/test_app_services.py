@@ -229,11 +229,31 @@ class ProxyServiceTests(ServiceFixture):
         preview = self.service.execute('proxy_preview', self.install)
         self.assertTrue(preview.ok, preview.message)
         self.assertEqual(before, self.inventory())
-        self.assertEqual(preview.items[0]['path'], str(self.link))
+        self.assertEqual({(item['action'], item['path']) for item in preview.items}, {
+            ('修复快捷方式', str(self.link)),
+            ('新增启动文件', str(self.install / 'Antigravity-Proxy.ps1')),
+            ('新增启动文件', str(self.install / 'Antigravity-Proxy.cmd')),
+        })
         result = self.service.execute('proxy_setup', self.install)
         self.assertTrue(result.ok, result.message)
         self.assertTrue((self.install / 'Antigravity-Proxy.ps1').is_file())
         self.assertEqual(self.links[str(self.link)]['target'], str(self.install / 'Antigravity-Proxy.cmd'))
+        repeat = self.service.execute('proxy_preview', self.install)
+        self.assertTrue(repeat.ok, repeat.message)
+        self.assertEqual(repeat.items, [])
+
+    def test_preview_distinguishes_new_personal_shortcut_and_existing_launcher(self):
+        self.link.unlink()
+        cmd = self.install / 'Antigravity-Proxy.cmd'
+        cmd.write_bytes(b'old launcher')
+        before = self.inventory()
+        preview = self.service.execute('proxy_preview', self.install)
+        self.assertTrue(preview.ok, preview.message)
+        self.assertEqual(before, self.inventory())
+        self.assertEqual({(item['action'], item['path']) for item in preview.items}, {
+            ('新增快捷方式', str(self.menu / 'Programs' / 'Antigravity (Proxy).lnk')),
+            ('新增启动文件', str(self.install / 'Antigravity-Proxy.ps1')), ('更新启动文件', str(cmd)),
+        })
 
     def test_changed_shortcut_content_invalidates_setup_preview(self):
         self.assertTrue(self.service.execute('proxy_preview', self.install).ok)
@@ -253,6 +273,11 @@ class ProxyServiceTests(ServiceFixture):
         preview = self.service.execute('proxy_remove_preview', self.install)
         self.assertTrue(preview.ok, preview.message)
         self.assertEqual(before, self.inventory())
+        self.assertEqual({(item['action'], item['path']) for item in preview.items}, {
+            ('改回 EXE', str(self.link)),
+            ('删除代理启动文件', str(self.install / 'Antigravity-Proxy.ps1')),
+            ('删除代理启动文件', str(self.install / 'Antigravity-Proxy.cmd')),
+        })
         removed = self.service.execute('proxy_remove', self.install)
         self.assertTrue(removed.ok, removed.message)
         self.assertEqual(self.links[str(self.link)]['arguments'], original_args)

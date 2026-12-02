@@ -203,12 +203,42 @@ class DesktopUITests(unittest.TestCase):
         self.assertFalse(self.window.store.path.exists())
         self.assertTrue(page.validation.text())
 
-    def test_scanning_directory_edit_invalidates_visible_preview(self):
-        result = services.TaskResult('success', 'proxy_preview', '测试预览', details=['不会修改实际快捷方式'])
+    def test_proxy_preview_shows_changed_paths_and_scan_edit_invalidates_it(self):
+        launcher = str(self.install / 'Antigravity-Proxy.cmd')
+        shortcut = str(self.root / '菜单' / 'Antigravity.lnk')
+        scan_dir = str(self.root / '桌面')
+        details = ['[扫描目录] ' + scan_dir, '[扫描结果] 2 个快捷方式；需要修复 1 个；已配置 1 个。',
+                   '[计划部署] ' + launcher, '[计划修复] ' + shortcut + ' -> ' + launcher]
+        result = services.TaskResult('success', 'proxy_preview', '预览完成', details=details, items=[
+            {'action': '新增启动文件', 'path': launcher, 'status': '待执行'},
+            {'action': '修复快捷方式', 'path': shortcut, 'status': '待执行'},
+        ])
         self.window.render_result(result)
+        plan = self.window.proxy_plan.toPlainText()
+        self.assertIn(launcher, plan)
+        self.assertIn(shortcut, plan)
+        self.assertNotIn(scan_dir, plan)
+        self.assertNotIn('[扫描结果]', plan)
+        self.assertIn('\n'.join(details), self.window.session.toPlainText())
         self.assertEqual(self.window.preview_action, 'proxy_setup')
         self.assertTrue(self.window.proxy_execute.isEnabled())
         self.window.scan_roots.setPlainText(str(self.root / 'other'))
+        self.assertIsNone(self.window.preview_action)
+        self.assertFalse(self.window.proxy_execute.isEnabled())
+
+    def test_empty_and_failed_proxy_previews_give_feedback_and_disable_apply(self):
+        result = services.TaskResult('success', 'proxy_remove_preview', '预览完成', items=[])
+        self.window.render_result(result)
+        self.assertIn('无需', self.window.proxy_plan.toPlainText())
+        self.assertIsNone(self.window.preview_action)
+        self.assertFalse(self.window.proxy_execute.isEnabled())
+
+        failure = '无法读取快捷方式目录'
+        details = ['[检查] 正在核对所选安装与操作条件...', '[未完成] ' + failure]
+        self.window.render_result(services.TaskResult('failed', 'proxy_preview', failure, details=details))
+        self.assertIn(failure, self.window.proxy_plan.toPlainText())
+        self.assertNotIn('[检查]', self.window.proxy_plan.toPlainText())
+        self.assertIn('\n'.join(details), self.window.session.toPlainText())
         self.assertIsNone(self.window.preview_action)
         self.assertFalse(self.window.proxy_execute.isEnabled())
 
