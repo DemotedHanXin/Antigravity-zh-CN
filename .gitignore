@@ -4,6 +4,7 @@ __pycache__/
 *$py.class
 *.so
 .Python
+release/
 build/
 develop-eggs/
 dist/
